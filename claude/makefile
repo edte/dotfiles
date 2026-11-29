@@ -20,7 +20,7 @@ define deploy_skills
 	stow skills -t $(1)/skills
 endef
 
-.PHONY: all codebuddy claude claude-internal codex codex-internal agy clean
+.PHONY: all codebuddy claude claude-internal codex codex-internal agy agy-sync-trust clean
 
 # ─── Default ────────────────────────────────────────────────────
 all: codebuddy claude claude-internal codex codex-internal agy
@@ -56,7 +56,20 @@ codex-internal:
 	$(call deploy_skills,$(CODEX_INT))
 
 # ─── Antigravity (agy) ─────────────────────────────────────────
-agy:
+agy-sync-trust:
+	@python3 -c 'import json, pathlib, tomllib; \
+	src = pathlib.Path("$(SRC)").expanduser(); \
+	agy_src = src / "agy-settings.json"; \
+	agy_cfg = pathlib.Path("$(AGY)/settings.json").expanduser(); \
+	codex = tomllib.loads((src / "codex.toml").read_text("utf-8")); \
+	trusted = {p for p, v in codex.get("projects", {}).items() if isinstance(v, dict) and v.get("trust_level") == "trusted"}; \
+	trusted |= {p for f in (agy_src, agy_cfg) if f.exists() for p in json.loads(f.read_text("utf-8")).get("trustedWorkspaces", [])}; \
+	merged = sorted(trusted); \
+	update = lambda f: f.write_text(json.dumps({**json.loads(f.read_text("utf-8")), "trustedWorkspaces": merged}, indent=4, ensure_ascii=False) + "\n", "utf-8"); \
+	update(agy_src); \
+	agy_cfg.exists() and agy_cfg.resolve() != agy_src.resolve() and update(agy_cfg)'
+
+agy: agy-sync-trust
 	@mkdir -p $(AGY) $(AGY_CFG)
 	$(call link,$(SRC)/agy-settings.json,$(AGY)/settings.json)
 	$(call link,$(SRC)/rules.md,$(AGY_CFG)/GEMINI.md)

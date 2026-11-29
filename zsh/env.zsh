@@ -76,3 +76,6 @@ export PATH=$HOME/.local/bin:$HOME/.atuin/bin:$HOME/nvim-macos-arm64/bin:/opt/ho
 export PATH=$PATH:~/dotfiles/zsh/shell/
 
 export NVIM_SOCKET_PATH=/tmp/nvim
+
+export AGY_CLI_HIDE_ACCOUNT_INFO=1
+export AGY_CLI_HIDE_LOGO=1
