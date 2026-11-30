@@ -111,6 +111,9 @@
         "/Users/edte/go/src/test",
         "/Users/edte/go/src/test/claudekit-skills",
         "/Users/edte/go/src/wns_project",
+        "/Users/edte/go/src/wns_project/application/push/device_info_status",
+        "/Users/edte/go/src/wns_project/application/push/push_provider",
+        "/Users/edte/go/src/wns_project/application/push/wns_app_feedback",
         "/Users/edte/go/src/wns_project/jce",
         "/Users/edte/go/src/wns_project/jce/push"
     ]
