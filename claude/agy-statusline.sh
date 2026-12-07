@@ -6,7 +6,32 @@ INPUT=$(cat)
 # 如需排查 agy 实际传入的 JSON 结构，可取消下面这行注释：
 # printf '%s\n' "$INPUT" > /tmp/agy-statusline-debug.json
 
-printf '%s' "$INPUT" | jq -r '
+SESSION_ID=$(printf '%s' "$INPUT" | jq -r '.session_id // ""')
+CACHE_PCT=""
+if [[ -n "$SESSION_ID" ]]; then
+  TRANSCRIPT="$HOME/.gemini/antigravity-cli/brain/$SESSION_ID/.system_generated/logs/transcript.jsonl"
+  if [[ -f "$TRANSCRIPT" ]]; then
+    CACHE_PCT=$(python3 -c '
+import json, sys
+inp = cache = 0
+with open(sys.argv[1]) as f:
+    for line in f:
+        if "input_tokens" not in line and "cache_read_tokens" not in line:
+            continue
+        try:
+            d = json.loads(line)
+            inp += d.get("input_tokens", 0)
+            cache += d.get("cache_read_tokens", 0)
+        except Exception:
+            pass
+tot = inp + cache
+if tot > 0:
+    print(f"{cache / tot * 100:.1f}")
+' "$TRANSCRIPT" 2>/dev/null || true)
+  fi
+fi
+
+printf '%s' "$INPUT" | jq -r --arg cache_pct "$CACHE_PCT" '
   def slugify:
     ascii_downcase
     | gsub("[[:space:]_]+"; "-")
@@ -78,6 +103,22 @@ printf '%s' "$INPUT" | jq -r '
 
   fmt_model(.model // {}) as $model
   | (.email // "") as $email
+  | (.context_window.used_percentage // null) as $ctx_pct
+  | (
+      if ($ctx_pct | type) == "number" then
+        ((($ctx_pct * 10) + 0.5 | floor) / 10) as $cp
+        | "ctx:\u001b[1m\($cp)%\u001b[0m"
+      else
+        "\u001b[2mctx:--\u001b[0m"
+      end
+    ) as $ctx_str
+  | (
+      if $cache_pct != "" then
+        "cache:\u001b[1m\($cache_pct)%\u001b[0m"
+      else
+        "\u001b[2mcache:--\u001b[0m"
+      end
+    ) as $cache_str
   | (
       (.quota // {})
       | to_entries
@@ -93,6 +134,7 @@ printf '%s' "$INPUT" | jq -r '
   | (
       ["\u001b[1m\($model)\u001b[0m"]
       + (if ($quotas | length) > 0 then $quotas else ["\u001b[2mlimit: --\u001b[0m"] end)
+      + [$ctx_str, $cache_str]
       + (if $email != "" then ["\u001b[2m\($email)\u001b[0m"] else [] end)
     )
   | join("  \u001b[2m·\u001b[0m  ")
