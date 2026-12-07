@@ -1,5 +1,5 @@
 model = "gpt-6.2-sol"
-model_reasoning_effort = "high"
+model_reasoning_effort = "max"
 # model_context_window = 1000000
 # model_auto_compact_token_limit = 900000
 
@@ -267,6 +267,15 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/Users/edte/go/src/push/wns_go_plib"]
+trust_level = "trusted"
+
+[projects."/Users/edte/go/src/push/push-trigger-service"]
+trust_level = "trusted"
+
+[projects."/Users/edte/go/src/qqmusic_platform"]
+trust_level = "trusted"
+
+[projects."/Users/edte/go/src/push/push-heartbeat-consumer"]
 trust_level = "trusted"
 
 [[skills.config]]
