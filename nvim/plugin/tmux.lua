@@ -1,75 +1,40 @@
--- tmux 状态栏和vim 状态栏同步
--- 使用节流机制防止文件描述符耗尽
+-- 在 tmux 中，仅处理同一 pane 内进出/挂起/恢复 nvim 时的状态栏同步；
+-- 跨 pane / 窗口 / 会话切换交给 tmux 自身 hook，避免多 nvim 竞态和切出终端抖动。
 
-local tmux_timer = nil
-local pending_status = nil
+local tmux = vim.env.TMUX
+local pane = vim.env.TMUX_PANE
+if not tmux or tmux == "" or not pane or pane == "" then
+	return
+end
 
-local function set_tmux_status(status)
-	-- 如果已有待处理的相同状态，直接返回
-	if pending_status == status then
-		return
-	end
-	pending_status = status
+local function set_tmux_status(status, sync)
+	local cmd = {
+		"tmux",
+		"if-shell",
+		"-t",
+		pane,
+		"-F",
+		"#{&&:#{pane_active},#{window_active}}",
+		("set -t %s status %s"):format(pane, status),
+	}
 
-	-- 取消之前的定时器
-	if tmux_timer then
-		tmux_timer:stop()
-		tmux_timer:close()
-		tmux_timer = nil
-	end
-
-	-- 延迟执行，合并短时间内的多次调用
-	tmux_timer = vim.uv.new_timer()
-	if tmux_timer then
-		tmux_timer:start(
-			50,
-			0,
-			vim.schedule_wrap(function()
-				if tmux_timer then
-					tmux_timer:stop()
-					tmux_timer:close()
-					tmux_timer = nil
-				end
-				-- 同步执行，避免异步进程累积
-				vim.fn.system({ "tmux", "set", "status", status })
-				pending_status = nil
-			end)
-		)
+	if sync then
+		vim.fn.system(cmd)
+	else
+		vim.system(cmd)
 	end
 end
 
-Autocmd({ "FocusLost", "VimSuspend" }, {
-	group = GroupId("tmux-status-on", { clear = true }),
-	callback = function()
-		set_tmux_status("on")
-	end,
-})
-
--- VimLeavePre 必须同步执行，不能用节流
-Autocmd({ "VimLeavePre" }, {
-	group = GroupId("tmux-status-leave", { clear = true }),
-	callback = function()
-		-- 取消待处理的定时器
-		if tmux_timer then
-			tmux_timer:stop()
-			tmux_timer:close()
-			tmux_timer = nil
-		end
-		-- 同步执行，确保退出前完成
-		vim.fn.system({ "tmux", "set", "status", "on" })
-	end,
-})
-
-Autocmd({ "FocusGained", "VimResume" }, {
+Autocmd({ "VimEnter", "VimResume" }, {
 	group = GroupId("tmux-status-off", { clear = true }),
 	callback = function()
-		set_tmux_status("off")
+		set_tmux_status("off", false)
 	end,
 })
 
-Autocmd({ "VimEnter" }, {
-	group = GroupId("tmux-status-init", { clear = true }),
+Autocmd({ "VimLeavePre", "VimSuspend" }, {
+	group = GroupId("tmux-status-on", { clear = true }),
 	callback = function()
-		set_tmux_status("off")
+		set_tmux_status("on", true)
 	end,
 })

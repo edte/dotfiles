@@ -2,7 +2,7 @@
 #@/db_name	rime_frost
 #@/db_type	userdb
 #@/rime_version	1.16.0
-#@/tick	183586
+#@/tick	184394
 #@/user_id	current
 a 	啊	c=3052 d=2.19279 t=183153
 a 	阿	c=5 d=1 t=118670
@@ -65,7 +65,7 @@ an li shuo 	按理说	c=1 d=1 t=49967
 an lian 	暗恋	c=2 d=1.55267e-24 t=8035
 an mo 	按摩	c=2 d=1.55267e-24 t=8035
 an ni 	安妮	c=2 d=1.99005 t=87514
-an niu 	按钮	c=93 d=1.16358 t=178929
+an niu 	按钮	c=94 d=1 t=183788
 an pai 	安排	c=29 d=1.00861 t=21111
 an qi la 	安琪拉	c=1 d=1 t=36355
 an quan 	安全	c=57 d=1 t=176636
@@ -100,9 +100,9 @@ ao te man 	奥特曼	c=4 d=5.64545e-10 t=8035
 ao tu 	凹凸	c=2 d=1.55267e-24 t=8035
 ao ye 	熬夜	c=12 d=2.37659 t=123704
 ba 	八	c=5 d=3.10534e-24 t=8035
-ba 	吧	c=9657 d=2.79357 t=183245
+ba 	吧	c=9669 d=6.33876 t=184345
 ba 	巴	c=4 d=2.58777e-24 t=8035
-ba 	把	c=1391 d=1.00022 t=183400
+ba 	把	c=1394 d=1.08553 t=184327
 ba 	拔	c=12 d=6.72822e-24 t=8035
 ba 	爸	c=1 d=1.03511e-24 t=8035
 ba 	罢	c=6 d=1 t=101876
@@ -195,7 +195,7 @@ ban ban 	斑斑	c=25 d=1.62189 t=126498
 ban ban 	板板	c=2 d=1.55267e-24 t=8035
 ban bei jiu 	半杯酒	c=6 d=3.62288e-24 t=8035
 ban bei zi 	半辈子	c=1 d=1.03511e-24 t=8035
-ban ben 	版本	c=1548 d=2.83063 t=182899
+ban ben 	版本	c=1552 d=3.43995 t=184079
 ban cheng pin 	半成品	c=1 d=1.03511e-24 t=8035
 ban chuan 	半穿	c=1 d=1 t=154730
 ban cun 	半寸	c=2 d=1 t=96419
@@ -223,14 +223,14 @@ ban ka 	办卡	c=2 d=1.10807 t=46317
 ban lan 	斑斓	c=1 d=1.03511e-24 t=8035
 ban lv 	伴侣	c=4 d=1 t=24731
 ban man 	半满	c=1 d=1 t=15407
-ban nian 	半年	c=63 d=1 t=147565
+ban nian 	半年	c=64 d=1 t=184352
 ban nian duo 	半年多	c=2 d=1.55267e-24 t=8035
 ban nian qian 	半年前	c=2 d=1.55267e-24 t=8035
 ban quan 	版权	c=16 d=1 t=130521
 ban shan yao 	半山腰	c=1 d=1.03511e-24 t=8035
 ban shi 	搬屎	c=2 d=1 t=47711
 ban si bu huo 	半死不活	c=2 d=1.55267e-24 t=8035
-ban tian 	半天	c=87 d=0.1 t=171391
+ban tian 	半天	c=88 d=1 t=184053
 ban xiao shi 	半小时	c=38 d=1 t=94539
 ban xue 	半血	c=2 d=1.55267e-24 t=8035
 ban yan 	扮演	c=0 d=0 t=8035
@@ -240,7 +240,7 @@ ban yun 	搬运	c=1 d=1.03511e-24 t=8035
 ban zhang 	班长	c=1 d=1.03511e-24 t=8035
 ban zhu 	版主	c=1 d=1.03511e-24 t=8035
 ban zhu ren 	班主任	c=1 d=1 t=54116
-ban zi 	板子	c=7 d=4.14044e-24 t=8035
+ban zi 	板子	c=8 d=1 t=184357
 ban zi 	班子	c=2 d=1 t=107156
 ban zi 	绊子	c=1 d=1.03511e-24 t=8035
 ban zou 	伴奏	c=35 d=1 t=58060
@@ -257,7 +257,7 @@ bang gua o 	帮挂哦	c=1 d=1.03511e-24 t=8035
 bang guo 	帮过	c=1 d=1.03511e-24 t=8035
 bang jia 	绑架	c=1 d=1.03511e-24 t=8035
 bang ke 	棒客	c=1 d=1.03511e-24 t=8035
-bang mang 	帮忙	c=851 d=1.72615 t=182435
+bang mang 	帮忙	c=852 d=1.00178 t=183810
 bang ni 	帮你	c=4 d=2.58777e-24 t=8035
 bang shang 	绑上	c=1 d=1.03511e-24 t=8035
 bang shou 	帮手	c=1 d=1.03511e-24 t=8035
@@ -424,12 +424,12 @@ ben fu 	奔赴	c=3 d=1 t=179516
 ben fu wu 	本服务	c=1 d=1 t=121165
 ben guan 	本官	c=1 d=1.03511e-24 t=8035
 ben hang 	本行	c=1 d=1.03511e-24 t=8035
-ben ji 	本机	c=20 d=1 t=105692
+ben ji 	本机	c=21 d=1 t=184255
 ben jin 	本金	c=17 d=1.97045 t=61194
 ben jiu 	本就	c=1 d=1 t=65538
 ben ke 	本科	c=8 d=1 t=122845
 ben ke sheng 	本科生	c=1 d=1.03511e-24 t=8035
-ben lai 	本来	c=237 d=1 t=181750
+ben lai 	本来	c=238 d=1.00001 t=184020
 ben miao 	本秒	c=1 d=1 t=17379
 ben neng 	本能	c=3 d=2.07022e-24 t=8035
 ben qun 	本群	c=5 d=1.90032 t=64980
@@ -486,7 +486,7 @@ bi hui 	避讳	c=1 d=1.03511e-24 t=8035
 bi ji 	笔记	c=18 d=9.83357e-24 t=8035
 bi ji ben 	笔记本	c=33 d=1 t=13977
 bi jiang 	必将	c=2 d=1.55267e-24 t=8035
-bi jiao 	比较	c=816 d=1.00001 t=181114
+bi jiao 	比较	c=818 d=1.52466 t=184370
 bi jiao duo 	比较多	c=2 d=1 t=30211
 bi jiao hao 	比较好	c=3 d=1.00318 t=71681
 bi jiao jiu 	比较就	c=1 d=1.03511e-24 t=8035
@@ -543,7 +543,7 @@ bi zhi 	壁纸	c=1 d=1.03511e-24 t=8035
 bi zhong 	比重	c=2 d=1.55267e-24 t=8035
 bi zi 	鼻子	c=1 d=1.03511e-24 t=8035
 bian 	便	c=1 d=1.03511e-24 t=8035
-bian 	变	c=468 d=1.01916 t=182929
+bian 	变	c=469 d=1.00268 t=184117
 bian 	扁	c=4 d=2.58777e-24 t=8035
 bian 	编	c=24 d=1 t=170364
 bian 	辩	c=1 d=1.03511e-24 t=8035
@@ -571,7 +571,7 @@ bian guo 	变过	c=11 d=1 t=168658
 bian hao 	变好	c=2 d=1.55267e-24 t=8035
 bian hao 	编号	c=5 d=1 t=69160
 bian hei 	变黑	c=2 d=1.55267e-24 t=8035
-bian hua 	变化	c=191 d=1 t=183483
+bian hua 	变化	c=192 d=1.15961 t=183850
 bian huan mo ce 	变幻莫测	c=1 d=1 t=42325
 bian huang 	变黄	c=2 d=1.956 t=27281
 bian hui 	变回	c=2 d=1 t=135868
@@ -653,7 +653,7 @@ biao qian ye 	标签页	c=15 d=1 t=181063
 biao qing 	表情	c=15 d=1 t=103100
 biao qing bao 	表情报	c=1 d=1.03511e-24 t=8035
 biao shi 	标识	c=24 d=1 t=183168
-biao shi 	表示	c=178 d=1 t=183165
+biao shi 	表示	c=180 d=2.08619 t=183644
 biao shi fu 	标识符	c=1 d=1.03511e-24 t=8035
 biao ti 	标题	c=473 d=1.50601 t=179064
 biao tou 	表头	c=4 d=2.58777e-24 t=8035
@@ -774,7 +774,7 @@ bo lv 	博旅	c=1 d=1.03511e-24 t=8035
 bo qi 	勃起	c=1 d=1.03511e-24 t=8035
 bo shi 	博士	c=2 d=1.55267e-24 t=8035
 bo zi 	脖子	c=1 d=1.03511e-24 t=8035
-bu 	不	c=1381 d=0.143283 t=183136
+bu 	不	c=1382 d=1.00761 t=183723
 bu 	布	c=3 d=1 t=138814
 bu 	捕	c=1 d=1.03511e-24 t=8035
 bu 	步	c=15 d=8.2809e-24 t=8035
@@ -965,7 +965,7 @@ bu guang shi 	不光是	c=3 d=2.07022e-24 t=8035
 bu gui 	不贵	c=1 d=1.03511e-24 t=8035
 bu gui fan 	不规范	c=4 d=1 t=168769
 bu gui lv 	不规律	c=1 d=1.03511e-24 t=8035
-bu guo 	不过	c=1331 d=1.14003 t=182726
+bu guo 	不过	c=1335 d=2.81832 t=184044
 bu guo hao xiang 	不过好像	c=1 d=1 t=24443
 bu guo lai 	不过来	c=2 d=1.55267e-24 t=8035
 bu guo lv 	不过滤	c=14 d=1 t=118952
@@ -1126,7 +1126,7 @@ bu mang 	不忙	c=2 d=1.55267e-24 t=8035
 bu mei 	不美	c=1 d=1.03511e-24 t=8035
 bu men 	部门	c=38 d=1 t=164094
 bu ming 	不明	c=1 d=1.03511e-24 t=8035
-bu ming xian 	不明显	c=5 d=1 t=164724
+bu ming xian 	不明显	c=6 d=1 t=184178
 bu mu 	不木	c=1 d=1.03511e-24 t=8035
 bu na 	不拿	c=1 d=1.03511e-24 t=8035
 bu nan 	不难	c=3 d=2.07022e-24 t=8035
@@ -1232,7 +1232,7 @@ bu sheng ji 	不升级	c=4 d=2.58777e-24 t=8035
 bu sheng wa 	不生娃	c=1 d=1 t=74035
 bu sheng xiao 	不生小	c=7 d=4.14044e-24 t=8035
 bu sheng xiao 	不生效	c=3 d=1 t=180624
-bu shi 	不是	c=5555 d=2.59271 t=183331
+bu shi 	不是	c=5564 d=4.72279 t=184325
 bu shi 	步石	c=1 d=1.03511e-24 t=8035
 bu shi ba 	不是叭	c=2 d=1.55267e-24 t=8035
 bu shi cheng 	不是成	c=1 d=1.03511e-24 t=8035
@@ -1290,7 +1290,7 @@ bu tai le 	不太了	c=1 d=1.03511e-24 t=8035
 bu tai neng 	不太能	c=10 d=1 t=69625
 bu tai qing chu 	不太清楚	c=19 d=1.00667 t=176645
 bu tai suan 	不太算	c=1 d=1.03511e-24 t=8035
-bu tai xing 	不太行	c=104 d=1 t=178818
+bu tai xing 	不太行	c=105 d=1 t=184366
 bu tai yi yang 	不太一样	c=42 d=1 t=147633
 bu tao hao 	不讨好	c=1 d=1.03511e-24 t=8035
 bu ti 	不提	c=1 d=1.03511e-24 t=8035
@@ -1375,7 +1375,7 @@ bu xiu 	不修	c=1 d=1.03511e-24 t=8035
 bu xu 	不许	c=12 d=6.72822e-24 t=8035
 bu xu 	不需	c=1 d=1.03511e-24 t=8035
 bu xu die 	不许跌	c=1 d=1.03511e-24 t=8035
-bu xu yao 	不需要	c=396 d=1.00153 t=183457
+bu xu yao 	不需要	c=397 d=1.11962 t=183882
 bu xu yao 	补虚药	c=12 d=6.72822e-24 t=8035
 bu xu yao wo men 	不需要我们	c=1 d=1 t=177922
 bu xu yue 	不续约	c=4 d=2.58777e-24 t=8035
@@ -1417,7 +1417,7 @@ bu ying 	不应	c=2 d=1 t=29786
 bu ying dang 	不应当	c=1 d=1 t=154365
 bu ying gai 	不应该	c=254 d=1.00167 t=180167
 bu ying xiang 	不影响	c=86 d=1 t=181402
-bu yong 	不用	c=1462 d=1.0234 t=183572
+bu yong 	不用	c=1463 d=1.03909 t=184225
 bu yong bao 	不用报	c=1 d=1.03511e-24 t=8035
 bu yong diao 	不用调	c=1 d=1 t=18083
 bu yong dong 	不用动	c=1 d=1 t=80261
@@ -1469,7 +1469,7 @@ bu zhi 	不只	c=69 d=1 t=177817
 bu zhi 	不止	c=3 d=2.07022e-24 t=8035
 bu zhi 	不知	c=1 d=1.03511e-24 t=8035
 bu zhi 	布置	c=1 d=1.03511e-24 t=8035
-bu zhi chi 	不支持	c=362 d=1 t=182391
+bu zhi chi 	不支持	c=365 d=1.40462 t=184361
 bu zhi dao 	不知道	c=766 d=1.01073 t=183222
 bu zhi ding shi 	不知定时	c=2 d=1 t=176649
 bu zhi qian 	不值钱	c=2 d=1 t=156801
@@ -1501,7 +1501,7 @@ bu zuo wei 	不作为	c=1 d=1.03511e-24 t=8035
 ca 	擦	c=2 d=1 t=51186
 ca bian 	擦边	c=5 d=1 t=122822
 cai 	彩	c=30 d=1 t=40004
-cai 	才	c=761 d=1.95786 t=183150
+cai 	才	c=762 d=1.01091 t=184188
 cai 	猜	c=14 d=1 t=46875
 cai 	菜	c=38 d=1 t=134232
 cai 	裁	c=182 d=1 t=181591
@@ -1564,7 +1564,7 @@ cai liao 	材料	c=2 d=1.55267e-24 t=8035
 cai mai 	才买	c=2 d=1 t=75103
 cai mei 	才没	c=1 d=1.03511e-24 t=8035
 cai mo yu 	才摸鱼	c=1 d=1 t=182988
-cai neng 	才能	c=195 d=1 t=182458
+cai neng 	才能	c=196 d=1.00016 t=184202
 cai neng fa 	才能发	c=1 d=1.03511e-24 t=8035
 cai neng jin 	才能进	c=1 d=1 t=109229
 cai neng xia 	才能下	c=1 d=1 t=51468
@@ -1617,7 +1617,7 @@ can kao 	参考	c=139 d=1 t=183459
 can kao xi 	参考系	c=1 d=1.03511e-24 t=8035
 can ku 	残酷	c=1 d=1.03511e-24 t=8035
 can pin 	参聘	c=1 d=1.03511e-24 t=8035
-can shu 	参数	c=722 d=1.55433 t=183557
+can shu 	参数	c=724 d=2.19137 t=183889
 can si 	蚕丝	c=1 d=1.03511e-24 t=8035
 can xuan 	参选	c=1 d=1.03511e-24 t=8035
 can yu 	参与	c=14 d=1 t=165938
@@ -1658,7 +1658,7 @@ ce hua 	策划	c=2 d=0.000277414 t=8035
 ce hui 	测回	c=1 d=1 t=88935
 ce hui 	测绘	c=3 d=1 t=88754
 ce lue 	策略	c=359 d=4.62963 t=167316
-ce lv 	策虑	c=1 d=1.03511e-24 t=8035
+ce lv 	策虑	c=2 d=1 t=183698
 ce ping 	测评	c=2 d=1.55267e-24 t=8035
 ce shi 	测试	c=2824 d=1.00002 t=183186
 ce shi huan jing 	测试环境	c=14 d=1 t=180059
@@ -1797,7 +1797,7 @@ chang pian 	唱片	c=2 d=1.96561 t=110520
 chang qi 	长期	c=10 d=1 t=148210
 chang qing shu 	常青树	c=1 d=1 t=106634
 chang sha 	长沙	c=3 d=1 t=59636
-chang shang 	厂商	c=1451 d=1 t=181193
+chang shang 	厂商	c=1453 d=1.02375 t=184348
 chang shi 	尝试	c=104 d=1 t=181455
 chang shi 	常识	c=4 d=1 t=46899
 chang shi jian 	长时间	c=3 d=2.07022e-24 t=8035
@@ -1811,7 +1811,7 @@ chang wen 	长文	c=1 d=1 t=122794
 chang wen ben 	长文本	c=10 d=1.94649 t=176479
 chang xian 	尝鲜	c=1 d=1.03511e-24 t=8035
 chang yi dian 	长一点	c=2 d=1 t=141265
-chang yong 	常用	c=95 d=1 t=180461
+chang yong 	常用	c=96 d=1 t=184088
 chang zhu 	常驻	c=1 d=1 t=168974
 chang zi 	厂子	c=1 d=1.03511e-24 t=8035
 chao 	吵	c=26 d=1 t=109842
@@ -1830,7 +1830,7 @@ chao di 	抄底	c=2 d=1.55267e-24 t=8035
 chao ding 	超订	c=15 d=1.71177 t=28936
 chao feng 	嘲讽	c=6 d=1 t=40988
 chao gu 	炒股	c=16 d=1 t=137796
-chao guo 	超过	c=107 d=1.98511 t=165479
+chao guo 	超过	c=108 d=1 t=184382
 chao ji 	超级	c=12 d=0.1 t=117590
 chao ji dao 	超级稻	c=1 d=1 t=98676
 chao ji diao 	超级雕	c=1 d=1 t=117591
@@ -1878,13 +1878,13 @@ chen hui 	晨会	c=10 d=1 t=118885
 chen ji 	趁机	c=1 d=1.03511e-24 t=8035
 chen jin 	沉浸	c=2 d=1.53407e-05 t=8035
 chen man 	尘螨	c=1 d=1.03511e-24 t=8035
-chen mi 	沉迷	c=9 d=1.96561 t=122295
+chen mi 	沉迷	c=10 d=1 t=183955
 chen mo 	沉默	c=4 d=2.58777e-24 t=8035
 chen nian 	陈年	c=1 d=1.03511e-24 t=8035
 chen zhi 	称职	c=1 d=1.03511e-24 t=8035
 cheng 	乘	c=1 d=1.03511e-24 t=8035
 cheng 	城	c=38 d=1 t=25413
-cheng 	成	c=575 d=1.0171 t=179882
+cheng 	成	c=576 d=1 t=183691
 cheng 	撑	c=15 d=1 t=162863
 cheng 	称	c=8 d=4.658e-24 t=8035
 cheng 	程	c=5 d=3.10534e-24 t=8035
@@ -2049,7 +2049,7 @@ chong zhuang 	重装	c=122 d=1.0001 t=155063
 chong zu 	充足	c=2 d=1 t=125595
 chong zu 	重组	c=1 d=1.03511e-24 t=8035
 chong zuo 	重做	c=6 d=3.62288e-24 t=8035
-chou 	丑	c=64 d=1 t=147813
+chou 	丑	c=65 d=1 t=184305
 chou 	仇	c=1 d=1.03511e-24 t=8035
 chou 	抽	c=83 d=1.63265 t=178969
 chou 	臭	c=3 d=1 t=117152
@@ -2062,7 +2062,7 @@ chou jiang 	抽奖	c=6 d=3.62288e-24 t=8035
 chou jiao 	臭脚	c=5 d=1 t=176331
 chou kong 	抽空	c=2 d=1 t=165403
 chou ti 	抽屉	c=4 d=1 t=11483
-chou xiang 	抽象	c=36 d=2.4424 t=178820
+chou xiang 	抽象	c=38 d=1.80654 t=183657
 chou xue 	抽血	c=6 d=1 t=108002
 chou yan 	抽烟	c=2 d=1 t=123502
 chou yang 	抽样	c=18 d=1.00245 t=171628
@@ -2157,7 +2157,7 @@ chu zu ce 	出祖册	c=1 d=1.03511e-24 t=8035
 chu zu wu 	出租屋	c=4 d=1 t=35923
 chuai san 	揣三	c=1 d=1.03511e-24 t=8035
 chuan 	串	c=80 d=1 t=163228
-chuan 	传	c=914 d=1.15646 t=183436
+chuan 	传	c=916 d=1.57582 t=183865
 chuan 	喘	c=1 d=1.03511e-24 t=8035
 chuan 	川	c=8 d=4.658e-24 t=8035
 chuan 	穿	c=13 d=1 t=21495
@@ -2227,7 +2227,7 @@ chui zhi 	垂直	c=31 d=1.65618e-23 t=8035
 chui zi 	锤子	c=36 d=1 t=109835
 chun 	春	c=2 d=1 t=121675
 chun 	纯	c=64 d=1.00008 t=182162
-chun 	蠢	c=3 d=2.07022e-24 t=8035
+chun 	蠢	c=4 d=1 t=183995
 chun ai 	纯爱	c=1 d=1.03511e-24 t=8035
 chun chun yu dong 	蠢蠢欲动	c=2 d=1.55267e-24 t=8035
 chun hei 	纯黑	c=1 d=1.03511e-24 t=8035
@@ -2394,7 +2394,7 @@ da die 	大跌	c=7 d=4.14044e-24 t=8035
 da dou shi 	大都是	c=3 d=2.07022e-24 t=8035
 da du xiao 	大毒枭	c=1 d=1 t=133756
 da duan 	大端	c=1 d=1.03511e-24 t=8035
-da duan 	打断	c=1 d=1.03511e-24 t=8035
+da duan 	打断	c=2 d=1 t=184364
 da duo 	大多	c=4 d=0.1 t=23693
 da duo ren 	大多人	c=2 d=1.55267e-24 t=8035
 da duo shi 	大多是	c=2 d=1.55267e-24 t=8035
@@ -2623,7 +2623,7 @@ dai kuan 	带宽	c=3 d=1 t=181000
 dai kuan 	贷款	c=4 d=1 t=117384
 dai lai 	带来	c=10 d=2.62623 t=131886
 dai li 	代理	c=60 d=1.02338 t=120376
-dai ma 	代码	c=895 d=1.01644 t=182563
+dai ma 	代码	c=898 d=1.60316 t=184187
 dai ren 	待人	c=1 d=1.03511e-24 t=8035
 dai ru 	代入	c=1 d=1 t=82195
 dai ru 	带入	c=2 d=1 t=82194
@@ -2649,13 +2649,13 @@ dai zhu 	逮住	c=15 d=1 t=177691
 dai zou 	带走	c=2 d=1 t=40315
 dai zou le 	带走了	c=1 d=1.03511e-24 t=8035
 dan 	但	c=30 d=1 t=94405
-dan 	单	c=304 d=1.00518 t=179973
+dan 	单	c=305 d=1 t=184134
 dan 	淡	c=4 d=1 t=27829
 dan 	蛋	c=18 d=1 t=117255
 dan ce 	单侧	c=3 d=2.07022e-24 t=8035
 dan che 	单车	c=1 d=1.03511e-24 t=8035
 dan chu 	淡出	c=3 d=2.07022e-24 t=8035
-dan chun 	单纯	c=118 d=1 t=182606
+dan chun 	单纯	c=119 d=1.00018 t=184326
 dan ci 	单次	c=2 d=1 t=173039
 dan ci 	单词	c=35 d=1 t=173038
 dan cun 	单村	c=12 d=6.72822e-24 t=8035
@@ -2683,7 +2683,7 @@ dan ren 	单人	c=1 d=1.03511e-24 t=8035
 dan sha 	单杀	c=1 d=1 t=115515
 dan shen 	单身	c=5 d=3.10534e-24 t=8035
 dan sheng 	诞生	c=2 d=1.55267e-24 t=8035
-dan shi 	但是	c=3489 d=1.2569 t=183426
+dan shi 	但是	c=3493 d=3.31426 t=184010
 dan shi bing 	单士兵	c=1 d=1.03511e-24 t=8035
 dan shi bu neng 	但是不能	c=1 d=1 t=174911
 dan shi mei you 	但是没有	c=1 d=1.03511e-24 t=8035
@@ -2709,7 +2709,7 @@ dan you 	担忧	c=1 d=1.03511e-24 t=8035
 dan yuan 	单元	c=4 d=1 t=164623
 dan zhang 	单张	c=1 d=1.03511e-24 t=8035
 dan zhi shi 	但只是	c=1 d=0.000155323 t=8035
-dan zi 	单子	c=69 d=1 t=178452
+dan zi 	单子	c=70 d=1 t=184161
 dang 	党	c=4 d=2.58777e-24 t=8035
 dang 	当	c=141 d=1 t=181325
 dang 	挡	c=9 d=5.17556e-24 t=8035
@@ -2739,8 +2739,8 @@ dang yue 	当月	c=1 d=1.03511e-24 t=8035
 dang zhen 	当真	c=1 d=1.03511e-24 t=8035
 dang zuo 	当作	c=8 d=1 t=181287
 dao 	倒	c=72 d=1 t=156419
-dao 	刀	c=89 d=1 t=176679
-dao 	到	c=2307 d=1.72617 t=183430
+dao 	刀	c=90 d=1 t=183968
+dao 	到	c=2310 d=1.23086 t=184330
 dao 	导	c=87 d=1.05521 t=171480
 dao 	岛	c=172 d=1.00001 t=183170
 dao 	道	c=7 d=4.14044e-24 t=8035
@@ -2814,9 +2814,9 @@ dao zhe 	到这	c=1 d=1 t=13616
 dao zhi 	到职	c=1 d=1.03511e-24 t=8035
 dao zhi 	导致	c=524 d=1.00102 t=176077
 dao zhi de 	导致的	c=3 d=1 t=133223
-de 	得	c=1459 d=3.70426 t=182418
+de 	得	c=1460 d=1.00056 t=184177
 de 	德	c=7 d=4.14044e-24 t=8035
-de 	的	c=34290 d=12.3926 t=183556
+de 	的	c=34342 d=14.1835 t=184372
 de bu dao 	得不到	c=1 d=1.03511e-24 t=8035
 de chu 	得出	c=2 d=1.55267e-24 t=8035
 de dao 	得到	c=75 d=1 t=170870
@@ -2827,7 +2827,7 @@ de le 	得了	c=4 d=2.58777e-24 t=8035
 de xin ying shou 	得心应手	c=1 d=1.03511e-24 t=8035
 den 	扽	c=2 d=1.55267e-24 t=8035
 deng 	灯	c=17 d=1 t=14157
-deng 	登	c=209 d=1.05614 t=182049
+deng 	登	c=210 d=1.00017 t=183798
 deng 	等	c=539 d=1 t=183315
 deng 	邓	c=3 d=2.07022e-24 t=8035
 deng bu 	邓埠	c=1 d=1.03511e-24 t=8035
@@ -2853,7 +2853,7 @@ deng jia 	等价	c=1 d=1.03511e-24 t=8035
 deng jia yu 	等价于	c=1 d=1.03511e-24 t=8035
 deng lai shi 	等来是	c=1 d=1.03511e-24 t=8035
 deng lao ban 	等老板	c=1 d=1 t=112775
-deng lu 	登录	c=538 d=1.00053 t=182254
+deng lu 	登录	c=540 d=1.9053 t=183792
 deng lu 	登陆	c=2 d=7.79861e-17 t=8035
 deng lu jiu xing 	登录就行	c=1 d=1.03511e-24 t=8035
 deng lu le 	等路了	c=1 d=1.03511e-24 t=8035
@@ -3000,7 +3000,7 @@ di zi 	弟子	c=2 d=1.55267e-24 t=8035
 dian 	典	c=1 d=1.03511e-24 t=8035
 dian 	店	c=14 d=1 t=103026
 dian 	殿	c=1 d=1.03511e-24 t=8035
-dian 	点	c=2030 d=2.14068 t=183472
+dian 	点	c=2033 d=3.20298 t=183803
 dian 	电	c=23 d=1 t=104415
 dian 	颠	c=1 d=1.03511e-24 t=8035
 dian ban 	点半	c=3 d=1 t=56264
@@ -3140,11 +3140,11 @@ ding shi qi 	定时器	c=4 d=2.58777e-24 t=8035
 ding shi ren wu 	定时任务	c=1 d=1.03511e-24 t=8035
 ding si 	顶死	c=1 d=1.03511e-24 t=8035
 ding tou 	定投	c=3 d=2.07022e-24 t=8035
-ding wei 	定位	c=123 d=1.00043 t=181540
+ding wei 	定位	c=124 d=1 t=184189
 ding xiang 	定向	c=2 d=1.55267e-24 t=8035
 ding xing 	定性	c=2 d=1 t=116933
-ding yi 	定义	c=74 d=2.76969 t=179040
-ding yue 	订阅	c=313 d=1.93239 t=183501
+ding yi 	定义	c=75 d=1 t=184091
+ding yue 	订阅	c=319 d=2.72661 t=184090
 ding ze 	定责	c=1 d=1.03511e-24 t=8035
 ding zhe 	盯着	c=1 d=1.03511e-24 t=8035
 ding zhen 	丁真	c=2 d=1.55267e-24 t=8035
@@ -3208,10 +3208,10 @@ dou 	兜	c=1 d=1.03511e-24 t=8035
 dou 	抖	c=14 d=7.7633e-24 t=8035
 dou 	斗	c=11 d=6.21069e-24 t=8035
 dou 	豆	c=3 d=2.07022e-24 t=8035
-dou 	都	c=3790 d=1.18763 t=183466
+dou 	都	c=3794 d=1.74033 t=184381
 dou ba 	都把	c=1 d=1.03511e-24 t=8035
 dou ban 	豆瓣	c=7 d=4.14044e-24 t=8035
-dou bao 	豆包	c=9 d=1 t=180901
+dou bao 	豆包	c=10 d=1 t=184108
 dou bei 	都被	c=28 d=1 t=143752
 dou bi 	都比	c=4 d=1 t=142970
 dou bi wo 	都比我	c=2 d=1.55267e-24 t=8035
@@ -3423,7 +3423,7 @@ dou xiu 	都修	c=1 d=1.03511e-24 t=8035
 dou xu yao 	都需要	c=6 d=1 t=164659
 dou xuan 	都选	c=1 d=1 t=51308
 dou ya 	豆芽	c=1 d=1.03511e-24 t=8035
-dou yao 	都要	c=297 d=1 t=182120
+dou yao 	都要	c=298 d=1.00006 t=184062
 dou yi ge 	都一个	c=1 d=1.03511e-24 t=8035
 dou yi jing 	都已经	c=1 d=1.03511e-24 t=8035
 dou yi yang 	都一样	c=31 d=1 t=172336
@@ -3457,7 +3457,7 @@ du 	堵	c=7 d=1 t=25813
 du 	度	c=70 d=1 t=147599
 du 	毒	c=2 d=1 t=173253
 du 	独	c=1 d=1.03511e-24 t=8035
-du 	读	c=323 d=1 t=183226
+du 	读	c=324 d=1.00844 t=184181
 du 	赌	c=1 d=1.03511e-24 t=8035
 du bo 	赌博	c=5 d=3.10534e-24 t=8035
 du cai 	独裁	c=1 d=1.03511e-24 t=8035
@@ -3527,7 +3527,7 @@ duan yu 	短语	c=3 d=9.08103e-14 t=8035
 duan zhang qu yi 	断章取义	c=1 d=1.03511e-24 t=8035
 duan zi 	段子	c=2 d=1.55267e-24 t=8035
 dui 	堆	c=23 d=1 t=28118
-dui 	对	c=1968 d=1.01569 t=183471
+dui 	对	c=1969 d=1.4541 t=183632
 dui 	队	c=3 d=1 t=153006
 dui a 	对啊	c=16 d=1 t=158946
 dui ba 	对吧	c=94 d=1 t=66789
@@ -3601,7 +3601,7 @@ dun hao 	顿号	c=2 d=1.55267e-24 t=8035
 dun zai 	蹲在	c=0 d=0.1 t=36419
 dun zai na 	蹲在那	c=1 d=1 t=36420
 dun zhe 	蹲着	c=1 d=1 t=39158
-duo 	多	c=1507 d=1.17879 t=183204
+duo 	多	c=1509 d=1.28725 t=184063
 duo 	夺	c=2 d=1.55267e-24 t=8035
 duo 	躲	c=1 d=1.03511e-24 t=8035
 duo an 	多按	c=1 d=1.03511e-24 t=8035
@@ -3631,7 +3631,7 @@ duo fen zhong 	多分钟	c=1 d=1 t=109110
 duo gan 	多干	c=1 d=1 t=132708
 duo gan 	舵杆	c=1 d=1 t=110871
 duo gao 	多高	c=8 d=1 t=34773
-duo ge 	多个	c=121 d=1 t=181336
+duo ge 	多个	c=123 d=1.98511 t=183859
 duo ge hong 	多个宏	c=1 d=1.03511e-24 t=8035
 duo gei 	多给	c=1 d=1.03511e-24 t=8035
 duo guang biao 	多光标	c=7 d=2.93327 t=107534
@@ -3644,7 +3644,7 @@ duo ji 	多级	c=4 d=1 t=171861
 duo jia 	多加	c=11 d=1 t=36948
 duo jia 	多家	c=1 d=1.03511e-24 t=8035
 duo jiao 	多交	c=1 d=1.03511e-24 t=8035
-duo jiu 	多久	c=248 d=1 t=181208
+duo jiu 	多久	c=249 d=1 t=183825
 duo kai 	多开	c=4 d=1 t=166432
 duo kai ge 	多开个	c=1 d=1.03511e-24 t=8035
 duo kan 	多看	c=1 d=1.03511e-24 t=8035
@@ -3672,7 +3672,7 @@ duo qing 	多请	c=1 d=1.03511e-24 t=8035
 duo ren 	多人	c=8 d=1.0003 t=111400
 duo shai 	多晒	c=1 d=1.03511e-24 t=8035
 duo shang 	多上	c=2 d=0.00132678 t=8035
-duo shao 	多少	c=556 d=1.01528 t=182732
+duo shao 	多少	c=559 d=1.68996 t=184358
 duo shao bei 	多少倍	c=1 d=1 t=106569
 duo shao du 	多少度	c=1 d=1.03511e-24 t=8035
 duo shao ge 	多少个	c=1 d=1 t=74368
@@ -3754,7 +3754,7 @@ e yu 	鳄鱼	c=188 d=1 t=127575
 e yun 	厄运	c=1 d=1.03511e-24 t=8035
 e zhe 	饿着	c=1 d=1 t=103035
 ei 	欸	c=1 d=1.03511e-24 t=8035
-en 	嗯	c=5 d=3.10534e-24 t=8035
+en 	嗯	c=6 d=1 t=183987
 en chou 	恩仇	c=1 d=1.03511e-24 t=8035
 en en 	嗯嗯	c=11 d=6.21069e-24 t=8035
 eng er 	嗯而	c=1 d=1 t=123664
@@ -3824,7 +3824,7 @@ er you 	二游	c=5 d=1 t=122241
 er zai 	而在	c=1 d=1.03511e-24 t=8035
 er zi 	儿子	c=11 d=6.21069e-24 t=8035
 er zu 	二组	c=1 d=1.03511e-24 t=8035
-fa 	发	c=6203 d=1.21216 t=183418
+fa 	发	c=6205 d=1.08242 t=184378
 fa 	法	c=22 d=1 t=138835
 fa 	罚	c=3 d=2.07022e-24 t=8035
 fa bai 	发白	c=1 d=1 t=107951
@@ -4040,7 +4040,7 @@ fang 	房	c=70 d=1 t=169253
 fang 	放	c=390 d=2.91353 t=181039
 fang 	方	c=45 d=1 t=180521
 fang 	防	c=8 d=4.658e-24 t=8035
-fang an 	方案	c=155 d=1.00002 t=183448
+fang an 	方案	c=156 d=1.0098 t=184373
 fang bian 	方便	c=228 d=1.85642 t=179045
 fang bian dian 	方便点	c=2 d=1.55267e-24 t=8035
 fang bian kan 	方便看	c=1 d=1 t=11980
@@ -4085,7 +4085,7 @@ fang mian 	方面	c=19 d=1 t=159398
 fang qi 	放弃	c=43 d=1 t=71817
 fang ru 	放入	c=2 d=1.55267e-24 t=8035
 fang shang qu 	放上去	c=2 d=1 t=147886
-fang shi 	方式	c=247 d=1 t=183077
+fang shi 	方式	c=248 d=1.00454 t=184156
 fang shou 	防守	c=1 d=1.03511e-24 t=8035
 fang si 	放肆	c=2 d=1 t=89890
 fang song 	放松	c=1 d=1.03511e-24 t=8035
@@ -4103,7 +4103,7 @@ fang yang 	放养	c=1 d=1.03511e-24 t=8035
 fang yi qi 	放一起	c=1 d=1 t=50328
 fang yu 	防御	c=6 d=1 t=160268
 fang yu xing 	防御性	c=1 d=1.03511e-24 t=8035
-fang zai 	放在	c=154 d=1.00533 t=180168
+fang zai 	放在	c=155 d=1 t=184123
 fang zai na 	放在那	c=1 d=1.03511e-24 t=8035
 fang zhang 	方丈	c=2 d=1.55267e-24 t=8035
 fang zhe 	放着	c=2 d=1 t=14207
@@ -4119,9 +4119,9 @@ fe tu 	𫸴图	c=1 d=1 t=151913
 fei 	废	c=23 d=1 t=69759
 fei 	菲	c=1 d=1.03511e-24 t=8035
 fei 	费	c=6 d=1 t=88449
-fei 	非	c=225 d=1 t=175897
+fei 	非	c=227 d=1.99501 t=183697
 fei 	飞	c=13 d=1 t=179792
-fei chang 	非常	c=83 d=1 t=175748
+fei chang 	非常	c=84 d=1 t=183994
 fei chang da 	非常大	c=1 d=1 t=155290
 fei chang di 	非常低	c=3 d=1 t=170956
 fei chang duo 	非常多	c=2 d=1.55267e-24 t=8035
@@ -4195,7 +4195,7 @@ fen hong 	粉红	c=1 d=1.03511e-24 t=8035
 fen ji 	分级	c=1 d=1.03511e-24 t=8035
 fen jia 	分家	c=2 d=1.55267e-24 t=8035
 fen kai 	分开	c=283 d=1.00017 t=182302
-fen lei 	分类	c=190 d=1 t=182053
+fen lei 	分类	c=194 d=2.24767 t=183836
 fen lei xing 	分类型	c=1 d=1.03511e-24 t=8035
 fen li 	分离	c=10 d=2.25813 t=18176
 fen li 	分立	c=1 d=1.03511e-24 t=8035
@@ -4238,7 +4238,7 @@ fen xiang 	分享	c=22 d=1 t=128749
 fen ye 	分页	c=41 d=1.86502 t=37942
 fen ye qi 	分页起	c=1 d=1.03511e-24 t=8035
 fen zhe me 	分这么	c=1 d=1.03511e-24 t=8035
-fen zhi 	分支	c=241 d=4.41315 t=178521
+fen zhi 	分支	c=243 d=1.84366 t=184172
 fen zhong 	分钟	c=352 d=1.61618 t=166796
 fen zi 	分子	c=6 d=1 t=107169
 fen zong 	分鬃	c=6 d=1 t=55513
@@ -4367,7 +4367,7 @@ fu tian 	福田	c=2 d=1.55267e-24 t=8035
 fu tu 	附图	c=16 d=1 t=89912
 fu wen ben 	富文本	c=2 d=1 t=171732
 fu weng 	富翁	c=5 d=1 t=105775
-fu wu 	服务	c=1479 d=1.0944 t=180823
+fu wu 	服务	c=1480 d=1 t=184332
 fu wu chuang 	服务窗	c=2 d=1.55267e-24 t=8035
 fu wu duan 	服务端	c=14 d=1.8825 t=114083
 fu wu li 	服务里	c=1 d=1.03511e-24 t=8035
@@ -4389,7 +4389,7 @@ fu xuan 	复选	c=1 d=1.03511e-24 t=8035
 fu yan 	复验	c=1 d=1.03511e-24 t=8035
 fu yan 	敷衍	c=2 d=1 t=183230
 fu ye 	副业	c=8 d=1 t=144510
-fu yong 	复用	c=186 d=1 t=183553
+fu yong 	复用	c=189 d=2.36004 t=184027
 fu yong 	服用	c=1 d=1.53909e-14 t=8035
 fu yu 	富裕	c=1 d=1.03511e-24 t=8035
 fu za 	复杂	c=70 d=1 t=181395
@@ -4410,7 +4410,7 @@ fu zong tong 	副总统	c=1 d=1.03511e-24 t=8035
 fu zui 	负罪	c=1 d=1.03511e-24 t=8035
 ga ga 	嘎嘎	c=1 d=1.03511e-24 t=8035
 gai 	丐	c=1 d=1.03511e-24 t=8035
-gai 	改	c=2770 d=3.34576 t=183469
+gai 	改	c=2779 d=2.91182 t=184334
 gai 	盖	c=8 d=1 t=138825
 gai 	该	c=206 d=1 t=182576
 gai ba 	改吧	c=7 d=1 t=157594
@@ -4422,12 +4422,12 @@ gai biao 	改表	c=1 d=1 t=33266
 gai bu hui 	该不会	c=4 d=2.58777e-24 t=8035
 gai bu liao 	改不了	c=11 d=1 t=174843
 gai cha 	改查	c=5 d=1 t=178433
-gai cheng 	改成	c=303 d=1.02305 t=183435
+gai cheng 	改成	c=304 d=1.24977 t=183717
 gai cuo 	改错	c=10 d=1 t=140538
 gai dai ma 	该代码	c=2 d=1 t=114389
 gai dao 	改到	c=1 d=1.03511e-24 t=8035
 gai de 	改得	c=1 d=1.03511e-24 t=8035
-gai dong 	改动	c=504 d=1.00002 t=180696
+gai dong 	改动	c=508 d=1.75198 t=184174
 gai dong dian 	改动点	c=7 d=0.000249763 t=8035
 gai fa 	该法	c=1 d=1.03511e-24 t=8035
 gai gai 	改改	c=13 d=7.24582e-24 t=8035
@@ -4493,7 +4493,7 @@ gan ji nian 	干几年	c=1 d=1 t=74160
 gan jian 	杆件	c=1 d=1 t=177547
 gan jin 	赶紧	c=11 d=1 t=130763
 gan jing 	干净	c=4 d=2.58777e-24 t=8035
-gan jue 	感觉	c=1814 d=3.43192 t=182954
+gan jue 	感觉	c=1819 d=2.48211 t=184303
 gan kai 	感慨	c=2 d=1 t=178026
 gan kai 	敢开	c=1 d=1.03511e-24 t=8035
 gan le 	干了	c=1 d=1.03511e-24 t=8035
@@ -4574,7 +4574,7 @@ gang wo 	刚我	c=1 d=1 t=126281
 gang xiang 	刚想	c=6 d=3.62288e-24 t=8035
 gang yong 	刚用	c=2 d=1.55267e-24 t=8035
 gao 	告	c=8 d=0.0374406 t=8035
-gao 	搞	c=408 d=1.60386 t=183330
+gao 	搞	c=410 d=1.99477 t=183965
 gao 	稿	c=4 d=1.00001 t=158696
 gao 	高	c=375 d=1 t=180908
 gao ba 	高吧	c=1 d=1 t=109160
@@ -4615,7 +4615,7 @@ gao liang 	高亮	c=189 d=1 t=134907
 gao lou 	高楼	c=2 d=1.55267e-24 t=8035
 gao lou da sha 	高楼大厦	c=1 d=1.03511e-24 t=8035
 gao pei zhi 	高配置	c=1 d=1.03511e-24 t=8035
-gao pin 	高频	c=27 d=1.97531 t=178975
+gao pin 	高频	c=28 d=1 t=183953
 gao qiang du 	高强度	c=6 d=1 t=126070
 gao san 	高三	c=1 d=1.03511e-24 t=8035
 gao sha 	搞啥	c=1 d=1.03511e-24 t=8035
@@ -4648,7 +4648,7 @@ gao zhi 	告知	c=1 d=1.03511e-24 t=8035
 gao zhong 	高中	c=14 d=1 t=154848
 gao zhong di 	高中低	c=1 d=0.156453 t=8035
 gao zi 	稿子	c=1 d=1 t=165424
-ge 	个	c=4683 d=1.28882 t=183267
+ge 	个	c=4686 d=1.49694 t=184160
 ge 	割	c=4 d=1 t=26273
 ge 	各	c=36 d=1.00232 t=132487
 ge 	哥	c=358 d=1.1836 t=182370
@@ -4706,7 +4706,7 @@ ge wei 	各位	c=2 d=1.55267e-24 t=8035
 ge wei shu 	个位数	c=8 d=1 t=173399
 ge xin 	革新	c=3 d=2.07022e-24 t=8035
 ge xing 	个性	c=10 d=1 t=120050
-ge xing hua 	个性化	c=548 d=2.85041 t=183544
+ge xing hua 	个性化	c=554 d=4.39944 t=183887
 ge yang 	各样	c=1 d=1 t=9829
 ge yang xian 	郃阳县	c=1 d=1 t=40503
 ge yi 	个亿	c=1 d=1.03511e-24 t=8035
@@ -4720,7 +4720,7 @@ ge zhe ge 	个这个	c=1 d=1.03511e-24 t=8035
 ge zhong 	各种	c=218 d=1.01448 t=182678
 ge zhong wo 	各种我	c=1 d=1 t=9509
 ge zi 	各自	c=7 d=1 t=177557
-gei 	给	c=1505 d=1.1215 t=183543
+gei 	给	c=1508 d=1.75326 t=184293
 gei bu liao 	给不了	c=1 d=1 t=168292
 gei chu 	给出	c=7 d=4.14044e-24 t=8035
 gei chu lai 	给出来	c=1 d=1.03511e-24 t=8035
@@ -4761,13 +4761,13 @@ gei yi xie 	给一些	c=3 d=1 t=84304
 gei zi ji 	给自己	c=1 d=1.03511e-24 t=8035
 gen 	根	c=19 d=1.03511e-23 t=8035
 gen 	跟	c=185 d=1.49659 t=166473
-gen ban 	跟班	c=1 d=1 t=183505
+gen ban 	跟班	c=2 d=1.13399 t=183907
 gen ben 	根本	c=78 d=1 t=169675
 gen bu shang 	跟不上	c=7 d=1.00029 t=155633
 gen ce 	跟测	c=27 d=1 t=128705
 gen de shang 	跟的上	c=1 d=1.03511e-24 t=8035
 gen jin 	跟进	c=13 d=7.24582e-24 t=8035
-gen ju 	根据	c=328 d=1.00015 t=181752
+gen ju 	根据	c=329 d=1.00005 t=183744
 gen ju chuan 	根据传	c=1 d=1.03511e-24 t=8035
 gen ke hu duan 	跟客户端	c=1 d=1 t=142377
 gen lai 	跟来	c=1 d=1.03511e-24 t=8035
@@ -4908,7 +4908,7 @@ gong ling 	工龄	c=2 d=1.55267e-24 t=8035
 gong lue 	攻略	c=2 d=1 t=38662
 gong mian 	共勉	c=1 d=1.03511e-24 t=8035
 gong n 	共𠮾	c=1 d=4.32226e-15 t=8035
-gong neng 	功能	c=643 d=1.00001 t=183550
+gong neng 	功能	c=644 d=1.0703 t=184081
 gong niu 	公牛	c=1 d=1.03511e-24 t=8035
 gong pai 	工牌	c=2 d=1.55267e-24 t=8035
 gong ping 	公平	c=1 d=1 t=152145
@@ -4950,7 +4950,7 @@ gong zhu 	公主	c=1 d=1.03511e-24 t=8035
 gong zi 	公子	c=1 d=1.03511e-24 t=8035
 gong zi 	工资	c=123 d=1 t=169797
 gong zuo 	工作	c=187 d=1.0032 t=180464
-gong zuo liang 	工作量	c=52 d=1 t=71351
+gong zuo liang 	工作量	c=53 d=1 t=184016
 gong zuo liu 	工作流	c=6 d=3.62288e-24 t=8035
 gong zuo qu 	工作区	c=2 d=1.55267e-24 t=8035
 gong zuo ri 	工作日	c=4 d=1 t=133704
@@ -4958,7 +4958,7 @@ gong zuo shang 	工作上	c=2 d=1 t=180568
 gong zuo yong 	工作用	c=1 d=1.03511e-24 t=8035
 gong zuo zhan 	工作站	c=1 d=1.03511e-24 t=8035
 gou 	勾	c=5 d=1 t=90743
-gou 	够	c=72 d=1 t=181486
+gou 	够	c=73 d=1 t=184274
 gou 	构	c=1 d=1.03511e-24 t=8035
 gou 	沟	c=2 d=1.55267e-24 t=8035
 gou 	狗	c=198 d=1 t=177471
@@ -5006,7 +5006,7 @@ gu gu ga ga 	咕咕嘎嘎	c=2 d=1.55267e-24 t=8035
 gu gua en 	古挂嗯	c=1 d=1.03511e-24 t=8035
 gu hua 	固化	c=1 d=1 t=47147
 gu hui he 	骨灰盒	c=1 d=1.03511e-24 t=8035
-gu ji 	估计	c=684 d=1.26444 t=183507
+gu ji 	估计	c=686 d=1.61197 t=184082
 gu ji 	顾忌	c=1 d=1.03511e-24 t=8035
 gu ji chang 	股机场	c=1 d=1.03511e-24 t=8035
 gu ji shi 	估计是	c=1 d=1.03511e-24 t=8035
@@ -5050,10 +5050,10 @@ gua zai 	挂载	c=9 d=1 t=137060
 gua zhe 	挂着	c=6 d=3.62288e-24 t=8035
 gua zi 	瓜子	c=2 d=1.55267e-24 t=8035
 guai 	乖	c=1 d=1.03511e-24 t=8035
-guai 	怪	c=304 d=1.10807 t=179862
+guai 	怪	c=305 d=1 t=184339
 guai bao bao 	乖宝宝	c=1 d=1.03511e-24 t=8035
 guai bu de 	怪不得	c=26 d=1 t=162441
-guai guai 	怪怪	c=28 d=1.75201 t=163937
+guai guai 	怪怪	c=29 d=1 t=183783
 guai lie 	怪列	c=3 d=1 t=55425
 guai lie 	怪猎	c=2 d=1.90032 t=55449
 guai shi 	怪事	c=1 d=1.03511e-24 t=8035
@@ -5090,7 +5090,7 @@ guan kai 	关开	c=1 d=1.03511e-24 t=8035
 guan kan 	观看	c=1 d=1.03511e-24 t=8035
 guan kong 	管控	c=5 d=3.10534e-24 t=8035
 guan li 	惯例	c=1 d=1 t=126335
-guan li 	管理	c=345 d=1 t=182686
+guan li 	管理	c=346 d=1.00681 t=183684
 guan li ceng 	管理层	c=1 d=1 t=26562
 guan li duan 	管理段	c=8 d=1 t=43877
 guan li duan 	管理端	c=29 d=1.12431 t=174623
@@ -5155,7 +5155,7 @@ gui 	跪	c=28 d=1.50091e-23 t=8035
 gui 	鬼	c=36 d=1 t=182985
 gui 	龟	c=8 d=1 t=105318
 gui a 	贵啊	c=1 d=1 t=37188
-gui bi 	规避	c=1 d=1.03511e-24 t=8035
+gui bi 	规避	c=2 d=1 t=184203
 gui bian 	诡辩	c=1 d=1.03511e-24 t=8035
 gui chui deng 	鬼吹灯	c=1 d=1 t=91694
 gui ding 	规定	c=19 d=1.00161 t=130603
@@ -5179,7 +5179,7 @@ gui xia 	跪下	c=1 d=1.03511e-24 t=8035
 gui xin 	归心	c=1 d=1.03511e-24 t=8035
 gui yang 	贵阳	c=1 d=1 t=104123
 gui yin 	归因	c=2 d=1.55267e-24 t=8035
-gui ze 	规则	c=161 d=1 t=155426
+gui ze 	规则	c=162 d=1 t=184207
 gui zhi dao 	鬼知道	c=1 d=1 t=27444
 gui zhong 	贵重	c=1 d=1.03511e-24 t=8035
 gui zhou 	贵州	c=3 d=1 t=30309
@@ -5193,7 +5193,7 @@ gun dong tiao 	滚动条	c=2 d=1.55267e-24 t=8035
 gun ping 	滚屏	c=1 d=1 t=106858
 guo 	国	c=20 d=1 t=148810
 guo 	果	c=3 d=2.07022e-24 t=8035
-guo 	过	c=1147 d=1.81065 t=183568
+guo 	过	c=1148 d=1.09766 t=184152
 guo 	锅	c=7 d=4.14044e-24 t=8035
 guo bu liao 	过不了	c=2 d=1 t=16395
 guo bu qu 	过不去	c=2 d=1 t=86461
@@ -5234,7 +5234,7 @@ guo lai 	过来	c=274 d=1.90032 t=183560
 guo lai de 	过来的	c=1 d=1.03511e-24 t=8035
 guo le 	过了	c=1 d=1.03511e-24 t=8035
 guo liang tian 	过两天	c=2 d=1.55267e-24 t=8035
-guo lv 	过滤	c=1242 d=1.89583 t=182893
+guo lv 	过滤	c=1247 d=4.26838 t=184077
 guo me 	过么	c=1 d=1.03511e-24 t=8035
 guo min 	国民	c=1 d=1 t=13207
 guo min 	过敏	c=6 d=3.62288e-24 t=8035
@@ -5283,7 +5283,7 @@ ha shuo 	哈说	c=16 d=8.79843e-24 t=8035
 ha xi 	哈希	c=2 d=1.74082 t=23231
 hai 	害	c=3 d=2.07022e-24 t=8035
 hai 	海	c=10 d=1.99501 t=180959
-hai 	还	c=569 d=1.26378 t=180430
+hai 	还	c=570 d=1 t=183652
 hai 	還	c=1 d=1.03511e-24 t=8035
 hai ba 	还把	c=3 d=1 t=157374
 hai bao kuo 	还包括	c=1 d=1 t=113030
@@ -5393,7 +5393,7 @@ hai lu chu 	还露出	c=12 d=1 t=77185
 hai ma 	海马	c=0 d=0 t=8035
 hai ma ti 	海马体	c=1 d=1.03511e-24 t=8035
 hai man 	海满	c=1 d=1.03511e-24 t=8035
-hai mei 	还没	c=837 d=1.00131 t=183562
+hai mei 	还没	c=838 d=1.79557 t=183608
 hai mei chu 	还没出	c=1 d=1 t=161978
 hai mei dao 	还没到	c=22 d=1 t=164768
 hai mei ding 	还没定	c=1 d=1.03511e-24 t=8035
@@ -5417,7 +5417,7 @@ hai mei zhuang 	还没装	c=1 d=1.03511e-24 t=8035
 hai mei zou 	还没走	c=1 d=1.03511e-24 t=8035
 hai nan shou 	还难受	c=1 d=1.03511e-24 t=8035
 hai nei 	海内	c=1 d=1.03511e-24 t=8035
-hai neng 	还能	c=138 d=1 t=183319
+hai neng 	还能	c=139 d=1.04056 t=183960
 hai neng bu neng 	还能不能	c=2 d=1.55267e-24 t=8035
 hai neng kan 	还能看	c=1 d=1 t=64702
 hai neng rang 	还能让	c=1 d=1.03511e-24 t=8035
@@ -5501,7 +5501,7 @@ hai yong bi 	还用比	c=1 d=1 t=41400
 hai yong ge 	还用个	c=1 d=1.03511e-24 t=8035
 hai yong sha 	还用啥	c=2 d=1 t=164068
 hai yong shuo 	还用说	c=1 d=1 t=110408
-hai you 	还有	c=1244 d=1.03873 t=183518
+hai you 	还有	c=1245 d=1.23527 t=183815
 hai you dian 	还有点	c=10 d=5.69312e-24 t=8035
 hai you ge 	还有个	c=39 d=1 t=179141
 hai you hua 	还有话	c=1 d=1.03511e-24 t=8035
@@ -5593,7 +5593,7 @@ hang wei 	行尾	c=5 d=3.10534e-24 t=8035
 hang ye 	行业	c=15 d=1.00799 t=119516
 hang zhou 	杭州	c=3 d=2.07022e-24 t=8035
 hao 	号	c=742 d=1.49907 t=182999
-hao 	好	c=2550 d=2.53919 t=183571
+hao 	好	c=2552 d=1.45512 t=184371
 hao 	耗	c=8 d=1 t=169362
 hao 	薅	c=6 d=1 t=157733
 hao an 	毫安	c=1 d=1.03511e-24 t=8035
@@ -5674,7 +5674,7 @@ hao jia huo 	好家伙	c=2 d=1.55267e-24 t=8035
 hao jin 	好进	c=1 d=1.03511e-24 t=8035
 hao jiu 	好久	c=90 d=4.12902 t=133702
 hao ka 	好卡	c=12 d=1 t=23920
-hao kan 	好看	c=43 d=1 t=154725
+hao kan 	好看	c=44 d=1 t=184308
 hao kuai 	好快	c=10 d=1.00235 t=162140
 hao kui 	好亏	c=1 d=1.03511e-24 t=8035
 hao kun 	好困	c=8 d=1.41686 t=120915
@@ -5715,12 +5715,12 @@ hao tong 	好痛	c=1 d=1.03511e-24 t=8035
 hao wan 	好玩	c=14 d=1 t=122531
 hao wen ti 	好问题	c=1 d=1.03511e-24 t=8035
 hao wu liao 	好无聊	c=1 d=1.03511e-24 t=8035
-hao xiang 	好像	c=2617 d=1.78487 t=183363
+hao xiang 	好像	c=2620 d=1.95074 t=184247
 hao xiang 	好象	c=1 d=1.03511e-24 t=8035
 hao xiang jiao 	好香蕉	c=1 d=1.03511e-24 t=8035
 hao xiang mei 	好像没	c=3 d=1 t=99228
 hao xiang mu 	好项目	c=1 d=1.03511e-24 t=8035
-hao xiang shi 	好象是	c=8 d=1 t=165051
+hao xiang shi 	好象是	c=9 d=1 t=183636
 hao xiang shuo 	好像说	c=1 d=1.03511e-24 t=8035
 hao xiang ye 	好像也	c=1 d=1 t=52007
 hao xiang yi dian 	好像一点	c=1 d=1.03511e-24 t=8035
@@ -5743,7 +5743,7 @@ hao zhao li 	号召力	c=1 d=1.03511e-24 t=8035
 hao zou 	好走	c=1 d=1 t=165799
 he 	何	c=1 d=1.03511e-24 t=8035
 he 	合	c=151 d=2.89146 t=173188
-he 	和	c=4347 d=1.00639 t=183513
+he 	和	c=4354 d=2.8659 t=184315
 he 	喝	c=46 d=1 t=40715
 he 	核	c=21 d=1.50595 t=173580
 he 	河	c=8 d=0.0154643 t=8035
@@ -5851,7 +5851,7 @@ hen da 	很大	c=55 d=1 t=182638
 hen dan teng 	很淡疼	c=2 d=1.55267e-24 t=8035
 hen di 	很低	c=23 d=1 t=150224
 hen duan 	很短	c=6 d=1 t=153502
-hen duo 	很多	c=780 d=1.00187 t=183054
+hen duo 	很多	c=781 d=1.02219 t=183816
 hen duo ci 	很多次	c=6 d=1 t=70613
 hen duo de 	很多的	c=1 d=1.03511e-24 t=8035
 hen duo ge 	很多个	c=3 d=5.39889e-14 t=8035
@@ -5899,7 +5899,7 @@ hen ka 	很卡	c=25 d=1.34564e-23 t=8035
 hen kan 	很看	c=1 d=1.03511e-24 t=8035
 hen kong bu 	很恐怖	c=1 d=1.03511e-24 t=8035
 hen ku 	很酷	c=1 d=1.03511e-24 t=8035
-hen kuai 	很快	c=44 d=1 t=176963
+hen kuai 	很快	c=45 d=1 t=184111
 hen la ji 	很垃圾	c=7 d=1.79453 t=54184
 hen lao 	很老	c=11 d=1 t=136961
 hen lei 	很累	c=1 d=1.03511e-24 t=8035
@@ -6019,11 +6019,11 @@ hou long 	喉咙	c=2 d=1.55267e-24 t=8035
 hou lu 	后路	c=3 d=2.07022e-24 t=8035
 hou lve 	后略	c=2 d=1 t=182398
 hou men 	后门	c=2 d=1.55267e-24 t=8035
-hou mian 	后面	c=882 d=3.13538 t=183171
+hou mian 	后面	c=883 d=1.0641 t=183949
 hou nian 	后年	c=1 d=1.03511e-24 t=8035
 hou nian 	猴年	c=1 d=1.03511e-24 t=8035
 hou qi 	后期	c=11 d=6.21069e-24 t=8035
-hou tai 	后台	c=1325 d=4.02974 t=182631
+hou tai 	后台	c=1326 d=1.00715 t=183898
 hou tai fa 	后台法	c=1 d=1.03511e-24 t=8035
 hou tai ma 	后台吗	c=1 d=1 t=57185
 hou teng le 	后疼了	c=1 d=1.03511e-24 t=8035
@@ -6088,7 +6088,7 @@ hua 	化	c=77 d=1 t=166005
 hua 	华	c=6 d=3.62288e-24 t=8035
 hua 	画	c=454 d=3.39074 t=139362
 hua 	花	c=82 d=1 t=176675
-hua 	话	c=1931 d=1.37982 t=183445
+hua 	话	c=1933 d=1.57928 t=184002
 hua ban 	滑板	c=1 d=1.03511e-24 t=8035
 hua ban 	画板	c=1 d=1.03511e-24 t=8035
 hua bei 	花呗	c=5 d=3.10534e-24 t=8035
@@ -6149,7 +6149,7 @@ huan bu huan 	换不换	c=1 d=1 t=62222
 huan cheng 	换成	c=143 d=1.00032 t=182511
 huan chong 	缓冲	c=4 d=1 t=9405
 huan chong qu 	缓冲区	c=1 d=1.03511e-24 t=8035
-huan cun 	缓存	c=323 d=1.00245 t=173291
+huan cun 	缓存	c=329 d=4.25902 t=184296
 huan cun li 	缓存里	c=1 d=1.03511e-24 t=8035
 huan dao 	换到	c=3 d=1 t=94684
 huan diao 	换掉	c=2 d=1 t=94697
@@ -6216,7 +6216,7 @@ huang wu 	荒芜	c=1 d=1 t=38384
 huang ye 	荒野	c=5 d=3.10534e-24 t=8035
 huang you 	黄油	c=8 d=1 t=121945
 huang zi 	幌子	c=1 d=1.03511e-24 t=8035
-hui 	会	c=2524 d=2.10339 t=183290
+hui 	会	c=2527 d=1.20416 t=184321
 hui 	回	c=157 d=1.03143 t=177108
 hui 	汇	c=4 d=2.98187e-12 t=8035
 hui 	灰	c=283 d=1.38584 t=173498
@@ -6240,7 +6240,7 @@ hui chang 	会场	c=1 d=1.03511e-24 t=8035
 hui che 	回车	c=2 d=1 t=13742
 hui chong tu 	会冲突	c=1 d=1.03511e-24 t=8035
 hui cun zai 	会存在	c=1 d=1 t=127411
-hui da 	回答	c=40 d=1.00013 t=183199
+hui da 	回答	c=42 d=1.99615 t=184219
 hui dao 	回到	c=15 d=1 t=168441
 hui dao zhi 	会导致	c=1 d=1.03511e-24 t=8035
 hui diao 	回调	c=154 d=1.00737 t=156924
@@ -6384,7 +6384,7 @@ huo zai 	活在	c=4 d=2.58777e-24 t=8035
 huo zang 	火葬	c=1 d=1.03511e-24 t=8035
 huo ze 	或则	c=1 d=1.03511e-24 t=8035
 huo zhai 	火宅	c=1 d=1.03511e-24 t=8035
-huo zhe 	或者	c=985 d=1.51041 t=182535
+huo zhe 	或者	c=987 d=1.3291 t=183966
 huo zhe 	活着	c=9 d=5.17556e-24 t=8035
 ji 	冀	c=2 d=1.55267e-24 t=8035
 ji 	几	c=51 d=1 t=143977
@@ -6441,7 +6441,7 @@ ji ci 	几次	c=136 d=1 t=181250
 ji cun qi 	寄存器	c=11 d=6.21069e-24 t=8035
 ji cuo 	记错	c=5 d=1 t=169239
 ji dan 	鸡蛋	c=8 d=1 t=51034
-ji de 	记得	c=97 d=1 t=170335
+ji de 	记得	c=98 d=1 t=183653
 ji dian 	几点	c=85 d=1 t=162375
 ji diao 	挤掉	c=1 d=1.03511e-24 t=8035
 ji dong 	几栋	c=1 d=1.03511e-24 t=8035
@@ -6633,7 +6633,7 @@ ji zi 	机子	c=17 d=9.31597e-24 t=8035
 jia 	价	c=15 d=1 t=109482
 jia 	伽	c=2 d=1.55267e-24 t=8035
 jia 	假	c=73 d=1 t=170359
-jia 	加	c=3158 d=2.38611 t=183478
+jia 	加	c=3161 d=2.21114 t=184301
 jia 	夹	c=4 d=1 t=108254
 jia 	嫁	c=5 d=3.10534e-24 t=8035
 jia 	家	c=144 d=1 t=180395
@@ -6716,7 +6716,7 @@ jia ya 	加压	c=2 d=1.55267e-24 t=8035
 jia yi 	甲乙	c=3 d=1 t=64425
 jia yi dian 	加一点	c=4 d=1 t=30804
 jia yi ge 	加一个	c=1 d=1 t=133493
-jia yi ge 	夹一个	c=9 d=1 t=166755
+jia yi ge 	夹一个	c=10 d=1 t=184299
 jia yi xia 	加一下	c=4 d=1 t=154581
 jia yi xia 	家一下	c=1 d=1.03511e-24 t=8035
 jia yi xie 	加一些	c=1 d=1.03511e-24 t=8035
@@ -6736,7 +6736,7 @@ jian 	健	c=14 d=7.7633e-24 t=8035
 jian 	减	c=6 d=1 t=108385
 jian 	剑	c=5 d=3.10534e-24 t=8035
 jian 	尖	c=2 d=1.55267e-24 t=8035
-jian 	建	c=139 d=1.03005 t=168696
+jian 	建	c=140 d=1 t=184139
 jian 	见	c=41 d=1 t=104594
 jian 	贱	c=5 d=3.10534e-24 t=8035
 jian 	键	c=91 d=1 t=36341
@@ -6749,7 +6749,7 @@ jian bie 	鉴别	c=4 d=2.58777e-24 t=8035
 jian bing 	兼并	c=1 d=1.03511e-24 t=8035
 jian bu de 	见不得	c=1 d=1 t=24131
 jian ce 	检测	c=25 d=1 t=182579
-jian cha 	检查	c=125 d=1 t=174638
+jian cha 	检查	c=126 d=1 t=184221
 jian cha guan 	检察官	c=1 d=1.03511e-24 t=8035
 jian che 	检车	c=1 d=1 t=182578
 jian cheng 	键程	c=1 d=1 t=10406
@@ -6779,7 +6779,7 @@ jian jie 	间接	c=1 d=1.03511e-24 t=8035
 jian jie ban 	简洁版	c=2 d=1.02535 t=134236
 jian jin 	渐进	c=1 d=1.03511e-24 t=8035
 jian kang 	健康	c=6 d=1 t=121371
-jian kong 	监控	c=66 d=1.02182 t=175018
+jian kong 	监控	c=68 d=1.95123 t=183787
 jian kong tu 	监控图	c=1 d=1 t=44882
 jian la ji 	捡垃圾	c=2 d=1 t=46833
 jian li 	建立	c=43 d=1 t=167156
@@ -6797,7 +6797,7 @@ jian qu 	减去	c=1 d=1.03511e-24 t=8035
 jian quan 	健全	c=9 d=5.17556e-24 t=8035
 jian quan 	鉴权	c=21 d=1 t=89711
 jian ren 	兼任	c=1 d=1.03511e-24 t=8035
-jian rong 	兼容	c=192 d=1.00017 t=183455
+jian rong 	兼容	c=193 d=1.1125 t=183892
 jian rong xing 	兼容性	c=1 d=1.03511e-24 t=8035
 jian ru 	键入	c=1 d=1.03511e-24 t=8035
 jian ru jia jing 	渐入佳境	c=1 d=1.03511e-24 t=8035
@@ -6866,14 +6866,14 @@ jiang xiang 	奖项	c=1 d=1 t=129283
 jiang xu 	降序	c=4 d=2.58777e-24 t=8035
 jiang yong 	将用	c=1 d=1.03511e-24 t=8035
 jiao 	交	c=54 d=1.99501 t=144416
-jiao 	叫	c=231 d=1 t=181847
+jiao 	叫	c=232 d=1 t=184341
 jiao 	教	c=7 d=4.14044e-24 t=8035
 jiao 	绞	c=1 d=1.03511e-24 t=8035
 jiao 	胶	c=1 d=1.03511e-24 t=8035
 jiao 	脚	c=3 d=2.07022e-24 t=8035
 jiao 	觉	c=5 d=3.10534e-24 t=8035
 jiao 	较	c=6 d=3.62288e-24 t=8035
-jiao ben 	脚本	c=133 d=1 t=178352
+jiao ben 	脚本	c=134 d=1 t=184289
 jiao biao 	角标	c=16 d=1 t=116043
 jiao bu 	胶布	c=1 d=1.03511e-24 t=8035
 jiao cai 	教材	c=1 d=1 t=106631
@@ -7049,7 +7049,7 @@ jie yi tian 	接一天	c=1 d=1 t=33412
 jie yi xia 	接一下	c=1 d=1 t=87541
 jie yong 	借用	c=3 d=2.07022e-24 t=8035
 jie yue 	节约	c=24 d=1.97046 t=179660
-jie zhi 	截止	c=42 d=1 t=181962
+jie zhi 	截止	c=44 d=1.90942 t=183943
 jie zhong er zhi 	接踵而至	c=1 d=1.03511e-24 t=8035
 jie zhou 	桀纣	c=1 d=1 t=140411
 jie zou 	节奏	c=11 d=6.21069e-24 t=8035
@@ -7126,7 +7126,7 @@ jin shi zi 	金狮子	c=1 d=1.03511e-24 t=8035
 jin shou zhi 	金手指	c=2 d=1.55267e-24 t=8035
 jin sui 	紧随	c=1 d=1.03511e-24 t=8035
 jin tai 	金台	c=1 d=1 t=83037
-jin tian 	今天	c=651 d=1 t=182819
+jin tian 	今天	c=652 d=1.00041 t=184377
 jin tian bu fa 	今天补发	c=1 d=1.03511e-24 t=8035
 jin tian you 	今天又	c=1 d=1 t=47510
 jin tou 	尽头	c=1 d=1.03511e-24 t=8035
@@ -7219,8 +7219,8 @@ jing zheng 	竞争	c=13 d=1 t=163677
 jing zheng li 	竞争力	c=1 d=1.03511e-24 t=8035
 jing zhui 	颈椎	c=4 d=2.58777e-24 t=8035
 jing zhun 	精准	c=8 d=1 t=74135
-jiu 	久	c=138 d=1.03456 t=173982
-jiu 	就	c=6774 d=2.42781 t=183512
+jiu 	久	c=139 d=1 t=183588
+jiu 	就	c=6778 d=1.78637 t=184391
 jiu 	救	c=28 d=1.50091e-23 t=8035
 jiu 	旧	c=57 d=1 t=179864
 jiu 	舅	c=1 d=1.03511e-24 t=8035
@@ -7252,7 +7252,7 @@ jiu cuo 	纠错	c=1 d=1.03511e-24 t=8035
 jiu dang 	就当	c=1 d=1.03511e-24 t=8035
 jiu dao 	就到	c=2 d=1.55267e-24 t=8035
 jiu dao zhi 	就导致	c=1 d=1.03511e-24 t=8035
-jiu de 	就得	c=12 d=1 t=122816
+jiu de 	就得	c=13 d=1 t=183862
 jiu deng 	就等	c=1 d=1.03511e-24 t=8035
 jiu dian 	酒店	c=12 d=1 t=36183
 jiu dong 	就懂	c=3 d=1 t=112841
@@ -7303,7 +7303,7 @@ jiu ren 	旧人	c=1 d=1.03511e-24 t=8035
 jiu rong yi 	就容易	c=1 d=1.03511e-24 t=8035
 jiu ru 	九如	c=1 d=1.03511e-24 t=8035
 jiu shang 	就上	c=1 d=1 t=172645
-jiu shi 	就是	c=2005 d=2.66406 t=182905
+jiu shi 	就是	c=2009 d=2.58403 t=184113
 jiu shi e yu 	就是鳄鱼	c=1 d=1.03511e-24 t=8035
 jiu shi ge 	就是个	c=4 d=2.58777e-24 t=8035
 jiu shi lun shi 	就事论事	c=1 d=1 t=179318
@@ -7323,7 +7323,7 @@ jiu xiang 	就像	c=15 d=1 t=177708
 jiu xiang 	就想	c=5 d=0.1 t=128556
 jiu xiang shuo 	就想说	c=1 d=1 t=128557
 jiu xie 	就写	c=3 d=1 t=53537
-jiu xing 	就行	c=1758 d=1.39627 t=183561
+jiu xing 	就行	c=1761 d=2.42083 t=183893
 jiu xing le 	就行了	c=1 d=1 t=69432
 jiu xu 	就绪	c=1 d=1.03511e-24 t=8035
 jiu xu yao 	就需要	c=2 d=1 t=182267
@@ -7333,7 +7333,7 @@ jiu ye 	就业	c=10 d=1.43922 t=102291
 jiu ye lv 	就业率	c=1 d=1.03511e-24 t=8035
 jiu yi dian 	久一点	c=1 d=1 t=182534
 jiu yi ge 	救一个	c=1 d=1.03511e-24 t=8035
-jiu yong 	就用	c=27 d=1 t=161127
+jiu yong 	就用	c=28 d=1 t=183753
 jiu yong wan 	就用完	c=1 d=1 t=33522
 jiu you 	就有	c=118 d=1 t=178328
 jiu you dian 	就有点	c=2 d=1 t=107814
@@ -7535,7 +7535,7 @@ kai zhe ge 	开这个	c=1 d=1.03511e-24 t=8035
 kai zhi 	开支	c=1 d=1.03511e-24 t=8035
 kai zhou hui 	开周会	c=1 d=1.03511e-24 t=8035
 kan 	坎	c=2 d=1.55267e-24 t=8035
-kan 	看	c=9921 d=1.12963 t=183498
+kan 	看	c=9924 d=2.89199 t=184244
 kan 	砍	c=62 d=1 t=113155
 kan ba 	看吧	c=2 d=1.55267e-24 t=8035
 kan ban 	看板	c=5 d=3.10534e-24 t=8035
@@ -7564,7 +7564,7 @@ kan guo 	看过	c=11 d=0.1 t=122782
 kan hao 	看好	c=1 d=1 t=25842
 kan jian 	看见	c=11 d=1 t=170307
 kan jian guo 	看见过	c=2 d=1 t=33421
-kan kan 	看看	c=1960 d=1.22441 t=183528
+kan kan 	看看	c=1962 d=1.29001 t=184292
 kan kan jiu 	看看就	c=7 d=1 t=176446
 kan kan kan 	看看看	c=6 d=1 t=105147
 kan kan zhe ge 	看看这个	c=1 d=1 t=19208
@@ -7676,7 +7676,7 @@ ke hai xing 	可还行	c=6 d=3.62288e-24 t=8035
 ke han 	可汗	c=9 d=5.17556e-24 t=8035
 ke hu 	客户	c=35 d=1 t=168860
 ke hu dou 	客户都	c=1 d=1 t=93139
-ke hu duan 	客户端	c=1516 d=1.25263 t=182519
+ke hu duan 	客户端	c=1519 d=2.50542 t=183906
 ke huang shang 	可皇上	c=5 d=1 t=182159
 ke ji 	科技	c=6 d=3.62288e-24 t=8035
 ke ji gu 	科技股	c=2 d=1 t=19618
@@ -7694,7 +7694,7 @@ ke lian 	可怜	c=3 d=2.07022e-24 t=8035
 ke lin 	科林	c=4 d=2.58777e-24 t=8035
 ke long 	克隆	c=3 d=1 t=165742
 ke mei 	可没	c=1 d=1.03511e-24 t=8035
-ke neng 	可能	c=1222 d=1.08496 t=183273
+ke neng 	可能	c=1223 d=1.17491 t=183638
 ke nu chi 	可怒斥	c=1 d=1.03511e-24 t=8035
 ke pa 	可怕	c=2 d=1.55267e-24 t=8035
 ke pei zhi 	可配置	c=4 d=2.58777e-24 t=8035
@@ -7716,7 +7716,7 @@ ke xue 	科学	c=23 d=2.65273 t=47067
 ke xue jia 	科学家	c=2 d=1 t=8187
 ke yan 	可言	c=1 d=1 t=181369
 ke yi 	刻意	c=1 d=1.03511e-24 t=8035
-ke yi 	可以	c=4827 d=1.48292 t=183493
+ke yi 	可以	c=4831 d=3.29378 t=183897
 ke yi 	可疑	c=2 d=1.55267e-24 t=8035
 ke yi gan diao 	可以干掉	c=1 d=1 t=89236
 ke yi hai xing 	可以还行	c=1 d=1.03511e-24 t=8035
@@ -7743,7 +7743,7 @@ keng die 	坑爹	c=1 d=1.03511e-24 t=8035
 keng ren 	坑人	c=2 d=1.55267e-24 t=8035
 kong 	孔	c=2 d=1.70822 t=38188
 kong 	恐	c=1 d=1.03511e-24 t=8035
-kong 	控	c=1235 d=1 t=182873
+kong 	控	c=1237 d=1.02005 t=184393
 kong 	空	c=743 d=1 t=177183
 kong bai 	空白	c=18 d=1 t=108177
 kong bai ye 	空白页	c=1 d=1.03511e-24 t=8035
@@ -7763,7 +7763,7 @@ kong xian 	空闲	c=3 d=2.07022e-24 t=8035
 kong xue 	空穴	c=1 d=1.03511e-24 t=8035
 kong yu 	空余	c=3 d=2.07022e-24 t=8035
 kong zhe 	空着	c=1 d=1.03511e-24 t=8035
-kong zhi 	控制	c=152 d=1 t=176774
+kong zhi 	控制	c=153 d=1 t=183604
 kong zhi tai 	控制台	c=6 d=3.62288e-24 t=8035
 kou 	口	c=11 d=6.21069e-24 t=8035
 kou 	扣	c=14 d=1.8825 t=173681
@@ -7931,7 +7931,7 @@ la xia lai 	拉下来	c=4 d=2.58777e-24 t=8035
 la yi ci 	啦一次	c=1 d=1.03511e-24 t=8035
 la zhe 	拉着	c=1 d=1.03511e-24 t=8035
 lai 	庲	c=1 d=1.03511e-24 t=8035
-lai 	来	c=1610 d=2.17735 t=183432
+lai 	来	c=1613 d=2.56805 t=183806
 lai 	莱	c=2 d=1.55267e-24 t=8035
 lai 	赖	c=1 d=1.03511e-24 t=8035
 lai ba 	来吧	c=1 d=1.03511e-24 t=8035
@@ -8010,7 +8010,7 @@ lan jie qi 	拦截器	c=2 d=1.55267e-24 t=8035
 lan jing 	蓝鲸	c=2 d=1 t=13123
 lan liang 	懒量	c=1 d=1.03511e-24 t=8035
 lan qiu 	篮球	c=1 d=1.03511e-24 t=8035
-lan ren 	懒人	c=514 d=1.99528 t=183489
+lan ren 	懒人	c=517 d=3.81898 t=183649
 lan se 	蓝色	c=19 d=1 t=27257
 lan shou 	滥收	c=1 d=1.03511e-24 t=8035
 lan wei lou 	烂尾楼	c=1 d=1.03511e-24 t=8035
@@ -8114,7 +8114,7 @@ lao yuan gong 	老员工	c=1 d=1.03511e-24 t=8035
 lao zhong 	老中	c=4 d=2.58777e-24 t=8035
 lao zong 	老总	c=1 d=1.03511e-24 t=8035
 le 	乐	c=25 d=1 t=101649
-le 	了	c=25053 d=8.97858 t=183576
+le 	了	c=25088 d=11.3317 t=184394
 le guan 	乐观	c=4 d=2.58777e-24 t=8035
 le ji sheng bei 	乐极生悲	c=1 d=1.03511e-24 t=8035
 le qu 	乐趣	c=1 d=1.03511e-24 t=8035
@@ -8123,10 +8123,10 @@ le song 	乐松	c=1 d=1 t=124169
 le zi 	乐子	c=1 d=1.03511e-24 t=8035
 lei 	泪	c=3 d=2.07022e-24 t=8035
 lei 	磊	c=2 d=1.55267e-24 t=8035
-lei 	类	c=203 d=1.65051 t=183502
+lei 	类	c=207 d=3.17287 t=183903
 lei 	累	c=45 d=1 t=147661
 lei 	雷	c=7 d=4.14044e-24 t=8035
-lei bie 	类别	c=78 d=1 t=183402
+lei bie 	类别	c=79 d=1.16613 t=183761
 lei cheng 	累成	c=1 d=1 t=177470
 lei da 	雷达	c=1 d=1.03511e-24 t=8035
 lei dian 	雷点	c=3 d=2.07022e-24 t=8035
@@ -8147,7 +8147,7 @@ lei si 	类似	c=265 d=1 t=183452
 lei si 	累死	c=5 d=1 t=142262
 lei ting 	雷霆	c=2 d=1 t=105803
 lei xi 	雷曦	c=3 d=1 t=11466
-lei xing 	类型	c=537 d=5.16687 t=182282
+lei xing 	类型	c=539 d=1.46064 t=183831
 lei yu 	雷雨	c=1 d=1.03511e-24 t=8035
 leng 	冷	c=40 d=1 t=167115
 leng 	愣	c=0 d=0 t=8035
@@ -8165,7 +8165,7 @@ li 	礼	c=6 d=3.62288e-24 t=8035
 li 	离	c=37 d=1 t=169231
 li 	立	c=6 d=3.62288e-24 t=8035
 li 	莉	c=4 d=2.58777e-24 t=8035
-li 	里	c=2136 d=1.87573 t=183480
+li 	里	c=2143 d=4.22097 t=184286
 li bao 	礼包	c=23 d=1.95123 t=162919
 li biao 	立标	c=1 d=1.03511e-24 t=8035
 li bu kai 	离不开	c=5 d=1 t=173121
@@ -8266,7 +8266,7 @@ lian jie qi 	连接器	c=1 d=1.03511e-24 t=8035
 lian jin shu 	炼金术	c=1 d=1 t=58420
 lian lai shuo 	连来说	c=4 d=1 t=98340
 lian lan 	连懒	c=1 d=1 t=115850
-lian lu 	链路	c=458 d=1.11067 t=183546
+lian lu 	链路	c=459 d=1.04416 t=184191
 lian lu le 	链路了	c=2 d=1 t=104248
 lian meng 	联盟	c=1 d=1.03511e-24 t=8035
 lian nian 	连年	c=1 d=1.03511e-24 t=8035
@@ -8394,7 +8394,7 @@ liao xiao 	疗效	c=1 d=1 t=61155
 liao zhe 	聊着	c=2 d=1.99501 t=19671
 lie 	列	c=79 d=1.99005 t=181130
 lie 	猎	c=5 d=3.10534e-24 t=8035
-lie biao 	列表	c=133 d=2.87255 t=176445
+lie biao 	列表	c=134 d=1 t=183778
 lie bie 	劣憋	c=2 d=1 t=70644
 lie chu lai 	列出来	c=1 d=1 t=118772
 lie kai 	裂开	c=1 d=1.03511e-24 t=8035
@@ -8472,7 +8472,7 @@ liu bi 	流弊	c=34 d=1.81145e-23 t=8035
 liu bi ti 	流鼻涕	c=1 d=1.03511e-24 t=8035
 liu bu xia 	留不下	c=1 d=1.03511e-24 t=8035
 liu chang 	流畅	c=5 d=3.10534e-24 t=8035
-liu cheng 	流程	c=216 d=1.45436 t=179749
+liu cheng 	流程	c=217 d=1 t=183848
 liu cheng tu 	流程图	c=12 d=1 t=139244
 liu chu 	流出	c=1 d=1.03511e-24 t=8035
 liu chuan 	流传	c=1 d=1.03511e-24 t=8035
@@ -8626,8 +8626,8 @@ lv xing 	旅行	c=2 d=1 t=96173
 lv you 	旅游	c=19 d=1 t=105935
 lv zhuan 	绿砖	c=2 d=1 t=114914
 lve guo 	略过	c=2 d=1 t=10063
-ma 	吗	c=6229 d=4.18517 t=183585
-ma 	嘛	c=1838 d=1.08227 t=182672
+ma 	吗	c=6234 d=1.98928 t=184333
+ma 	嘛	c=1839 d=1.00798 t=183654
 ma 	妈	c=13 d=7.24582e-24 t=8035
 ma 	码	c=200 d=1 t=160733
 ma 	马	c=11 d=6.21069e-24 t=8035
@@ -8663,7 +8663,7 @@ ma yue 	马跃	c=1 d=1.03511e-24 t=8035
 ma yun 	马云	c=2 d=1.55267e-24 t=8035
 ma zai 	马仔	c=1 d=1.03511e-24 t=8035
 mai 	买	c=503 d=1.9188 t=177074
-mai 	卖	c=96 d=1 t=127075
+mai 	卖	c=97 d=1 t=184355
 mai 	埋	c=2 d=1.55267e-24 t=8035
 mai 	脉	c=8 d=4.658e-24 t=8035
 mai 	麦	c=10 d=5.69312e-24 t=8035
@@ -8697,7 +8697,7 @@ mai sha 	买啥	c=0 d=0.1 t=149456
 mai tai duo 	买太多	c=1 d=1 t=117140
 mai xiong 	买凶	c=1 d=1 t=133736
 mai yi ge 	买一个	c=1 d=1.03511e-24 t=8035
-man 	慢	c=187 d=1 t=183023
+man 	慢	c=189 d=1.93658 t=184118
 man 	曼	c=1 d=1.03511e-24 t=8035
 man 	满	c=36 d=1 t=166894
 man 	漫	c=3 d=2.07022e-24 t=8035
@@ -8743,11 +8743,11 @@ mao xian 	毛线	c=6 d=2.04825 t=125616
 mao xian dao 	冒险岛	c=1 d=1.03511e-24 t=8035
 mao yi 	贸易	c=1 d=1.03511e-24 t=8035
 mao zi 	帽子	c=1 d=1.03511e-24 t=8035
-me 	么	c=7674 d=2.11575 t=183564
+me 	么	c=7681 d=3.64548 t=184374
 me reng er 	么扔而	c=1 d=1 t=155013
 mei 	妹	c=3 d=2.07022e-24 t=8035
 mei 	每	c=33 d=1 t=97151
-mei 	没	c=7873 d=2.71189 t=182837
+mei 	没	c=7877 d=2.5739 t=183817
 mei 	美	c=19 d=1.03511e-23 t=8035
 mei ba 	没吧	c=12 d=1 t=125124
 mei ba 	没把	c=1 d=1.03511e-24 t=8035
@@ -8945,7 +8945,7 @@ mei tuan 	没团	c=1 d=1.03511e-24 t=8035
 mei wan 	没玩	c=1 d=1 t=49305
 mei wang 	美网	c=1 d=1 t=37681
 mei wei 	每位	c=1 d=1.03511e-24 t=8035
-mei wei hu 	没维护	c=1 d=1.03511e-24 t=8035
+mei wei hu 	没维护	c=2 d=1 t=184353
 mei wen 	没问	c=1 d=1.03511e-24 t=8035
 mei wen ti 	没问题	c=104 d=1 t=180721
 mei wo duo 	没我多	c=1 d=1.03511e-24 t=8035
@@ -8976,7 +8976,7 @@ mei yong dao 	没用到	c=11 d=1 t=98842
 mei yong guo 	没用过	c=8 d=1 t=166034
 mei yong hu 	没用户	c=1 d=1.03511e-24 t=8035
 mei yong wan 	没用完	c=2 d=1 t=33552
-mei you 	没有	c=1626 d=1.24442 t=183235
+mei you 	没有	c=1628 d=1.76605 t=184132
 mei you ren 	没有人	c=1 d=1.03511e-24 t=8035
 mei yu dao 	没遇到	c=1 d=1.03511e-24 t=8035
 mei yuan 	美元	c=10 d=1 t=33404
@@ -9084,7 +9084,7 @@ mian zi 	面子	c=1 d=1.03511e-24 t=8035
 miao 	喵	c=10 d=5.69312e-24 t=8035
 miao 	妙	c=0 d=0 t=8035
 miao 	庙	c=1 d=1.03511e-24 t=8035
-miao 	秒	c=99 d=1 t=181179
+miao 	秒	c=100 d=1 t=184064
 miao da rao 	妙打扰	c=1 d=1.03511e-24 t=8035
 miao hui 	秒回	c=1 d=1.03511e-24 t=8035
 miao jie 	秒接	c=1 d=1 t=182761
@@ -9132,7 +9132,7 @@ ming ma 	明码	c=1 d=1.03511e-24 t=8035
 ming mai 	命脉	c=1 d=1.03511e-24 t=8035
 ming ming 	命名	c=31 d=1 t=157598
 ming ming 	明明	c=24 d=1.00312 t=134835
-ming nian 	明年	c=51 d=1 t=138853
+ming nian 	明年	c=52 d=1 t=183929
 ming pin 	名品	c=0 d=0.1 t=50845
 ming pin tang 	名品堂	c=1 d=1 t=50846
 ming que 	明确	c=11 d=1 t=106845
@@ -9150,11 +9150,11 @@ ming yun 	命运	c=2 d=1.55267e-24 t=8035
 ming yun duo chuan 	命运多舛	c=1 d=1 t=121326
 ming zao 	明早	c=8 d=1 t=173814
 ming zheng 	明证	c=1 d=1.03511e-24 t=8035
-ming zhong 	命中	c=206 d=1 t=179810
+ming zhong 	命中	c=207 d=1 t=184168
 ming zhong de 	命中的	c=1 d=1.03511e-24 t=8035
-ming zhong lv 	命中率	c=3 d=2.07022e-24 t=8035
+ming zhong lv 	命中率	c=7 d=3.20442 t=184297
 ming zhu 	名著	c=1 d=1 t=121752
-ming zi 	名字	c=445 d=1.01627 t=179771
+ming zi 	名字	c=448 d=1.41782 t=184337
 ming zi chuang jian 	名字创建	c=1 d=1.03511e-24 t=8035
 ming zi jiao 	名字叫	c=1 d=1.03511e-24 t=8035
 ming zi me 	名字么	c=1 d=1.03511e-24 t=8035
@@ -9166,14 +9166,14 @@ mo 	莫	c=2 d=1.55267e-24 t=8035
 mo 	魔	c=7 d=1 t=46269
 mo 	麽	c=1 d=1.03511e-24 t=8035
 mo bai 	膜拜	c=1 d=1.03511e-24 t=8035
-mo ban 	模板	c=434 d=5.87436 t=183549
+mo ban 	模板	c=441 d=5.69303 t=183941
 mo ban jiu 	模板就	c=1 d=1 t=52255
 mo bu liao 	摸不了	c=1 d=1 t=120473
 mo dao 	摸到	c=1 d=1.03511e-24 t=8035
 mo dao shi 	魔导师	c=1 d=1.03511e-24 t=8035
 mo diao 	模调	c=185 d=1.25867 t=175400
 mo fa 	魔法	c=45 d=1 t=181086
-mo fang 	模仿	c=1 d=1.03511e-24 t=8035
+mo fang 	模仿	c=2 d=1 t=184046
 mo gai 	魔改	c=11 d=1 t=181753
 mo he 	磨合	c=1 d=1.03511e-24 t=8035
 mo hu 	模糊	c=27 d=1 t=67413
@@ -9253,7 +9253,7 @@ na 	哪	c=211 d=1.00022 t=173467
 na 	娜	c=9 d=5.17556e-24 t=8035
 na 	拿	c=167 d=1.00006 t=170875
 na 	纳	c=3 d=2.07022e-24 t=8035
-na 	那	c=4390 d=2.63658 t=182978
+na 	那	c=4391 d=1.0065 t=184179
 na bang 	那帮	c=1 d=1.03511e-24 t=8035
 na ben 	那本	c=1 d=1.03511e-24 t=8035
 na bian 	那边	c=2 d=1.55267e-24 t=8035
@@ -9335,12 +9335,12 @@ na ken ding 	那肯定	c=8 d=1 t=182180
 na kuai 	那块	c=1 d=1.03511e-24 t=8035
 na lai 	哪来	c=37 d=1 t=181873
 na lai 	拿来	c=6 d=1 t=161470
-na li 	哪里	c=82 d=1 t=129865
+na li 	哪里	c=83 d=1 t=184197
 na li 	那里	c=99 d=1 t=146193
 na liang 	那两	c=25 d=1.36422 t=179385
 na liang ge 	那两个	c=8 d=1 t=177789
 na mai sha 	那买啥	c=1 d=1 t=149457
-na me 	那么	c=410 d=1.05429 t=180728
+na me 	那么	c=411 d=1 t=183880
 na me duo 	那么多	c=13 d=1 t=8385
 na me gao 	那么高	c=1 d=1 t=158859
 na me hao 	那么好	c=1 d=1.03511e-24 t=8035
@@ -9407,7 +9407,7 @@ na xia 	那下	c=1 d=1.03511e-24 t=8035
 na xia lai 	拿下来	c=1 d=1.03511e-24 t=8035
 na xian 	那先	c=6 d=1 t=124137
 na xian zai 	那现在	c=2 d=1.55267e-24 t=8035
-na xie 	哪些	c=341 d=1 t=182616
+na xie 	哪些	c=343 d=1.59972 t=183838
 na xie 	那些	c=193 d=1.00009 t=179285
 na yang 	哪样	c=2 d=1 t=87227
 na yang 	那样	c=64 d=1 t=170212
@@ -9517,7 +9517,7 @@ nao tan 	脑瘫	c=1 d=1.03511e-24 t=8035
 nao xing 	脑醒	c=1 d=1 t=108079
 nao zhong 	闹钟	c=8 d=1.00165 t=109358
 nao zi 	脑子	c=4 d=1.98511 t=109516
-ne 	呢	c=2621 d=2.89091 t=182617
+ne 	呢	c=2622 d=1.00116 t=184182
 ne 	哪	c=1 d=1.03511e-24 t=8035
 ne 	眲	c=1 d=1.03511e-24 t=8035
 ne er 	呢而	c=1 d=1 t=22629
@@ -9555,12 +9555,12 @@ nei zhan 	内战	c=9 d=1 t=25389
 nei zhang 	内障	c=2 d=1.77492 t=109061
 nei zheng 	内政	c=1 d=4.17359e-15 t=8035
 nei zhi 	内置	c=72 d=1 t=158841
-neng 	能	c=1459 d=1.02732 t=182509
+neng 	能	c=1462 d=1.57475 t=184257
 neng ba 	能把	c=4 d=1 t=174633
 neng bao 	能保	c=1 d=1.03511e-24 t=8035
 neng bi 	能比	c=2 d=1 t=23925
 neng bu 	能不	c=2 d=1.55267e-24 t=8035
-neng bu neng 	能不能	c=376 d=1.00007 t=182497
+neng bu neng 	能不能	c=377 d=1.00048 t=184026
 neng bu neng huan 	能不能换	c=1 d=1 t=13423
 neng bu yong 	能不用	c=1 d=1.03511e-24 t=8035
 neng cha 	能查	c=1 d=1.03511e-24 t=8035
@@ -9625,13 +9625,14 @@ neng zai 	能在	c=1 d=1.03511e-24 t=8035
 neng zhao 	能找	c=1 d=0.0518189 t=8035
 neng zhuan 	能赚	c=1 d=1.03511e-24 t=8035
 neng zuo 	能做	c=2 d=1.55267e-24 t=8035
-ni 	你	c=5538 d=1.95757 t=183310
+ni 	你	c=5544 d=3.07466 t=184291
 ni 	尼	c=1 d=1.03511e-24 t=8035
 ni 	腻	c=20 d=1 t=176204
 ni 	蚭	c=8 d=4.658e-24 t=8035
 ni 	逆	c=2 d=1.55267e-24 t=8035
 ni an 	拟按	c=1 d=1.03511e-24 t=8035
 ni ba 	你把	c=7 d=1 t=165345
+ni bang wo 	你帮我	c=1 d=1 t=184157
 ni bao chi 	你保持	c=1 d=1.03511e-24 t=8035
 ni bei 	你被	c=5 d=1 t=138795
 ni bei pan 	你被盘	c=1 d=1.03511e-24 t=8035
@@ -9742,7 +9743,7 @@ ni mei chuan 	你没传	c=1 d=1.03511e-24 t=8035
 ni mei cun 	你没存	c=1 d=1 t=127402
 ni mei yong 	你没用	c=1 d=1.03511e-24 t=8035
 ni mei zai 	你没在	c=1 d=1.03511e-24 t=8035
-ni men 	你们	c=1698 d=1.01477 t=177915
+ni men 	你们	c=1702 d=2.56478 t=183809
 ni mi 	你米	c=1 d=1.03511e-24 t=8035
 ni mian 	你面	c=2 d=1 t=60068
 ni ming 	匿名	c=6 d=3.62288e-24 t=8035
@@ -9831,7 +9832,7 @@ ni yi ju 	你一句	c=2 d=1.55267e-24 t=8035
 ni yi nian 	你一年	c=1 d=1.03511e-24 t=8035
 ni yi shuo 	你一说	c=2 d=1.55267e-24 t=8035
 ni yi si 	你意思	c=4 d=1 t=86984
-ni yi tian 	你一天	c=1 d=1.03511e-24 t=8035
+ni yi tian 	你一天	c=2 d=1 t=183823
 ni yi wei 	你以为	c=7 d=1 t=51720
 ni yi zhi 	你一直	c=1 d=1.03511e-24 t=8035
 ni ying 	你应	c=4 d=2.58777e-24 t=8035
@@ -10019,7 +10020,7 @@ pa ni 	怕你	c=1 d=2.17844e-13 t=8035
 pa sha 	怕啥	c=3 d=1 t=93050
 pa shan 	爬山	c=1 d=1.03511e-24 t=8035
 pai 	拍	c=15 d=1 t=86774
-pai 	排	c=104 d=1 t=169056
+pai 	排	c=105 d=1 t=183946
 pai 	派	c=25 d=1.99501 t=165599
 pai 	牌	c=7 d=4.14044e-24 t=8035
 pai ban 	排版	c=3 d=1 t=99329
@@ -10078,7 +10079,7 @@ pang zi 	胖子	c=1 d=1.03511e-24 t=8035
 pao 	抛	c=1 d=1.03511e-24 t=8035
 pao 	泡	c=3 d=2.07022e-24 t=8035
 pao 	炮	c=2 d=1.55267e-24 t=8035
-pao 	跑	c=464 d=1.32417 t=181672
+pao 	跑	c=465 d=1 t=184276
 pao bu 	跑步	c=3 d=1 t=109194
 pao bu chu lai 	跑不出来	c=2 d=1.55267e-24 t=8035
 pao bu ji 	跑步机	c=1 d=1.03511e-24 t=8035
@@ -10130,7 +10131,7 @@ pei xun 	培训	c=13 d=1 t=56781
 pei yang 	培养	c=7 d=4.14044e-24 t=8035
 pei yin 	配音	c=1 d=1 t=154800
 pei zhe 	陪着	c=1 d=1.03511e-24 t=8035
-pei zhi 	配置	c=3465 d=1.9887 t=183579
+pei zhi 	配置	c=3474 d=3.89263 t=184084
 pei zhi cheng 	配置成	c=1 d=1 t=52543
 pei zhi cuo 	配置错	c=1 d=1.03511e-24 t=8035
 pei zhi dan 	配置单	c=3 d=1 t=92469
@@ -10203,16 +10204,16 @@ piao yi 	飘逸	c=1 d=1.03511e-24 t=8035
 pin 	品	c=7 d=4.14044e-24 t=8035
 pin 	拼	c=116 d=3.78002 t=183183
 pin 	聘	c=2 d=1.55267e-24 t=8035
-pin 	频	c=1280 d=1 t=182872
+pin 	频	c=1282 d=1.02005 t=184392
 pin bi 	拼比	c=1 d=1 t=161141
 pin ci 	频次	c=13 d=1 t=159751
 pin dao 	频道	c=2 d=1.55433 t=116632
 pin fan 	频繁	c=39 d=1.05756 t=156441
 pin gu 	聘雇	c=2 d=1 t=146397
 pin ji 	贫瘠	c=2 d=1 t=166426
-pin jie 	拼接	c=32 d=1.91708 t=177983
+pin jie 	拼接	c=33 d=1 t=184154
 pin kong 	品控	c=1 d=1.03511e-24 t=8035
-pin kong 	频控	c=87 d=1.14242 t=183409
+pin kong 	频控	c=88 d=1.00912 t=184375
 pin kun 	贫困	c=1 d=1.03511e-24 t=8035
 pin lv 	频率	c=23 d=1 t=109159
 pin pai 	品牌	c=4 d=2.58777e-24 t=8035
@@ -10264,7 +10265,7 @@ ping qian 	平迁	c=1 d=1.03511e-24 t=8035
 ping shen 	评审	c=7 d=1 t=48497
 ping shen me 	凭什么	c=5 d=1 t=101750
 ping shi 	平时	c=60 d=1 t=182680
-ping tai 	平台	c=723 d=1.21014 t=182568
+ping tai 	平台	c=724 d=1.00385 t=183718
 ping tan 	平坦	c=1 d=1 t=40624
 ping tan 	平摊	c=2 d=1 t=124180
 ping ti 	平替	c=1 d=1 t=110376
@@ -10296,7 +10297,7 @@ pu ping 	铺平	c=1 d=1 t=12734
 pu sa 	菩萨	c=2 d=1.55267e-24 t=8035
 pu sang 	普桑	c=5 d=1 t=181278
 pu tiao 	普调	c=1 d=1 t=24467
-pu tong 	普通	c=463 d=1.00639 t=183514
+pu tong 	普通	c=466 d=2.51603 t=184022
 pu tong de 	普通的	c=1 d=1.03511e-24 t=8035
 pu tong hua 	普通话	c=1 d=1.03511e-24 t=8035
 pu tong ren 	普通人	c=5 d=3.10534e-24 t=8035
@@ -10369,7 +10370,7 @@ qi qi guai guai 	奇奇怪怪	c=5 d=1 t=170109
 qi quan 	齐全	c=1 d=1.03511e-24 t=8035
 qi she 	骑射	c=2 d=1.55267e-24 t=8035
 qi shi 	七十	c=1 d=1.03511e-24 t=8035
-qi shi 	其实	c=1328 d=1 t=183219
+qi shi 	其实	c=1331 d=2.38692 t=184365
 qi shi 	歧视	c=3 d=1.56836 t=101871
 qi shi 	起始	c=5 d=3.10534e-24 t=8035
 qi shi 	骑士	c=1 d=1.03511e-24 t=8035
@@ -10379,7 +10380,7 @@ qi shou 	起手	c=3 d=1 t=98567
 qi shou 	骑手	c=1 d=1.03511e-24 t=8035
 qi shui 	汽水	c=3 d=1 t=129524
 qi si 	气死	c=3 d=2.07022e-24 t=8035
-qi ta 	其他	c=1587 d=1.02708 t=182958
+qi ta 	其他	c=1588 d=1.00099 t=184347
 qi ta 	其它	c=3 d=2.07022e-24 t=8035
 qi ta di fang 	其他地方	c=1 d=1 t=42708
 qi ta qun 	其他群	c=1 d=1.03511e-24 t=8035
@@ -10419,7 +10420,7 @@ qian 	前	c=238 d=1.87269 t=183427
 qian 	千	c=43 d=1 t=177090
 qian 	浅	c=2 d=1 t=113256
 qian 	签	c=9 d=1 t=69213
-qian 	迁	c=121 d=1 t=182292
+qian 	迁	c=124 d=2.38257 t=183818
 qian 	钱	c=207 d=1 t=182993
 qian ban 	前半	c=1 d=1.03511e-24 t=8035
 qian bao 	钱包	c=4 d=2.58777e-24 t=8035
@@ -10476,7 +10477,7 @@ qian wan 	迁完	c=1 d=1 t=174202
 qian xi nian 	千禧年	c=1 d=1 t=123555
 qian xing 	潜行	c=2 d=1.55267e-24 t=8035
 qian yan 	前沿	c=3 d=2.07022e-24 t=8035
-qian yi 	迁移	c=276 d=1 t=183429
+qian yi 	迁移	c=277 d=1.40657 t=183609
 qian yi chang 	前一场	c=1 d=1.47849e-12 t=8035
 qian yi fa er dong quan shen 	牵一发而动全身	c=1 d=1.03511e-24 t=8035
 qian yi ge 	前一个	c=2 d=1.55267e-24 t=8035
@@ -10537,7 +10538,7 @@ qiao mi mi 	悄咪咪	c=3 d=1.00034 t=102390
 qiao mi mi 	敲秘密	c=1 d=1.03511e-24 t=8035
 qiao qiao 	悄悄	c=25 d=1 t=138232
 qie 	且	c=17 d=1 t=71796
-qie 	切	c=773 d=1.0579 t=183449
+qie 	切	c=774 d=1.12762 t=183872
 qie bu liao 	切不了	c=1 d=1 t=167076
 qie cuo 	切磋	c=1 d=1.03511e-24 t=8035
 qie dao 	切到	c=4 d=1 t=71166
@@ -10738,7 +10739,7 @@ quan jia ting 	全家庭	c=3 d=2.07022e-24 t=8035
 quan jia tong 	全家桶	c=1 d=1 t=45540
 quan jian 	全歼	c=1 d=1 t=110320
 quan jiao 	全角	c=1 d=1.03511e-24 t=8035
-quan ju 	全局	c=70 d=1.94176 t=174941
+quan ju 	全局	c=71 d=1 t=184206
 quan ju bian liang 	全局变量	c=1 d=1.03511e-24 t=8035
 quan kai 	全开	c=2 d=1.55267e-24 t=8035
 quan kao 	全靠	c=1 d=1.03511e-24 t=8035
@@ -10836,7 +10837,7 @@ ran 	然	c=3 d=2.07022e-24 t=8035
 ran 	髥	c=3 d=2.07022e-24 t=8035
 ran bang 	然帮	c=3 d=1 t=42280
 ran heng 	然横	c=1 d=1 t=16962
-ran hou 	然后	c=2593 d=1.19557 t=183453
+ran hou 	然后	c=2596 d=1.90998 t=183841
 ran shi 	然是	c=1 d=1.03511e-24 t=8035
 rang 	让	c=329 d=1.32556 t=183285
 rang gai 	让改	c=1 d=1 t=112567
@@ -11022,13 +11023,13 @@ ru 	如	c=77 d=1 t=160170
 ru 	曘	c=2 d=1.55267e-24 t=8035
 ru ci 	如此	c=5 d=3.10534e-24 t=8035
 ru dang 	入党	c=1 d=1 t=103468
-ru guo 	如果	c=1561 d=1.16961 t=183012
+ru guo 	如果	c=1564 d=1.21035 t=184271
 ru guo bei 	如果被	c=1 d=1 t=168926
 ru guo you 	如果有	c=1 d=1 t=139657
 ru hang 	入行	c=1 d=1.03511e-24 t=8035
 ru he 	如何	c=13 d=1 t=144053
 ru huai en 	入怀嗯	c=1 d=1.03511e-24 t=8035
-ru kou 	入口	c=13 d=1 t=165860
+ru kou 	入口	c=14 d=1 t=183699
 ru ku 	入库	c=2 d=1.55267e-24 t=8035
 ru ma 	辱骂	c=1 d=1.03511e-24 t=8035
 ru men 	入门	c=10 d=5.69312e-24 t=8035
@@ -11139,7 +11140,7 @@ se tu 	涩图	c=3 d=1 t=119143
 se tu 	色图	c=12 d=1 t=19675
 se zhi 	色纸	c=2 d=1.55267e-24 t=8035
 sha 	傻	c=29 d=1 t=140467
-sha 	啥	c=4221 d=1.68294 t=183519
+sha 	啥	c=4226 d=2.42902 t=184356
 sha 	杀	c=336 d=1 t=163749
 sha 	沙	c=3 d=2.07022e-24 t=8035
 sha 	鲨	c=1 d=1 t=109541
@@ -11244,7 +11245,7 @@ shan xi 	山西	c=3 d=1 t=88424
 shan xing 	扇形	c=1 d=1 t=75448
 shan yang 	赡养	c=1 d=1 t=153046
 shan zhai 	山寨	c=1 d=1.03511e-24 t=8035
-shang 	上	c=1514 d=1.19467 t=183387
+shang 	上	c=1519 d=2.0325 t=184368
 shang 	伤	c=15 d=1 t=14106
 shang 	商	c=21 d=1 t=163094
 shang 	赏	c=1 d=1.03511e-24 t=8035
@@ -11329,7 +11330,7 @@ shang nian 	上年	c=1 d=1.03511e-24 t=8035
 shang pin 	商品	c=1 d=1 t=76476
 shang ping 	上屏	c=4 d=1.74453 t=24678
 shang qian 	上千	c=2 d=1 t=97562
-shang qu 	上去	c=506 d=1.71597 t=182446
+shang qu 	上去	c=507 d=1.00198 t=183799
 shang ren 	上任	c=1 d=1.03511e-24 t=8035
 shang ren 	商人	c=1 d=1 t=122354
 shang sha 	商厦	c=2 d=1.55267e-24 t=8035
@@ -11356,7 +11357,7 @@ shang xia 	上下	c=67 d=1.00027 t=106590
 shang xia ban 	上下班	c=3 d=2.07022e-24 t=8035
 shang xia jia 	上下架	c=16 d=1 t=168704
 shang xia jian 	上下键	c=1 d=1.03511e-24 t=8035
-shang xia wen 	上下文	c=42 d=1 t=178635
+shang xia wen 	上下文	c=43 d=1 t=184294
 shang xia xian 	上下先	c=1 d=1.03511e-24 t=8035
 shang xia you 	上下游	c=7 d=1 t=168090
 shang xia zuo you 	上下左右	c=2 d=3.61774e-10 t=8035
@@ -11475,7 +11476,7 @@ shen jing bing 	神经病	c=2 d=1 t=113428
 shen kong 	深空	c=1 d=1.03511e-24 t=8035
 shen lun 	申论	c=1 d=1.03511e-24 t=8035
 shen lve 	神略	c=1 d=1.03511e-24 t=8035
-shen me 	什么	c=630 d=1.42166 t=183479
+shen me 	什么	c=631 d=1.376 t=183745
 shen mi 	神秘	c=3 d=2.07022e-24 t=8035
 shen pan 	审判	c=2 d=1.55267e-24 t=8035
 shen pi 	审批	c=75 d=1.99005 t=168886
@@ -11585,8 +11586,8 @@ shi 	屎	c=102 d=1 t=107566
 shi 	市	c=6 d=1 t=108406
 shi 	师	c=6 d=3.62288e-24 t=8035
 shi 	式	c=26 d=1.89583 t=129987
-shi 	时	c=352 d=1 t=170164
-shi 	是	c=20335 d=5.14182 t=183552
+shi 	时	c=353 d=1 t=183611
+shi 	是	c=20354 d=6.27192 t=184268
 shi 	湿	c=2 d=1.55267e-24 t=8035
 shi 	石	c=1 d=1.03511e-24 t=8035
 shi 	絁	c=5 d=3.10534e-24 t=8035
@@ -11610,13 +11611,13 @@ shi bu chu 	是不出	c=1 d=1.03511e-24 t=8035
 shi bu hui 	是不会	c=1 d=1.03511e-24 t=8035
 shi bu sheng 	是不胜	c=1 d=1.03511e-24 t=8035
 shi bu shi 	时不时	c=8 d=0.000916504 t=8035
-shi bu shi 	是不是	c=1574 d=1.00011 t=182514
+shi bu shi 	是不是	c=1576 d=1.06547 t=184175
 shi bu shu 	是不数	c=3 d=1 t=10611
 shi bu shu chu 	是不输出	c=1 d=1.03511e-24 t=8035
 shi bu xing 	是不行	c=1 d=1.03511e-24 t=8035
 shi bu zhi dao 	是不知道	c=1 d=1.03511e-24 t=8035
 shi chan ma 	是产吗	c=10 d=1 t=166627
-shi chang 	市场	c=36 d=1 t=77195
+shi chang 	市场	c=38 d=1.042 t=184367
 shi chang 	时长	c=21 d=1 t=132711
 shi chang jia 	市场价	c=2 d=1.55267e-24 t=8035
 shi chang shang 	市场上	c=1 d=1.03511e-24 t=8035
@@ -11674,10 +11675,10 @@ shi ji wan 	十几万	c=1 d=1.03511e-24 t=8035
 shi jia zhuang 	石家庄	c=2 d=1 t=132762
 shi jian 	事件	c=75 d=1 t=155943
 shi jian 	实践	c=1 d=1.03511e-24 t=8035
-shi jian 	时间	c=1607 d=1.05208 t=182748
+shi jian 	时间	c=1610 d=2.87418 t=183948
 shi jian 	试剑	c=1 d=1.03511e-24 t=8035
 shi jian cha 	时间差	c=1 d=1.03511e-24 t=8035
-shi jian chuo 	时间戳	c=35 d=1 t=182737
+shi jian chuo 	时间戳	c=36 d=1.00099 t=184120
 shi jian dian 	时间点	c=39 d=1 t=174308
 shi jian duan 	时间段	c=13 d=1 t=173931
 shi jian hou 	时间后	c=1 d=1 t=110138
@@ -11812,7 +11813,7 @@ shi yi ge 	是一个	c=4 d=2.58777e-24 t=8035
 shi yi xia 	试一下	c=4 d=1 t=162422
 shi yin wei 	是因为	c=4 d=2.58777e-24 t=8035
 shi ying 	适应	c=6 d=6.94434e-05 t=8035
-shi yong 	使用	c=428 d=1.07502 t=178874
+shi yong 	使用	c=429 d=1 t=184218
 shi yong 	实用	c=9 d=1 t=78786
 shi yong 	是用	c=4 d=1 t=55591
 shi yong 	试用	c=2 d=1.55267e-24 t=8035
@@ -11843,7 +11844,7 @@ shi zhe yang de 	是这样的	c=1 d=1.03511e-24 t=8035
 shi zhen 	失真	c=3 d=2.07022e-24 t=8035
 shi zheng 	市政	c=1 d=1 t=38163
 shi zhi 	市值	c=1 d=1.03511e-24 t=8035
-shi zhi 	是指	c=335 d=1.00738 t=180702
+shi zhi 	是指	c=336 d=1 t=184208
 shi zhi 	食指	c=1 d=1.03511e-24 t=8035
 shi zhi chi 	是支持	c=1 d=1.03511e-24 t=8035
 shi zhi jie 	是直接	c=1 d=1.03511e-24 t=8035
@@ -11994,7 +11995,7 @@ shu ju ma 	数据吗	c=1 d=1.03511e-24 t=8035
 shu ju mei 	数据没	c=1 d=1.03511e-24 t=8035
 shu ju xian 	数据线	c=2 d=1.55267e-24 t=8035
 shu ju yuan 	数据源	c=1 d=1.03511e-24 t=8035
-shu li 	梳理	c=144 d=1.00001 t=182095
+shu li 	梳理	c=147 d=1.97934 t=183917
 shu lian 	熟练	c=3 d=2.07022e-24 t=8035
 shu liang 	数量	c=91 d=1 t=179693
 shu liang 	薯莨	c=1 d=1 t=20661
@@ -12091,7 +12092,7 @@ shuang ying 	双赢	c=1 d=1.03511e-24 t=8035
 shui 	水	c=50 d=1 t=142484
 shui 	睡	c=182 d=1.79057 t=162423
 shui 	税	c=40 d=1.06754 t=137832
-shui 	谁	c=205 d=1 t=182061
+shui 	谁	c=206 d=1.00007 t=183985
 shui a 	谁啊	c=1 d=1.03511e-24 t=8035
 shui bei 	水杯	c=1 d=1.03511e-24 t=8035
 shui bian 	水边	c=5 d=3.10534e-24 t=8035
@@ -12129,7 +12130,7 @@ shui zhe 	睡着	c=1 d=1.03511e-24 t=8035
 shui zhi dao 	谁知道	c=3 d=2.07022e-24 t=8035
 shui zhun 	水准	c=1 d=1.03511e-24 t=8035
 shun 	顺	c=26 d=0.1 t=116572
-shun bian 	顺便	c=261 d=1 t=179710
+shun bian 	顺便	c=262 d=1 t=183916
 shun ge 	顺哥	c=1 d=1 t=65472
 shun jian 	瞬间	c=3 d=2.07022e-24 t=8035
 shun kou 	顺口	c=1 d=1.03511e-24 t=8035
@@ -12153,7 +12154,7 @@ shuo bu ding 	说不定	c=4 d=2.58777e-24 t=8035
 shuo bu liao 	说不了	c=1 d=1.03511e-24 t=8035
 shuo bu shang 	说不上	c=1 d=1.03511e-24 t=8035
 shuo chu lai 	说出来	c=4 d=2.58777e-24 t=8035
-shuo cuo 	说错	c=70 d=1 t=171071
+shuo cuo 	说错	c=71 d=1 t=184071
 shuo de 	说得	c=4 d=2.58777e-24 t=8035
 shuo de 	说的	c=1 d=1.03511e-24 t=8035
 shuo de hao 	说得好	c=1 d=1.03511e-24 t=8035
@@ -12244,7 +12245,7 @@ si wei 	思维	c=5 d=1 t=183232
 si xia 	私下	c=3 d=1 t=13186
 si xiang 	思想	c=3 d=2.07022e-24 t=8035
 si xin 	死心	c=14 d=7.7633e-24 t=8035
-si xin 	私信	c=521 d=4.24382 t=183451
+si xin 	私信	c=525 d=3.01043 t=183896
 si xin ta di 	死心塌地	c=1 d=1.03511e-24 t=8035
 si xing 	死刑	c=1 d=1 t=121806
 si yin 	死因	c=1 d=1 t=121856
@@ -12266,7 +12267,7 @@ song wo 	送我	c=1 d=1.03511e-24 t=8035
 song zhong 	送钟	c=1 d=1.03511e-24 t=8035
 song zou 	送走	c=1 d=1 t=13073
 sou 	叜	c=1 d=1.03511e-24 t=8035
-sou 	搜	c=283 d=1.69768 t=181930
+sou 	搜	c=284 d=1.00002 t=184185
 sou bu dao 	搜不到	c=16 d=1.00014 t=177446
 sou dao 	搜到	c=60 d=1 t=181889
 sou dao le 	搜到了	c=1 d=1.03511e-24 t=8035
@@ -12298,7 +12299,7 @@ su zhou 	苏州	c=2 d=1.55267e-24 t=8035
 su zhu 	宿主	c=0 d=0 t=8035
 su zhu ji 	宿主机	c=1 d=1.03511e-24 t=8035
 su zu 	素族	c=1 d=1.03511e-24 t=8035
-suan 	算	c=506 d=1.03548 t=180554
+suan 	算	c=508 d=1.99005 t=183954
 suan 	酸	c=3 d=2.07022e-24 t=8035
 suan bu shang 	算不上	c=1 d=1 t=125563
 suan bu suan 	算不算	c=1 d=1 t=136226
@@ -12323,7 +12324,7 @@ suan zai 	算在	c=1 d=1 t=31972
 sui 	岁	c=45 d=1.98511 t=180753
 sui 	碎	c=2 d=1.55267e-24 t=8035
 sui 	随	c=2 d=1.55267e-24 t=8035
-sui bian 	随便	c=362 d=1.0002 t=180252
+sui bian 	随便	c=363 d=1 t=184059
 sui bian jin 	随便进	c=1 d=1 t=136299
 sui bian mai 	随便买	c=1 d=1.03511e-24 t=8035
 sui bian yong 	随便用	c=1 d=1 t=169803
@@ -12378,7 +12379,7 @@ suo xiao 	缩小	c=11 d=1 t=138276
 suo xie 	所写	c=1 d=1.03511e-24 t=8035
 suo xu 	所需	c=1 d=1.03511e-24 t=8035
 suo xu yao 	所需要	c=1 d=1 t=9506
-suo yi 	所以	c=1230 d=2.22966 t=183327
+suo yi 	所以	c=1234 d=2.76325 t=184266
 suo yi bi jiao 	所以比较	c=1 d=1 t=174480
 suo yi bu zhi dao 	所以不知道	c=1 d=1.03511e-24 t=8035
 suo yi cai 	所以才	c=1 d=1 t=164324
@@ -12425,7 +12426,7 @@ ta zen me 	他怎么	c=1 d=1.03511e-24 t=8035
 ta zhe ge 	他这个	c=4 d=1 t=92553
 ta zhe zhong 	他这中	c=1 d=1.03511e-24 t=8035
 tai 	台	c=102 d=1.57456 t=173799
-tai 	太	c=355 d=1.66698 t=183107
+tai 	太	c=356 d=1.00354 t=184338
 tai 	态	c=40 d=1.93707 t=179118
 tai 	抬	c=1 d=1.03511e-24 t=8035
 tai 	泰	c=1 d=1.03511e-24 t=8035
@@ -12447,7 +12448,7 @@ tai dong 	台东	c=1 d=1.03511e-24 t=8035
 tai du 	态度	c=3 d=2.07022e-24 t=8035
 tai duan 	太短	c=15 d=1 t=169988
 tai dui 	太对	c=4 d=1 t=160113
-tai duo 	太多	c=210 d=1.94687 t=181712
+tai duo 	太多	c=211 d=1 t=184379
 tai e xin 	太恶心	c=1 d=1.03511e-24 t=8035
 tai fan fan 	太泛泛	c=1 d=1 t=173195
 tai feng 	台风	c=9 d=1 t=103030
@@ -12483,7 +12484,7 @@ tai kuai 	太快	c=29 d=1 t=161335
 tai kui 	太亏	c=1 d=1 t=177645
 tai kun 	太困	c=2 d=1 t=108261
 tai la 	太辣	c=2 d=1 t=14182
-tai la ji 	太垃圾	c=7 d=1 t=183087
+tai la ji 	太垃圾	c=8 d=1.00271 t=184269
 tai lang 	太浪	c=1 d=1.03511e-24 t=8035
 tai lao 	太老	c=6 d=3.62288e-24 t=8035
 tai lei 	太累	c=6 d=1 t=177477
@@ -12542,7 +12543,7 @@ tai zheng chang 	太正常	c=1 d=1 t=36359
 tai zhong 	太重	c=6 d=3.62288e-24 t=8035
 tai zhong yao 	太重要	c=1 d=1.03511e-24 t=8035
 tai zhuan ye 	太专业	c=1 d=1.03511e-24 t=8035
-tan 	弹	c=110 d=1.95123 t=177495
+tan 	弹	c=111 d=1 t=183775
 tan 	探	c=2 d=1 t=175162
 tan 	痰	c=2 d=1.55267e-24 t=8035
 tan 	碳	c=1 d=1.03511e-24 t=8035
@@ -12552,7 +12553,7 @@ tan ce 	探测	c=6 d=1.9802 t=180505
 tan chi she 	贪吃蛇	c=1 d=1.03511e-24 t=8035
 tan chu 	弹出	c=4 d=1 t=46116
 tan chu lai 	弹出来	c=4 d=1 t=11485
-tan chuang 	弹窗	c=11 d=1 t=152682
+tan chuang 	弹窗	c=12 d=1 t=183912
 tan dao 	弹到	c=1 d=1 t=25364
 tan dao 	谈到	c=1 d=1.03511e-24 t=8035
 tan guan 	贪官	c=1 d=1 t=121818
@@ -12682,7 +12683,7 @@ ti guo 	提过	c=9 d=1 t=171429
 ti huan 	替换	c=204 d=1.17119 t=177936
 ti ji 	提及	c=2 d=1 t=157005
 ti jian 	体检	c=70 d=1 t=129767
-ti jiao 	提交	c=132 d=1.03005 t=151372
+ti jiao 	提交	c=133 d=1 t=184226
 ti li 	体力	c=0 d=0 t=8035
 ti li huo 	体力活	c=3 d=2.32354e-07 t=8035
 ti lian 	提炼	c=3 d=2.07022e-24 t=8035
@@ -12694,8 +12695,8 @@ ti qu 	提取	c=9 d=1 t=156428
 ti shang 	提上	c=2 d=1.55267e-24 t=8035
 ti shen 	提审	c=12 d=1 t=166776
 ti sheng 	提升	c=41 d=1 t=166414
-ti shi 	提示	c=50 d=1 t=183047
-ti shi ci 	提示词	c=4 d=1 t=180414
+ti shi 	提示	c=52 d=1.86425 t=184176
+ti shi ci 	提示词	c=6 d=1.86936 t=184124
 ti su 	提速	c=3 d=2.07022e-24 t=8035
 ti tong 	提桶	c=2 d=1 t=27034
 ti wen 	体温	c=1 d=1.03511e-24 t=8035
@@ -12785,7 +12786,7 @@ tian yi yun 	天翼云	c=1 d=1 t=24192
 tian zai 	天灾	c=1 d=1.03511e-24 t=8035
 tian zi 	天子	c=3 d=2.07022e-24 t=8035
 tiao 	挑	c=1 d=1.03511e-24 t=8035
-tiao 	条	c=246 d=1 t=179367
+tiao 	条	c=247 d=1 t=184383
 tiao 	调	c=356 d=1 t=179295
 tiao 	跳	c=241 d=1 t=134854
 tiao ban 	跳板	c=7 d=4.14044e-24 t=8035
@@ -12902,14 +12903,14 @@ tong ban 	同伴	c=1 d=1.37166e-12 t=8035
 tong ban 	同班	c=2 d=1.55267e-24 t=8035
 tong bao 	通报	c=3 d=1 t=13036
 tong bi 	同比	c=25 d=2.31085 t=164822
-tong bu 	同步	c=270 d=1 t=170841
+tong bu 	同步	c=271 d=1 t=183934
 tong chang 	通常	c=7 d=4.14044e-24 t=8035
-tong dao 	通道	c=410 d=1.19654 t=182721
+tong dao 	通道	c=411 d=1.01161 t=183648
 tong deng 	同等	c=1 d=1 t=173220
 tong feng 	痛风	c=1 d=1.03511e-24 t=8035
 tong feng 	通风	c=2 d=1.55267e-24 t=8035
 tong gong si 	同公司	c=1 d=1.03511e-24 t=8035
-tong guan 	通关	c=5 d=1 t=183563
+tong guan 	通关	c=6 d=1.86502 t=183592
 tong guo 	通过	c=159 d=1 t=179026
 tong hao 	同好	c=1 d=1.03511e-24 t=8035
 tong hua 	童话	c=4 d=1.98511 t=64314
@@ -12964,7 +12965,7 @@ tong yi tai 	同一台	c=1 d=1.03511e-24 t=8035
 tong yi tao 	同一套	c=1 d=1.03511e-24 t=8035
 tong yi tian 	同一天	c=4 d=1 t=14594
 tong yi tiao 	同一条	c=2 d=1.55267e-24 t=8035
-tong yong 	通用	c=117 d=1.8825 t=178823
+tong yong 	通用	c=120 d=1.05939 t=184343
 tong zhan bu 	统战部	c=1 d=5.46538e-11 t=8035
 tong zhi 	统治	c=1 d=1.03511e-24 t=8035
 tong zhi 	通知	c=241 d=1 t=163689
@@ -12974,7 +12975,7 @@ tou 	头	c=48 d=1 t=144930
 tou 	投	c=25 d=1 t=22413
 tou 	透	c=1 d=1.03511e-24 t=8035
 tou bu 	头部	c=1 d=1 t=91629
-tou chuan 	透传	c=457 d=1.90036 t=183559
+tou chuan 	透传	c=458 d=1.04064 t=184328
 tou dai 	头戴	c=2 d=1.55267e-24 t=8035
 tou du 	偷渡	c=1 d=1.03511e-24 t=8035
 tou fa 	头发	c=6 d=1 t=48843
@@ -13169,9 +13170,9 @@ wan 	丸	c=1 d=1.03511e-24 t=8035
 wan 	完	c=643 d=1 t=182293
 wan 	弯	c=4 d=2.58777e-24 t=8035
 wan 	挽	c=1 d=1.03511e-24 t=8035
-wan 	晚	c=63 d=1 t=109109
+wan 	晚	c=64 d=1 t=183926
 wan 	湾	c=1 d=1.03511e-24 t=8035
-wan 	玩	c=436 d=1.00014 t=183586
+wan 	玩	c=438 d=1.65746 t=183961
 wan an 	晚安	c=1 d=1.03511e-24 t=8035
 wan bei 	完备	c=1 d=1.03511e-24 t=8035
 wan bi 	完毕	c=1 d=1.03511e-24 t=8035
@@ -13202,7 +13203,7 @@ wan mei 	完美	c=33 d=1 t=155384
 wan ni 	玩腻	c=2 d=1 t=137755
 wan ou 	玩偶	c=2 d=1 t=47055
 wan qian 	万千	c=1 d=1.03511e-24 t=8035
-wan quan 	完全	c=414 d=1.98511 t=181636
+wan quan 	完全	c=416 d=1.16781 t=184066
 wan sha 	完啥	c=1 d=1.03511e-24 t=8035
 wan sha 	玩啥	c=1 d=1 t=68046
 wan shan 	完善	c=3 d=2.07022e-24 t=8035
@@ -13210,7 +13211,7 @@ wan shang 	晚上	c=162 d=1 t=177721
 wan shang hao 	晚上好	c=1 d=1.03511e-24 t=8035
 wan sheng jie 	万圣节	c=1 d=1.03511e-24 t=8035
 wan shi 	万事	c=2 d=1.55267e-24 t=8035
-wan shi 	完事	c=29 d=1 t=152267
+wan shi 	完事	c=30 d=1 t=184280
 wan shi da 	万事达	c=10 d=1 t=77373
 wan shui 	晚睡	c=1 d=1.03511e-24 t=8035
 wan sui 	万岁	c=1 d=1 t=122594
@@ -13250,7 +13251,7 @@ wang guan 	网管	c=1 d=1.03511e-24 t=8035
 wang guo 	亡国	c=2 d=1.55267e-24 t=8035
 wang guo 	王国	c=1 d=1.03511e-24 t=8035
 wang hou 	往后	c=1 d=1.03511e-24 t=8035
-wang ji 	忘记	c=152 d=1 t=179962
+wang ji 	忘记	c=153 d=1 t=183628
 wang jie 	往届	c=1 d=1.03511e-24 t=8035
 wang ka 	网卡	c=5 d=3.10534e-24 t=8035
 wang lai 	往来	c=1 d=1.03511e-24 t=8035
@@ -13261,7 +13262,7 @@ wang pan 	网盘	c=7 d=1 t=51472
 wang qian 	往前	c=1 d=1.03511e-24 t=8035
 wang qiu 	网球	c=2 d=1 t=155506
 wang shang 	往上	c=5 d=1 t=111572
-wang shang 	网上	c=24 d=1.00104 t=181857
+wang shang 	网上	c=25 d=1 t=184306
 wang sheng 	旺盛	c=3 d=2.07022e-24 t=8035
 wang shi 	往事	c=1 d=1.03511e-24 t=8035
 wang shuo 	王朔	c=1 d=1.03511e-24 t=8035
@@ -13285,7 +13286,7 @@ wang zhe 	王者	c=39 d=1 t=178260
 wang zhi 	网址	c=35 d=1 t=178393
 wang zhuan 	网赚	c=29 d=1 t=143848
 wang zi 	王子	c=1 d=1.03511e-24 t=8035
-wei 	为	c=1025 d=1.77355 t=182309
+wei 	为	c=1027 d=1.46175 t=183796
 wei 	位	c=54 d=1 t=133386
 wei 	卫	c=6 d=1.1836 t=182369
 wei 	味	c=9 d=5.17556e-24 t=8035
@@ -13351,13 +13352,13 @@ wei qi 	未启	c=1 d=1.03511e-24 t=8035
 wei quan 	维权	c=2 d=1 t=10740
 wei rao 	围绕	c=1 d=1.03511e-24 t=8035
 wei ruan 	微软	c=14 d=7.91108e-09 t=8035
-wei sha 	为啥	c=977 d=1.00085 t=182794
+wei sha 	为啥	c=978 d=1.00049 t=184320
 wei sha 	尾杀	c=1 d=1.03511e-24 t=8035
 wei sha bu neng 	为啥不能	c=1 d=1 t=179252
 wei sha shuo 	为啥说	c=1 d=1.03511e-24 t=8035
 wei shei 	为谁	c=1 d=1 t=141664
 wei shen 	为什	c=9 d=1 t=173448
-wei shen me 	为什么	c=193 d=1.00007 t=180512
+wei shen me 	为什么	c=195 d=1.76721 t=184180
 wei shen shua 	为什刷	c=1 d=1 t=98463
 wei shen wu 	为什无	c=1 d=1.03511e-24 t=8035
 wei sheng 	为生	c=1 d=1.03511e-24 t=8035
@@ -13393,9 +13394,9 @@ wen 	文	c=18 d=1 t=75178
 wen 	温	c=1 d=1.03511e-24 t=8035
 wen 	稳	c=30 d=1 t=113115
 wen 	蚊	c=11 d=6.21069e-24 t=8035
-wen 	问	c=955 d=1.98954 t=183584
+wen 	问	c=956 d=2.93074 t=183590
 wen ai 	温蔼	c=1 d=1.03511e-24 t=8035
-wen an 	文案	c=1046 d=2.82202 t=181776
+wen an 	文案	c=1047 d=1.00007 t=183890
 wen an ni 	文案你	c=1 d=1.03511e-24 t=8035
 wen an shu 	文案数	c=1 d=1.03511e-24 t=8035
 wen an zang 	文案脏	c=1 d=1.03511e-24 t=8035
@@ -13417,6 +13418,7 @@ wen du 	温度	c=4 d=2.58777e-24 t=8035
 wen fa 	文法	c=1 d=1 t=87385
 wen fa ni 	问发你	c=2 d=1.55267e-24 t=8035
 wen ge 	文蛤	c=1 d=1.03511e-24 t=8035
+wen ge 	问个	c=1 d=1 t=184060
 wen guo 	问过	c=16 d=1.00002 t=142378
 wen hao 	问号	c=7 d=1 t=32895
 wen hao 	问好	c=2 d=1.55267e-24 t=8035
@@ -13442,7 +13444,7 @@ wen qing 	文青	c=0 d=0.1 t=116818
 wen quan 	温泉	c=0 d=0 t=8035
 wen shen 	瘟神	c=1 d=1.03511e-24 t=8035
 wen ta 	问他	c=2 d=1.55267e-24 t=8035
-wen ti 	问题	c=4250 d=2.8147 t=183343
+wen ti 	问题	c=4252 d=1.53516 t=184201
 wen ti bu da 	问题不大	c=8 d=1 t=27972
 wen ti cheng 	问题成	c=1 d=1.03511e-24 t=8035
 wen ti ma 	问题吗	c=5 d=1 t=179746
@@ -13453,7 +13455,7 @@ wen tu 	文图	c=1 d=1.03511e-24 t=8035
 wen tuo 	稳妥	c=1 d=1.03511e-24 t=8035
 wen wen 	问问	c=234 d=1 t=181906
 wen wen ti 	问问题	c=1 d=1.03511e-24 t=8035
-wen wo 	问我	c=18 d=1 t=181544
+wen wo 	问我	c=19 d=1 t=184133
 wen xia 	文下	c=2 d=1.55267e-24 t=8035
 wen xia 	问下	c=140 d=1 t=165564
 wen xin yi yan 	文心一言	c=1 d=1.03511e-24 t=8035
@@ -13470,7 +13472,7 @@ wen zhou 	温州	c=1 d=1 t=176638
 wen zhu 	稳住	c=4 d=2.58777e-24 t=8035
 wen zi 	文字	c=99 d=1 t=179100
 wen zi 	蚊子	c=4 d=2.58777e-24 t=8035
-wo 	我	c=9988 d=3.88222 t=183580
+wo 	我	c=10005 d=6.50091 t=184385
 wo 	窝	c=1 d=1.03511e-24 t=8035
 wo 	肟	c=3 d=2.07022e-24 t=8035
 wo an 	我按	c=3 d=2.07022e-24 t=8035
@@ -13843,7 +13845,7 @@ wo zhao dai 	我找带	c=1 d=1.03511e-24 t=8035
 wo zhao dao 	我找到	c=9 d=5.17556e-24 t=8035
 wo zhao ge 	我找个	c=2 d=1.55267e-24 t=8035
 wo zhao zhao 	我找找	c=10 d=1 t=137102
-wo zhe 	我这	c=1394 d=1.24761 t=181934
+wo zhe 	我这	c=1396 d=1.1416 t=184004
 wo zhe 	握着	c=1 d=1.03511e-24 t=8035
 wo zhe bei zi 	我这辈子	c=1 d=1.03511e-24 t=8035
 wo zhe chai 	我这拆	c=3 d=1 t=57229
@@ -13851,7 +13853,7 @@ wo zhe ci 	我这次	c=4 d=1 t=180363
 wo zhe gai 	我这改	c=2 d=1.21225 t=95262
 wo zhe ge 	我这个	c=44 d=1 t=45245
 wo zhe jia 	我这加	c=1 d=1 t=81671
-wo zhe li 	我这里	c=1290 d=1.0662 t=183454
+wo zhe li 	我这里	c=1293 d=1.5751 t=184073
 wo zhe li cha 	我这里查	c=1 d=1 t=55638
 wo zhe li le 	我这里了	c=2 d=1.55267e-24 t=8035
 wo zhe li ma 	我这里吗	c=1 d=1.03511e-24 t=8035
@@ -14045,7 +14047,7 @@ xi shuo 	细说	c=44 d=1 t=165196
 xi su 	习俗	c=3 d=1 t=89280
 xi suan 	细算	c=1 d=1 t=24396
 xi tang 	喜糖	c=1 d=1.03511e-24 t=8035
-xi tong 	系统	c=334 d=2.56961 t=158901
+xi tong 	系统	c=340 d=5.0619 t=184095
 xi tou 	洗头	c=1 d=1 t=130304
 xi wang 	希望	c=32 d=1.00065 t=163769
 xi xi 	西西	c=1 d=1.03511e-24 t=8035
@@ -14066,7 +14068,7 @@ xi zang 	西藏	c=2 d=1 t=54198
 xi zao 	洗澡	c=3 d=2.07022e-24 t=8035
 xi zhuai 	系拽	c=1 d=1 t=12861
 xi zi 	戏子	c=1 d=1.03511e-24 t=8035
-xia 	下	c=3522 d=1.04913 t=183413
+xia 	下	c=3526 d=2.15222 t=184246
 xia 	侠	c=1 d=1.03511e-24 t=8035
 xia 	吓	c=2 d=1.55267e-24 t=8035
 xia 	夏	c=1 d=1.03511e-24 t=8035
@@ -14088,12 +14090,12 @@ xia chang 	下场	c=5 d=3.10534e-24 t=8035
 xia che 	下车	c=4 d=2.58777e-24 t=8035
 xia chen 	下沉	c=12 d=1 t=167948
 xia cheng 	下称	c=6 d=1.87372 t=168009
-xia ci 	下次	c=63 d=1 t=135950
+xia ci 	下次	c=64 d=1 t=184199
 xia ci gai 	下此改	c=1 d=1.03511e-24 t=8035
 xia dan 	下单	c=4 d=1.99005 t=131743
 xia dao 	下到	c=2 d=1.55267e-24 t=8035
 xia de 	下的	c=1 d=1.03511e-24 t=8035
-xia diao 	下掉	c=49 d=1.20805 t=183575
+xia diao 	下掉	c=50 d=1.02084 t=184387
 xia diao 	下调	c=3 d=2.07022e-24 t=8035
 xia die 	下跌	c=3 d=2.07022e-24 t=8035
 xia du 	下毒	c=1 d=1.03511e-24 t=8035
@@ -14113,7 +14115,7 @@ xia guan zi 	下馆子	c=3 d=1 t=135951
 xia hao 	下好	c=2 d=1 t=126942
 xia hou 	夏候	c=3 d=2.07022e-24 t=8035
 xia hou dun 	夏侯惇	c=1 d=1.03511e-24 t=8035
-xia hua xian 	下划线	c=64 d=1 t=183128
+xia hua xian 	下划线	c=65 d=1.01297 t=183997
 xia hua xian qian mian 	下划线前面	c=1 d=1 t=80327
 xia hui lai 	下回来	c=2 d=1 t=138233
 xia jia 	下家	c=6 d=1 t=113102
@@ -14189,7 +14191,7 @@ xia zhou 	下周	c=172 d=1 t=181960
 xia zhou yi 	下周一	c=7 d=1 t=166979
 xia zou 	瞎走	c=2 d=1.55267e-24 t=8035
 xian 	仙	c=1 d=1.03511e-24 t=8035
-xian 	先	c=1473 d=1.36326 t=182586
+xian 	先	c=1476 d=1.49192 t=184386
 xian 	县	c=1 d=1.03511e-24 t=8035
 xian 	显	c=6 d=3.62288e-24 t=8035
 xian 	暹	c=1 d=1.03511e-24 t=8035
@@ -14209,8 +14211,8 @@ xian bu yong 	线不用	c=2 d=1.55267e-24 t=8035
 xian bu zhu 	闲不住	c=1 d=0.00540731 t=8035
 xian chang 	现场	c=5 d=3.10534e-24 t=8035
 xian cheng 	县城	c=2 d=1.55267e-24 t=8035
-xian cheng 	现成	c=34 d=1 t=178922
-xian cheng 	线程	c=50 d=1 t=178920
+xian cheng 	现成	c=35 d=1 t=183694
+xian cheng 	线程	c=51 d=1 t=183693
 xian dai 	现代	c=10 d=5.69312e-24 t=8035
 xian dai 	线代	c=2 d=1.55267e-24 t=8035
 xian dai hua 	现代化	c=5 d=3.10534e-24 t=8035
@@ -14275,11 +14277,11 @@ xian yi 	现已	c=1 d=1.03511e-24 t=8035
 xian yi ren 	嫌疑人	c=1 d=1.03511e-24 t=8035
 xian yong 	先用	c=7 d=1 t=168901
 xian you 	先有	c=1 d=1 t=140891
-xian you 	现有	c=167 d=1.00011 t=183461
+xian you 	现有	c=169 d=1.12591 t=184323
 xian yu 	咸鱼	c=12 d=6.72822e-24 t=8035
 xian yu 	闲鱼	c=5 d=1 t=78281
 xian yu 	限于	c=1 d=1.03511e-24 t=8035
-xian zai 	现在	c=5413 d=3.84953 t=183554
+xian zai 	现在	c=5430 d=4.36053 t=184234
 xian zai cai chi 	现在才吃	c=1 d=1 t=109899
 xian zai de 	现在的	c=1 d=1.03511e-24 t=8035
 xian zai guan cha 	现在观察	c=1 d=1 t=168229
@@ -14287,7 +14289,7 @@ xian zai jiu 	现在就	c=1 d=1.03511e-24 t=8035
 xian zai kan 	现在看	c=1 d=1 t=167414
 xian zai ke yi 	现在可以	c=1 d=1 t=178374
 xian zhang 	县长	c=1 d=1.03511e-24 t=8035
-xian zhi 	限制	c=424 d=1.83128 t=182833
+xian zhi 	限制	c=426 d=1.99086 t=183986
 xian zhi dao 	先知道	c=2 d=1.99501 t=90761
 xian zhi duo 	限制多	c=1 d=1 t=135364
 xian zhi zai 	限制在	c=1 d=1.03511e-24 t=8035
@@ -14300,7 +14302,7 @@ xiang 	乡	c=1 d=1.03511e-24 t=8035
 xiang 	像	c=175 d=1.00022 t=171891
 xiang 	向	c=32 d=1.00004 t=174350
 xiang 	响	c=8 d=1 t=109360
-xiang 	想	c=733 d=1.24576 t=183090
+xiang 	想	c=735 d=1.73391 t=184029
 xiang 	相	c=2 d=1.55267e-24 t=8035
 xiang 	箱	c=1 d=1.03511e-24 t=8035
 xiang 	项	c=11 d=1 t=120261
@@ -14334,7 +14336,7 @@ xiang gan ma 	想干嘛	c=2 d=1 t=126026
 xiang gang 	香港	c=84 d=1 t=180022
 xiang gao 	想搞	c=2 d=1.55267e-24 t=8035
 xiang gei 	想给	c=3 d=1 t=64230
-xiang guan 	相关	c=209 d=1.58007 t=182108
+xiang guan 	相关	c=210 d=1.00006 t=184135
 xiang guan du 	相关度	c=1 d=1.03511e-24 t=8035
 xiang guang 	祥光	c=3 d=2.07022e-24 t=8035
 xiang guo 	想过	c=3 d=2.07022e-24 t=8035
@@ -14407,7 +14409,7 @@ xiao 	笑	c=68 d=1 t=180866
 xiao 	肖	c=4 d=2.58777e-24 t=8035
 xiao 	萧	c=1 d=1.03511e-24 t=8035
 xiao 	销	c=1 d=1.03511e-24 t=8035
-xiao ai 	小爱	c=29 d=1.4407 t=181811
+xiao ai 	小爱	c=31 d=1.14588 t=184359
 xiao ba 	小坝	c=1 d=1.03511e-24 t=8035
 xiao bai 	小白	c=2 d=1.55267e-24 t=8035
 xiao bai shu 	小白鼠	c=1 d=1.03511e-24 t=8035
@@ -14493,7 +14495,7 @@ xiao long 	小龙	c=1 d=1.03511e-24 t=8035
 xiao lv 	效率	c=34 d=1 t=170951
 xiao ma 	小马	c=19 d=1 t=38589
 xiao mao 	小猫	c=2 d=1.55267e-24 t=8035
-xiao mi 	小米	c=1316 d=3.32571 t=183536
+xiao mi 	小米	c=1318 d=1.09879 t=184331
 xiao mi chong 	小米虫	c=1 d=1.03511e-24 t=8035
 xiao mi di 	小迷弟	c=1 d=1 t=85481
 xiao mi mi 	笑眯眯	c=3 d=1 t=183360
@@ -14522,7 +14524,7 @@ xiao rong 	笑容	c=1 d=1.03511e-24 t=8035
 xiao sa 	潇洒	c=2 d=1.55267e-24 t=8035
 xiao san 	小三	c=1 d=1 t=106679
 xiao shi 	小事	c=3 d=2.07022e-24 t=8035
-xiao shi 	小时	c=332 d=1 t=177467
+xiao shi 	小时	c=333 d=1 t=183822
 xiao shi 	消失	c=40 d=1.00038 t=170686
 xiao shi hou 	小时候	c=15 d=1.01057 t=123692
 xiao shou 	小手	c=3 d=2.07022e-24 t=8035
@@ -14537,7 +14539,7 @@ xiao ting 	消停	c=1 d=1.03511e-24 t=8035
 xiao tou 	小偷	c=1 d=1.03511e-24 t=8035
 xiao tu 	小图	c=19 d=1.06086 t=166773
 xiao wen ti 	小问题	c=13 d=1 t=183294
-xiao xi 	消息	c=1456 d=2.14488 t=181937
+xiao xi 	消息	c=1458 d=1.19119 t=183932
 xiao xi jie 	小细节	c=1 d=1 t=147892
 xiao xian cheng 	小县城	c=1 d=1.03511e-24 t=8035
 xiao xiao 	小小	c=3 d=1 t=157503
@@ -14620,7 +14622,7 @@ xie shang 	写上	c=1 d=1.03511e-24 t=8035
 xie shang 	协商	c=4 d=1 t=113092
 xie shang qu 	写上去	c=1 d=1 t=74226
 xie shi bai 	写失败	c=1 d=1 t=84229
-xie si 	写死	c=242 d=1.85286 t=180238
+xie si 	写死	c=243 d=1 t=183726
 xie si da 	些四大	c=1 d=1.03511e-24 t=8035
 xie ti 	斜体	c=2 d=1.55267e-24 t=8035
 xie tiao 	协调	c=2 d=1 t=25219
@@ -14643,7 +14645,7 @@ xie zi lou 	写字楼	c=1 d=1.03511e-24 t=8035
 xie zuo 	协作	c=1 d=1 t=116517
 xin 	信	c=54 d=1 t=174100
 xin 	心	c=11 d=6.21069e-24 t=8035
-xin 	新	c=1537 d=1.00005 t=182723
+xin 	新	c=1540 d=2.46991 t=183758
 xin 	芯	c=1 d=1.03511e-24 t=8035
 xin 	薪	c=12 d=6.72822e-24 t=8035
 xin an li de 	心安理得	c=1 d=1.03511e-24 t=8035
@@ -14674,7 +14676,7 @@ xin hui 	新会	c=1 d=1.03511e-24 t=8035
 xin jia 	新加	c=84 d=1 t=177602
 xin jia 	新家	c=4 d=2.58777e-24 t=8035
 xin jia po 	新加坡	c=6 d=1 t=134760
-xin jian 	新建	c=124 d=1.96762 t=181071
+xin jian 	新建	c=125 d=1 t=184159
 xin jiang 	新疆	c=3 d=2.07022e-24 t=8035
 xin jie 	新街	c=3 d=2.07022e-24 t=8035
 xin jie kou 	新街口	c=1 d=1 t=160198
@@ -14739,7 +14741,7 @@ xin yuan chi 	心愿池	c=1 d=1 t=179353
 xin zai 	新在	c=1 d=1.03511e-24 t=8035
 xin zang 	心脏	c=2 d=1.55267e-24 t=8035
 xin zang bing 	心脏病	c=1 d=1 t=121854
-xin zeng 	新增	c=313 d=1 t=183154
+xin zeng 	新增	c=314 d=1.00281 t=184329
 xin zhang hao 	新帐号	c=3 d=2.07022e-24 t=8035
 xin zhi du ming 	心知肚明	c=1 d=1.03511e-24 t=8035
 xin zhong 	心中	c=1 d=1.03511e-24 t=8035
@@ -14784,7 +14786,7 @@ xing ma 	行吗	c=2 d=1.55267e-24 t=8035
 xing me 	行么	c=1 d=1.03511e-24 t=8035
 xing ming 	姓名	c=1 d=1.03511e-24 t=8035
 xing mu 	醒目	c=1 d=1.03511e-24 t=8035
-xing neng 	性能	c=41 d=1.01742 t=162476
+xing neng 	性能	c=42 d=1 t=184273
 xing qi 	星期	c=5 d=3.10534e-24 t=8035
 xing qi ji 	星期几	c=1 d=1.03511e-24 t=8035
 xing qi wu 	星期五	c=1 d=1 t=172062
@@ -14867,7 +14869,7 @@ xu qu 	序曲	c=11 d=6.21069e-24 t=8035
 xu shao 	许劭	c=1 d=1 t=96129
 xu tou 	虚头	c=1 d=1.55752e-07 t=8035
 xu xian 	虚线	c=3 d=1 t=25198
-xu yao 	需要	c=1402 d=1.76945 t=183542
+xu yao 	需要	c=1407 d=3.70412 t=183905
 xu yao de 	需要的	c=2 d=1 t=35558
 xu yao gei 	需要给	c=1 d=1 t=31455
 xu yao sha 	需要啥	c=1 d=1.03511e-24 t=8035
@@ -15084,7 +15086,7 @@ yang zhe 	养着	c=1 d=1 t=45811
 yang zi 	样子	c=86 d=1 t=172777
 yao 	咬	c=2 d=1.55267e-24 t=8035
 yao 	药	c=8 d=1.66034 t=160519
-yao 	要	c=3774 d=2.9559 t=183574
+yao 	要	c=3780 d=2.27333 t=184122
 yao 	遥	c=1 d=1.03511e-24 t=8035
 yao an 	要按	c=3 d=2.07022e-24 t=8035
 yao ba 	要把	c=8 d=1 t=139313
@@ -15167,7 +15169,7 @@ yao po 	妖婆	c=1 d=1.03511e-24 t=8035
 yao qian 	要钱	c=21 d=1 t=93171
 yao qie 	要切	c=1 d=1.03511e-24 t=8035
 yao qing 	邀请	c=5 d=1 t=178195
-yao qiu 	要求	c=262 d=1.00308 t=183397
+yao qiu 	要求	c=265 d=2.25204 t=183938
 yao qu 	要去	c=16 d=0.1 t=163240
 yao qu cha 	要去查	c=1 d=1 t=163241
 yao rang 	要让	c=1 d=1.03511e-24 t=8035
@@ -15220,7 +15222,7 @@ yao zi 	腰子	c=3 d=1.67706 t=26274
 yao zou 	要走	c=5 d=1 t=179747
 yao zuo 	要做	c=4 d=1 t=61376
 ye 	业	c=6 d=1 t=179803
-ye 	也	c=2622 d=1.5352 t=183547
+ye 	也	c=2625 d=1.72884 t=184150
 ye 	夜	c=15 d=8.2809e-24 t=8035
 ye 	爷	c=209 d=1 t=177292
 ye 	野	c=13 d=7.24582e-24 t=8035
@@ -15272,7 +15274,7 @@ ye bu tai yi yang 	也不太一样	c=2 d=1 t=125152
 ye bu wei hu 	也不维护	c=1 d=1.03511e-24 t=8035
 ye bu xiang 	也不想	c=3 d=2.07022e-24 t=8035
 ye bu xiao 	也不小	c=2 d=1 t=75010
-ye bu xing 	也不行	c=46 d=1 t=128796
+ye bu xing 	也不行	c=47 d=1 t=183594
 ye bu xu yao 	也不需要	c=9 d=1 t=156837
 ye bu yao 	也不要	c=6 d=1.64726 t=143007
 ye bu yao qiu 	也不要求	c=1 d=1.03511e-24 t=8035
@@ -15288,7 +15290,7 @@ ye bu zhi dao 	也不知道	c=25 d=1 t=171330
 ye bu zhi yu 	也不至于	c=6 d=1 t=125733
 ye cai 	也才	c=6 d=1 t=25580
 ye chu 	也出	c=1 d=1.03511e-24 t=8035
-ye de 	也得	c=51 d=1 t=165162
+ye de 	也得	c=52 d=1 t=183945
 ye de 	页的	c=6 d=3.62288e-24 t=8035
 ye de bian 	也得变	c=1 d=1 t=123734
 ye diao 	也掉	c=1 d=1.03511e-24 t=8035
@@ -15325,7 +15327,7 @@ ye hen shao 	也很少	c=1 d=2.27793e-09 t=8035
 ye hen yong 	也很用	c=1 d=1.03511e-24 t=8035
 ye hen zheng chang 	也很正常	c=1 d=1 t=109721
 ye huai 	也坏	c=1 d=1.03511e-24 t=8035
-ye hui 	也会	c=154 d=1 t=161111
+ye hui 	也会	c=155 d=1 t=184349
 ye hui yong 	也会用	c=5 d=3.10534e-24 t=8035
 ye ji 	业绩	c=1 d=1 t=173789
 ye ji ben 	也基本	c=1 d=1.03511e-24 t=8035
@@ -15383,7 +15385,7 @@ ye mei yong 	也没用	c=22 d=1 t=135000
 ye mei you 	也没有	c=6 d=1 t=15875
 ye mei za 	也没咋	c=1 d=1 t=111331
 ye mi 	也米	c=1 d=1 t=118191
-ye mian 	页面	c=379 d=1.06381 t=183239
+ye mian 	页面	c=380 d=1.07078 t=183781
 ye nan 	也难	c=3 d=1 t=111573
 ye neng 	也能	c=177 d=1.34604 t=180266
 ye neng yong 	也能用	c=7 d=1 t=111289
@@ -15412,7 +15414,7 @@ ye ting ma fan 	也听麻烦	c=1 d=1 t=49122
 ye ting man 	也挺慢	c=1 d=1 t=162686
 ye wan 	也玩	c=4 d=1 t=77826
 ye wan 	夜晚	c=3 d=2.07022e-24 t=8035
-ye wu 	业务	c=1663 d=2.28023 t=183464
+ye wu 	业务	c=1667 d=3.98327 t=183881
 ye wu 	也无	c=6 d=3.62288e-24 t=8035
 ye wu dao 	业务到	c=1 d=1 t=54658
 ye wu jia 	业务加	c=1 d=1 t=111112
@@ -15438,7 +15440,7 @@ ye yi zhi you 	也一直有	c=1 d=1 t=169477
 ye ying gai 	也应该	c=1 d=1 t=79515
 ye yong 	也用	c=17 d=1 t=162928
 ye yong de 	也用的	c=1 d=1.03511e-24 t=8035
-ye you 	也有	c=436 d=1 t=181004
+ye you 	也有	c=437 d=1 t=183920
 ye you dian 	也有点	c=6 d=3.62288e-24 t=8035
 ye you ge 	也有个	c=4 d=2.58777e-24 t=8035
 ye you ke neng 	也有可能	c=4 d=1 t=121199
@@ -15477,7 +15479,7 @@ yi bai duo 	一百多	c=1 d=1.03511e-24 t=8035
 yi bai wan 	一百万	c=2 d=1 t=109415
 yi ban 	一半	c=89 d=1.84789 t=173437
 yi ban 	一版	c=8 d=1 t=178159
-yi ban 	一般	c=520 d=1.17198 t=182019
+yi ban 	一般	c=521 d=1.00016 t=183793
 yi ban ren 	一半人	c=1 d=1 t=156706
 yi ban ren 	一般人	c=1 d=1.03511e-24 t=8035
 yi ban shi 	一般是	c=3 d=1 t=149386
@@ -15514,7 +15516,7 @@ yi chu 	溢出	c=35 d=1 t=181922
 yi chu 	移除	c=1 d=1.03511e-24 t=8035
 yi chuan 	一串	c=3 d=2.07022e-24 t=8035
 yi chuan 	遗传	c=3 d=2.07022e-24 t=8035
-yi ci 	一次	c=587 d=1.00001 t=176542
+yi ci 	一次	c=588 d=1 t=183804
 yi ci 	以此	c=2 d=1 t=125472
 yi ci 	依次	c=15 d=8.2809e-24 t=8035
 yi ci ding zi 	以词定字	c=1 d=2.91885e-14 t=8035
@@ -15530,7 +15532,7 @@ yi dao 	移到	c=2 d=1 t=153962
 yi deng 	一等	c=1 d=1 t=161234
 yi deng lu 	已登录	c=1 d=1 t=138091
 yi di 	异地	c=1 d=1.03511e-24 t=8035
-yi dian 	一点	c=512 d=1 t=180119
+yi dian 	一点	c=515 d=1.34206 t=184309
 yi dian dian 	一点点	c=13 d=1 t=183024
 yi dian guan xi 	一点关系	c=0 d=6.16537e-18 t=8035
 yi dian kai fa 	一点开发	c=1 d=1.03511e-24 t=8035
@@ -15566,7 +15568,7 @@ yi fen zhong 	一分钟	c=21 d=1 t=173451
 yi fen zhong kan 	一分钟看	c=1 d=1.03511e-24 t=8035
 yi fu 	衣服	c=11 d=1 t=154721
 yi gan 	乙肝	c=5 d=3.10534e-24 t=8035
-yi ge 	一个	c=3958 d=3.79789 t=183206
+yi ge 	一个	c=3967 d=3.02929 t=184342
 yi ge dao 	一个岛	c=2 d=1 t=76460
 yi ge dian 	一个点	c=2 d=1.55267e-24 t=8035
 yi ge dou mei 	一个都没	c=3 d=2.13642 t=114766
@@ -15581,7 +15583,7 @@ yi ge yi ge 	一个一个	c=1 d=1.03511e-24 t=8035
 yi ge yue 	一个月	c=114 d=1 t=176924
 yi ge zu 	一个组	c=2 d=0.000305242 t=8035
 yi gen 	一根	c=1 d=1.03511e-24 t=8035
-yi gong 	一共	c=145 d=1.01317 t=176908
+yi gong 	一共	c=146 d=1 t=183957
 yi gu 	一股	c=1 d=1.03511e-24 t=8035
 yi gu 	遗孤	c=1 d=1.03511e-24 t=8035
 yi guan 	一管	c=0 d=0.1 t=98155
@@ -15596,14 +15598,14 @@ yi hang 	一行	c=102 d=1 t=142156
 yi hang hang 	一行行	c=4 d=1 t=27880
 yi he 	一盒	c=1 d=1.03511e-24 t=8035
 yi he 	义和	c=1 d=1.03511e-24 t=8035
-yi hou 	以后	c=180 d=1.00113 t=181766
+yi hou 	以后	c=181 d=1 t=184346
 yi huan 	一环	c=1 d=1.03511e-24 t=8035
 yi hui 	一会	c=165 d=1.2923 t=176082
 yi hui shi 	一回事	c=6 d=3.62288e-24 t=8035
 yi huo 	疑惑	c=11 d=1 t=95903
 yi ji 	一级	c=52 d=1 t=182305
 yi ji 	一集	c=1 d=1.03511e-24 t=8035
-yi ji 	以及	c=169 d=1 t=183098
+yi ji 	以及	c=170 d=1.00557 t=184136
 yi jia 	一家	c=8 d=1 t=109369
 yi jia 	一架	c=2 d=1.55267e-24 t=8035
 yi jia 	溢价	c=1 d=1 t=106318
@@ -15621,7 +15623,7 @@ yi jie duan 	一阶段	c=1 d=1.03511e-24 t=8035
 yi jin 	一斤	c=1 d=1 t=109484
 yi jin 	一进	c=1 d=1.03511e-24 t=8035
 yi jing 	一惊	c=0 d=0 t=8035
-yi jing 	已经	c=1845 d=1.00217 t=183524
+yi jing 	已经	c=1846 d=1.27176 t=183785
 yi jing yi zha 	一惊一炸	c=1 d=1.03511e-24 t=8035
 yi ju 	一句	c=17 d=1 t=83798
 yi ju 	宜居	c=1 d=1.03511e-24 t=8035
@@ -15695,7 +15697,7 @@ yi qi ting 	一起听	c=11 d=0.000119762 t=8035
 yi qi yong 	一起用	c=1 d=1.03511e-24 t=8035
 yi qian 	一千	c=7 d=1 t=131887
 yi qian 	一牵	c=1 d=1.03511e-24 t=8035
-yi qian 	以前	c=1082 d=1.00012 t=183259
+yi qian 	以前	c=1086 d=1.60027 t=184005
 yi qian duo 	一千多	c=1 d=1.03511e-24 t=8035
 yi qian wan 	一千万	c=1 d=1 t=57591
 yi qian ye shi 	以前也是	c=1 d=1 t=26515
@@ -15777,7 +15779,7 @@ yi wei 	移位	c=1 d=1.03511e-24 t=8035
 yi wen 	一问	c=6 d=1 t=117741
 yi wen 	疑问	c=1 d=1.03511e-24 t=8035
 yi wu jiao yu 	义务教育	c=1 d=1.03511e-24 t=8035
-yi xia 	一下	c=2444 d=1.28409 t=183160
+yi xia 	一下	c=2448 d=2.6387 t=183951
 yi xia 	以下	c=29 d=1.9802 t=156008
 yi xia ba 	一下吧	c=1 d=1 t=30880
 yi xia jiao cheng 	一下教程	c=1 d=1 t=181859
@@ -15820,7 +15822,7 @@ yi zheng ge 	一整个	c=2 d=1.55267e-24 t=8035
 yi zheng nian 	一整年	c=3 d=2.07022e-24 t=8035
 yi zheng ti 	已整体	c=1 d=1 t=148043
 yi zheng tian 	一整天	c=8 d=1 t=149312
-yi zhi 	一直	c=713 d=1.07184 t=182069
+yi zhi 	一直	c=714 d=1.00005 t=184074
 yi zhi 	一致	c=40 d=1.00061 t=171703
 yi zhi 	已知	c=15 d=1 t=174862
 yi zhi 	意志	c=1 d=1.56639e-15 t=8035
@@ -15835,7 +15837,7 @@ yi zhi xing 	一致性	c=17 d=2.93329 t=173288
 yi zhi you 	一直有	c=1 d=1.03511e-24 t=8035
 yi zhi yu 	以至于	c=2 d=1.55267e-24 t=8035
 yi zhong 	一种	c=40 d=1 t=93025
-yi zhou 	一周	c=77 d=1 t=177082
+yi zhou 	一周	c=78 d=1 t=183962
 yi zhou nian 	一周年	c=1 d=1.03511e-24 t=8035
 yi zhuan yan 	一转眼	c=1 d=1.03511e-24 t=8035
 yi zi 	椅子	c=4 d=1 t=39168
@@ -15844,7 +15846,7 @@ yi zuo 	一座	c=1 d=1.03511e-24 t=8035
 yin 	印	c=3 d=1 t=121824
 yin 	因	c=2 d=1 t=88815
 yin 	隐	c=1 d=1.03511e-24 t=8035
-yin 	音	c=1733 d=1.00382 t=183533
+yin 	音	c=1735 d=2.05115 t=183931
 yin biao 	音标	c=1 d=1.03511e-24 t=8035
 yin cang 	隐藏	c=66 d=1.00002 t=167301
 yin ci 	因此	c=20 d=1.99501 t=42240
@@ -15876,7 +15878,7 @@ yin wo 	引我	c=1 d=1.03511e-24 t=8035
 yin xian 	阴险	c=1 d=1.03511e-24 t=8035
 yin xiang 	印象	c=43 d=1 t=180926
 yin xiang 	音响	c=2 d=1.55267e-24 t=8035
-yin xiang 	音箱	c=14 d=1.19976 t=181812
+yin xiang 	音箱	c=16 d=1.14588 t=184360
 yin xiao 	音效	c=2 d=1 t=54773
 yin xing mai ming 	隐姓埋名	c=1 d=1.03511e-24 t=8035
 yin yang 	阴阳	c=1 d=1.03511e-24 t=8035
@@ -15898,14 +15900,14 @@ ying cheng 	硬撑	c=1 d=1 t=125666
 ying chou 	应酬	c=1 d=1.03511e-24 t=8035
 ying de 	应得	c=3 d=1 t=47162
 ying er 	婴儿	c=4 d=1 t=167537
-ying gai 	应该	c=4856 d=1.38338 t=182937
+ying gai 	应该	c=4860 d=2.02868 t=184163
 ying gai mei 	应该没	c=1 d=1.03511e-24 t=8035
 ying gai shi 	应该是	c=5 d=3.10534e-24 t=8035
 ying ge lan 	英格兰	c=3 d=2.07022e-24 t=8035
 ying gu 	硬骨	c=1 d=1.03511e-24 t=8035
 ying guo 	英国	c=3 d=1.38868 t=88279
 ying hua 	硬化	c=1 d=1.03511e-24 t=8035
-ying jian 	硬件	c=9 d=1 t=117870
+ying jian 	硬件	c=10 d=1 t=184362
 ying jie 	应届	c=10 d=1 t=57837
 ying jie sheng 	应届生	c=8 d=9.05146e-05 t=8035
 ying lai 	迎来	c=1 d=1.03511e-24 t=8035
@@ -15915,7 +15917,7 @@ ying mei 	英美	c=1 d=1.03511e-24 t=8035
 ying pan 	硬盘	c=9 d=1.03897 t=181658
 ying pan jie 	营盘街	c=1 d=1.03511e-24 t=8035
 ying rao 	萦绕	c=3 d=1 t=152335
-ying she 	映射	c=283 d=1.00001 t=119737
+ying she 	映射	c=289 d=4.73357 t=183754
 ying sheng sheng 	硬生生	c=3 d=2.07022e-24 t=8035
 ying shou 	营收	c=1 d=1 t=113402
 ying wei 	应为	c=1 d=1.03511e-24 t=8035
@@ -15923,7 +15925,7 @@ ying wei da 	英伟达	c=1 d=1.03511e-24 t=8035
 ying wen 	英文	c=115 d=3.10362 t=179486
 ying wen ming 	英文名	c=3 d=1 t=39987
 ying wu 	鹦鹉	c=1 d=1.03511e-24 t=8035
-ying xiang 	影响	c=386 d=1.00041 t=181638
+ying xiang 	影响	c=387 d=1 t=184322
 ying xiang li 	影响力	c=11 d=2.4906e-15 t=8035
 ying xiang shang ban 	影响上班	c=1 d=1.03511e-24 t=8035
 ying xiao 	营销	c=29 d=1 t=95922
@@ -15936,7 +15938,7 @@ ying yu 	盈余	c=1 d=1.03511e-24 t=8035
 ying yu 	英语	c=39 d=1 t=61026
 yong 	勇	c=1 d=1.03511e-24 t=8035
 yong 	永	c=4 d=1 t=166591
-yong 	用	c=4086 d=1.01742 t=183175
+yong 	用	c=4088 d=1.57238 t=184106
 yong ai 	用爱	c=1 d=1.03511e-24 t=8035
 yong bao 	拥抱	c=1 d=1.03511e-24 t=8035
 yong bu 	永不	c=2 d=1.55267e-24 t=8035
@@ -15972,7 +15974,7 @@ yong jiu 	永久	c=9 d=2.04749 t=165493
 yong ju 	用具	c=1 d=1.03511e-24 t=8035
 yong ku 	泳裤	c=1 d=1.03511e-24 t=8035
 yong kuang 	用狂	c=1 d=1.03511e-24 t=8035
-yong lai 	用来	c=202 d=1.00001 t=183167
+yong lai 	用来	c=203 d=1.1159 t=183598
 yong li 	用例	c=29 d=1 t=169147
 yong li 	用力	c=2 d=1.55267e-24 t=8035
 yong liang 	用量	c=2 d=1 t=153631
@@ -16005,11 +16007,11 @@ yong zhe 	用着	c=21 d=1.00034 t=166321
 yong zhe ge 	用这个	c=1 d=1.03511e-24 t=8035
 yong zhong 	臃肿	c=6 d=1 t=13649
 you 	优	c=17 d=1 t=158898
-you 	又	c=829 d=1.05361 t=182743
+you 	又	c=830 d=1.00218 t=183979
 you 	友	c=15 d=8.2809e-24 t=8035
 you 	右	c=41 d=2.17373e-23 t=8035
 you 	幼	c=1 d=1.03511e-24 t=8035
-you 	有	c=8708 d=4.04173 t=183566
+you 	有	c=8714 d=2.28777 t=184369
 you 	油	c=2 d=1.55267e-24 t=8035
 you 	游	c=2 d=1.55267e-24 t=8035
 you 	由	c=53 d=1 t=183117
@@ -16020,7 +16022,7 @@ you ban nian 	有半年	c=1 d=8.65608e-09 t=8035
 you bao 	有报	c=1 d=1.03511e-24 t=8035
 you bao cuo 	有报错	c=1 d=1 t=86243
 you bei 	又被	c=1 d=1.03511e-24 t=8035
-you bi yao 	有必要	c=13 d=1 t=164135
+you bi yao 	有必要	c=14 d=1 t=184214
 you bian 	右边	c=86 d=1 t=129656
 you bian 	邮编	c=2 d=1.55267e-24 t=8035
 you bing 	有病	c=2 d=1 t=128037
@@ -16041,7 +16043,7 @@ you de 	又得	c=6 d=1 t=142929
 you de 	有的	c=19 d=1.03511e-23 t=8035
 you di fang 	有地方	c=1 d=1.03511e-24 t=8035
 you dian 	优点	c=18 d=1 t=158139
-you dian 	有点	c=1339 d=1.10541 t=183105
+you dian 	有点	c=1342 d=1.2184 t=184304
 you dian 	有电	c=62 d=3.2606e-23 t=8035
 you dian 	邮电	c=1 d=1.03511e-24 t=8035
 you dian da 	有点大	c=1 d=1.03511e-24 t=8035
@@ -16077,7 +16079,7 @@ you hao 	友好	c=3 d=2.07022e-24 t=8035
 you hao duo 	有好多	c=1 d=1.03511e-24 t=8035
 you hao ji zhong 	有好几种	c=1 d=1 t=55657
 you hen duo 	有很多	c=6 d=1 t=121812
-you hua 	优化	c=548 d=1.73712 t=181439
+you hua 	优化	c=550 d=1.83527 t=184151
 you hui 	优惠	c=1 d=1 t=177070
 you hui 	又会	c=1 d=1.03511e-24 t=8035
 you ji 	优绩	c=1 d=1.03511e-24 t=8035
@@ -16116,7 +16118,7 @@ you mei 	又没	c=7 d=1 t=137815
 you mei 	有没	c=3 d=1 t=95971
 you mei ruan 	有没软	c=1 d=1.03511e-24 t=8035
 you mei sha 	有没啥	c=1 d=1 t=23440
-you mei you 	有没有	c=339 d=1.00282 t=183272
+you mei you 	有没有	c=340 d=1.16167 t=183637
 you meng 	友盟	c=3 d=2.07022e-24 t=8035
 you mie ji 	有灭迹	c=1 d=1 t=136178
 you ming zi 	有名字	c=1 d=1.03511e-24 t=8035
@@ -16146,7 +16148,7 @@ you ren yong ma 	有人用吗	c=1 d=1 t=67844
 you ren you yu 	游刃有余	c=3 d=2.07022e-24 t=8035
 you ri 	有日	c=1 d=1.03511e-24 t=8035
 you ri zhi 	有日志	c=8 d=1.00036 t=120962
-you sha 	有啥	c=341 d=1 t=183481
+you sha 	有啥	c=342 d=1.01608 t=184307
 you sha shu 	有啥书	c=1 d=1.03511e-24 t=8035
 you sha yi si 	有啥意思	c=1 d=1.03511e-24 t=8035
 you sha yong 	有啥用	c=22 d=1 t=178198
@@ -16179,11 +16181,11 @@ you tiao 	油条	c=2 d=1.55267e-24 t=8035
 you tu 	右图	c=2 d=1.55267e-24 t=8035
 you wan zheng 	有完整	c=1 d=1.03511e-24 t=8035
 you wang 	有望	c=1 d=0.0243554 t=8035
-you wen ti 	有问题	c=48 d=1.00005 t=175345
+you wen ti 	有问题	c=49 d=1 t=184198
 you wen ti me 	有问题么	c=1 d=1.03511e-24 t=8035
 you wo 	有我	c=2 d=1.55267e-24 t=8035
 you wu 	有无	c=1 d=1.03511e-24 t=8035
-you xi 	游戏	c=243 d=1.7047 t=183211
+you xi 	游戏	c=244 d=1.19367 t=183646
 you xi ji 	游戏机	c=2 d=1.55267e-24 t=8035
 you xi qun 	游戏群	c=2 d=1.55267e-24 t=8035
 you xia 	右下	c=1 d=1.03511e-24 t=8035
@@ -16212,13 +16214,13 @@ you yi bo 	有一波	c=2 d=1.55267e-24 t=8035
 you yi ci 	有一次	c=5 d=3.10534e-24 t=8035
 you yi dian 	有一点	c=25 d=1 t=162646
 you yi dian dian 	有一点点	c=1 d=1.03511e-24 t=8035
-you yi ge 	有一个	c=144 d=1.25636 t=182547
+you yi ge 	有一个	c=146 d=1.03994 t=184314
 you yi ge yue 	有一个月	c=1 d=1.03511e-24 t=8035
 you yi nian 	有一年	c=1 d=1 t=54140
 you yi shuo yi 	有一说一	c=7 d=1 t=78311
 you yi tian 	有一天	c=5 d=3.10534e-24 t=8035
 you yi tiao 	有一条	c=2 d=1.0003 t=75290
-you yi xie 	有一些	c=88 d=1.03778 t=181377
+you yi xie 	有一些	c=90 d=1.43605 t=184015
 you yi yi 	有意义	c=1 d=1.03511e-24 t=8035
 you yi zhang 	有一张	c=1 d=1.03511e-24 t=8035
 you yong 	有用	c=52 d=1 t=149829
@@ -16319,7 +16321,7 @@ yu yan 	语言	c=190 d=1 t=181301
 yu yi 	寓意	c=4 d=2.58777e-24 t=8035
 yu yi 	语义	c=7 d=1 t=48118
 yu yi 	雨衣	c=1 d=1 t=18192
-yu yin 	语音	c=16 d=1.22383 t=181813
+yu yin 	语音	c=18 d=1.27118 t=184363
 yu yue 	预约	c=39 d=2.30985 t=105448
 yu zhi 	阈值	c=5 d=3.10534e-24 t=8035
 yu zhi 	预支	c=1 d=1.03511e-24 t=8035
@@ -16396,7 +16398,7 @@ yuan zi dan 	原子弹	c=3 d=2.07022e-24 t=8035
 yuan zui 	原罪	c=2 d=1.55267e-24 t=8035
 yuan zuo zhe 	原作者	c=1 d=1.03511e-24 t=8035
 yue 	乐	c=2 d=1.55267e-24 t=8035
-yue 	月	c=481 d=1.00544 t=183398
+yue 	月	c=482 d=1.07033 t=183930
 yue 	粤	c=1 d=1.03511e-24 t=8035
 yue 	约	c=8 d=1 t=80741
 yue 	越	c=106 d=1 t=177139
@@ -16465,7 +16467,7 @@ yun xie 	晕血	c=1 d=1.03511e-24 t=8035
 yun xing 	运行	c=53 d=1 t=88556
 yun xu 	允许	c=11 d=1.13809 t=179530
 yun yin 	韵音	c=1 d=1.03511e-24 t=8035
-yun ying 	运营	c=528 d=1 t=183565
+yun ying 	运营	c=529 d=1.36059 t=183769
 yun ying shang 	运营商	c=6 d=1 t=182763
 za 	咋	c=1665 d=1.14294 t=182714
 za 	杂	c=1 d=1.03511e-24 t=8035
@@ -16572,7 +16574,7 @@ za zou 	咋走	c=2 d=1.55267e-24 t=8035
 za zuo 	咋做	c=5 d=3.10534e-24 t=8035
 zai 	仔	c=1 d=1.03511e-24 t=8035
 zai 	再	c=2097 d=1.56965 t=183243
-zai 	在	c=2667 d=2.62459 t=183332
+zai 	在	c=2670 d=2.28089 t=184285
 zai 	载	c=59 d=1 t=122465
 zai bian 	在变	c=3 d=1 t=36791
 zai bu zai 	在不在	c=7 d=1 t=123399
@@ -16650,7 +16652,7 @@ zai wo 	在我	c=4 d=2.58777e-24 t=8035
 zai wo 	在握	c=1 d=1 t=115159
 zai wo zhe 	在我这	c=3 d=2.07022e-24 t=8035
 zai wo zhe li 	在我这里	c=4 d=1 t=114476
-zai xian 	在线	c=1991 d=1.33517 t=183022
+zai xian 	在线	c=1992 d=1.00895 t=184023
 zai xian o 	在线哦	c=1 d=1.03511e-24 t=8035
 zai xiang 	再想	c=1 d=1.03511e-24 t=8035
 zai xiang 	在想	c=21 d=1 t=154524
@@ -16660,7 +16662,7 @@ zai ye 	再也	c=3 d=1 t=35916
 zai yi 	在意	c=5 d=3.10534e-24 t=8035
 zai yi qi 	在一起	c=3 d=1 t=101670
 zai yong 	再用	c=4 d=1 t=134425
-zai yong 	在用	c=93 d=1 t=182786
+zai yong 	在用	c=94 d=1.00514 t=183840
 zai yu 	在于	c=4 d=1 t=155420
 zai zhang 	再涨	c=1 d=1 t=162198
 zai zhe 	在这	c=31 d=1 t=179814
@@ -16722,7 +16724,7 @@ zao yu 	早于	c=2 d=1.55267e-24 t=8035
 zao zhi dao 	早知道	c=3 d=1 t=107968
 zao zhong wan 	早中晚	c=1 d=1.03511e-24 t=8035
 zao zou 	早走	c=2 d=1 t=54318
-ze 	则	c=89 d=1 t=177346
+ze 	则	c=90 d=1 t=183904
 ze 	择	c=3 d=2.07022e-24 t=8035
 ze 	泽	c=1 d=1.03511e-24 t=8035
 ze 	责	c=1 d=1.03511e-24 t=8035
@@ -16735,7 +16737,7 @@ zei 	贼	c=1 d=1.03511e-24 t=8035
 zei la 	贼拉	c=1 d=1 t=26299
 zei zhan 	贼战	c=1 d=1.03511e-24 t=8035
 zen 	怎	c=6 d=1 t=171195
-zen me 	怎么	c=1667 d=2.06162 t=183335
+zen me 	怎么	c=1669 d=2.00357 t=184231
 zen me 	谮么	c=1 d=1.03511e-24 t=8035
 zen me ban 	怎么办	c=1 d=1.03511e-24 t=8035
 zen mi 	怎密	c=1 d=1.03511e-24 t=8035
@@ -16805,7 +16807,7 @@ zhan qi lai 	站起来	c=1 d=1.03511e-24 t=8035
 zhan sha 	斩杀	c=1 d=1.03511e-24 t=8035
 zhan sha xian 	斩杀线	c=1 d=1 t=34435
 zhan shen 	战神	c=1 d=1.03511e-24 t=8035
-zhan shi 	展示	c=1265 d=1.01732 t=180860
+zhan shi 	展示	c=1266 d=1 t=184263
 zhan shi 	战士	c=2 d=1.55267e-24 t=8035
 zhan shi 	战时	c=1 d=1.03511e-24 t=8035
 zhan shi lv 	展示率	c=1 d=1.03511e-24 t=8035
@@ -16838,7 +16840,7 @@ zhang da 	长大	c=3 d=2.07022e-24 t=8035
 zhang de 	长得	c=3 d=2.07022e-24 t=8035
 zhang guan 	掌管	c=1 d=1.03511e-24 t=8035
 zhang hang hang hang hang huo 	张行行行行货	c=1 d=1.03511e-24 t=8035
-zhang hao 	帐号	c=1116 d=3.02542 t=182693
+zhang hao 	帐号	c=1117 d=1.00062 t=184390
 zhang hu 	账户	c=10 d=1 t=29805
 zhang ji 	掌机	c=14 d=7.7633e-24 t=8035
 zhang jia 	涨价	c=20 d=1 t=137810
@@ -16940,7 +16942,7 @@ zhe cai shi 	这才是	c=4 d=1 t=149882
 zhe can shu 	这参数	c=1 d=1 t=119069
 zhe cha jian 	这插件	c=2 d=1.55267e-24 t=8035
 zhe chang 	这场	c=4 d=1 t=153727
-zhe ci 	这次	c=420 d=1 t=182970
+zhe ci 	这次	c=421 d=1.00527 t=184019
 zhe ci mei guan xi 	这次没关系	c=1 d=1 t=85504
 zhe dai ma 	这代码	c=1 d=1.03511e-24 t=8035
 zhe dao 	这道	c=1 d=1.03511e-24 t=8035
@@ -16962,7 +16964,7 @@ zhe feng 	这封	c=1 d=1.03511e-24 t=8035
 zhe feng en 	这封嗯	c=6 d=3.62288e-24 t=8035
 zhe gai 	遮盖	c=1 d=1 t=70405
 zhe gai dong 	这改动	c=1 d=1 t=141851
-zhe ge 	这个	c=14943 d=4.48186 t=183573
+zhe ge 	这个	c=14958 d=4.41364 t=184389
 zhe ge 	这歌	c=1 d=1 t=11752
 zhe ge er 	这个而	c=1 d=1 t=72539
 zhe ge fen 	这个分	c=1 d=1.03511e-24 t=8035
@@ -17041,7 +17043,7 @@ zhe liang zhong 	这两种	c=8 d=1 t=177830
 zhe liang zhou 	这两周	c=2 d=1.55267e-24 t=8035
 zhe lie 	这列	c=2 d=1.55267e-24 t=8035
 zhe luo ji 	这逻辑	c=2 d=1.88692 t=133003
-zhe me 	这么	c=974 d=1.58861 t=182884
+zhe me 	这么	c=975 d=1.04726 t=183587
 zhe me duo 	这么多	c=17 d=9.31597e-24 t=8035
 zhe me kuai 	这么快	c=4 d=2.58777e-24 t=8035
 zhe me zao 	这么早	c=1 d=1.03511e-24 t=8035
@@ -17140,7 +17142,7 @@ zhe zhe yan yan 	遮遮掩掩	c=2 d=1.55267e-24 t=8035
 zhe zhi hou 	这之后	c=1 d=1.03511e-24 t=8035
 zhe zhi shi 	这只是	c=2 d=1 t=161532
 zhe zhi xing li 	这执行力	c=1 d=1 t=47323
-zhe zhong 	这种	c=1646 d=1.00115 t=183385
+zhe zhong 	这种	c=1648 d=1.09588 t=184200
 zhe zhong shi 	这种事	c=1 d=1 t=102091
 zhe zhong wen zi 	这种文字	c=1 d=1 t=121941
 zhe zhou 	这周	c=53 d=1 t=177209
@@ -17216,7 +17218,7 @@ zheng bian 	政变	c=1 d=1.03511e-24 t=8035
 zheng bu zheng chang 	正不正常	c=1 d=1.03511e-24 t=8035
 zheng bu zheng que 	正不正确	c=1 d=1.03511e-24 t=8035
 zheng ce 	政策	c=13 d=1 t=170943
-zheng chang 	正常	c=2258 d=1.39532 t=182526
+zheng chang 	正常	c=2259 d=1.00026 t=184242
 zheng chao 	争吵	c=1 d=1.03511e-24 t=8035
 zheng da 	正大	c=3 d=2.07022e-24 t=8035
 zheng dian 	整点	c=1 d=1.03511e-24 t=8035
@@ -17312,7 +17314,7 @@ zhi ce 	之策	c=1 d=1 t=132789
 zhi chang 	直肠	c=1 d=1.03511e-24 t=8035
 zhi cheng 	职称	c=3 d=2.07022e-24 t=8035
 zhi chi 	只吃	c=1 d=1.03511e-24 t=8035
-zhi chi 	支持	c=1457 d=1.00087 t=183531
+zhi chi 	支持	c=1459 d=1.93574 t=184038
 zhi chi 	智齿	c=12 d=6.72822e-24 t=8035
 zhi chi du 	支持度	c=1 d=1.03511e-24 t=8035
 zhi chong 	直冲	c=1 d=1 t=111974
@@ -17360,7 +17362,7 @@ zhi guan 	直观	c=22 d=1.48432 t=164962
 zhi guan xin 	只关心	c=1 d=1 t=37972
 zhi hao 	治好	c=1 d=1.03511e-24 t=8035
 zhi he 	纸盒	c=1 d=1.03511e-24 t=8035
-zhi hou 	之后	c=1500 d=2.22489 t=181446
+zhi hou 	之后	c=1502 d=1.16203 t=184116
 zhi hou 	滞后	c=1 d=1 t=26458
 zhi hu 	知乎	c=24 d=1 t=99984
 zhi hua 	只花	c=1 d=1.03511e-24 t=8035
@@ -17371,7 +17373,7 @@ zhi ji 	职级	c=3 d=1 t=133584
 zhi jia 	之家	c=2 d=1 t=87763
 zhi jia 	指甲	c=2 d=1.00499 t=108095
 zhi jian 	之间	c=72 d=1 t=180001
-zhi jie 	直接	c=3177 d=1.00013 t=183256
+zhi jie 	直接	c=3179 d=1.48804 t=184275
 zhi jie 	肢解	c=4 d=2.58777e-24 t=8035
 zhi jie jiu 	直接就	c=5 d=1 t=129137
 zhi kai 	只开	c=1 d=1.03511e-24 t=8035
@@ -17396,8 +17398,8 @@ zhi ming 	知名	c=4 d=2.58777e-24 t=8035
 zhi ming du 	知名度	c=4 d=2.58777e-24 t=8035
 zhi nan 	指南	c=1 d=1.03511e-24 t=8035
 zhi nei 	之内	c=11 d=1 t=25781
-zhi neng 	只能	c=806 d=1.0431 t=182406
-zhi neng 	智能	c=29 d=1.00063e-11 t=8035
+zhi neng 	只能	c=807 d=1.00024 t=184083
+zhi neng 	智能	c=30 d=1 t=183980
 zhi neng kan 	只能看	c=1 d=1.03511e-24 t=8035
 zhi neng shi 	只能是	c=1 d=1 t=56132
 zhi neng shuo 	只能说	c=33 d=1 t=138425
@@ -17406,7 +17408,7 @@ zhi neng suan 	只能算	c=1 d=1.03511e-24 t=8035
 zhi neng yong 	只能用	c=6 d=1 t=172038
 zhi neng zai 	只能在	c=1 d=1.03511e-24 t=8035
 zhi nou 	之耨	c=1 d=1.03511e-24 t=8035
-zhi qian 	之前	c=1179 d=1.01671 t=183377
+zhi qian 	之前	c=1182 d=1.90263 t=184109
 zhi qian 	值钱	c=1 d=1.03511e-24 t=8035
 zhi qian shi 	之前是	c=3 d=1.00108 t=183530
 zhi qian wang ji 	之前忘记	c=1 d=1 t=162950
@@ -17418,7 +17420,7 @@ zhi shao 	至少	c=15 d=8.2809e-24 t=8035
 zhi sheng 	只剩	c=4 d=1 t=168805
 zhi sheng ji 	直升机	c=1 d=1.03511e-24 t=8035
 zhi shi 	之事	c=1 d=1 t=138793
-zhi shi 	只是	c=896 d=1.00128 t=182966
+zhi shi 	只是	c=897 d=1.03443 t=183640
 zhi shi 	指示	c=1 d=1.03511e-24 t=8035
 zhi shi 	直视	c=2 d=1 t=98910
 zhi shi 	知识	c=16 d=1 t=174362
@@ -17465,7 +17467,7 @@ zhi yi 	之一	c=8 d=1 t=122488
 zhi ying 	止盈	c=1 d=1 t=61174
 zhi yong 	只用	c=41 d=1 t=145815
 zhi yong dao 	只用到	c=2 d=1 t=121294
-zhi you 	只有	c=1213 d=2.16517 t=182921
+zhi you 	只有	c=1215 d=1.91212 t=183899
 zhi you 	挚友	c=1 d=1.03511e-24 t=8035
 zhi you ge 	只有个	c=1 d=1.03511e-24 t=8035
 zhi you yi ge 	只有一个	c=1 d=1.03511e-24 t=8035
@@ -17505,7 +17507,7 @@ zhong cheng 	忠诚	c=2 d=1.55267e-24 t=8035
 zhong da 	重大	c=1 d=1.03511e-24 t=8035
 zhong dan 	中单	c=2 d=1.55267e-24 t=8035
 zhong deng 	中等	c=11 d=1.00001 t=131645
-zhong dian 	重点	c=59 d=1 t=179360
+zhong dian 	重点	c=60 d=1 t=183828
 zhong dong 	中东	c=24 d=1.29389e-23 t=8035
 zhong du 	中毒	c=1 d=1.03511e-24 t=8035
 zhong du 	重度	c=8 d=1 t=131353
@@ -17544,7 +17546,7 @@ zhong tai 	中台	c=83 d=2.46697 t=134318
 zhong tian 	种田	c=1 d=1.03511e-24 t=8035
 zhong tu 	中途	c=2 d=1.85214 t=9013
 zhong wei shu 	中位数	c=5 d=3.10534e-24 t=8035
-zhong wen 	中文	c=176 d=1 t=179472
+zhong wen 	中文	c=177 d=1 t=184216
 zhong wen ming 	中文名	c=1 d=1 t=63624
 zhong wen xie 	中文写	c=1 d=1 t=39878
 zhong wen zhan 	中文战	c=2 d=0.00013845 t=8035
@@ -17698,7 +17700,7 @@ zhuan gou 	赚够	c=1 d=1.03511e-24 t=8035
 zhuan guo lai 	转过来	c=2 d=1 t=97317
 zhuan guo qu 	转过去	c=1 d=1 t=28759
 zhuan hua 	转化	c=1 d=1.03511e-24 t=8035
-zhuan huan 	转换	c=173 d=1 t=182241
+zhuan huan 	转换	c=174 d=1.00009 t=184103
 zhuan huan lv 	转换率	c=1 d=1.03511e-24 t=8035
 zhuan ji 	专辑	c=11 d=1 t=99642
 zhuan jiao 	转交	c=15 d=1.90927 t=89316
@@ -17757,7 +17759,7 @@ zhuang liang ge 	装两个	c=1 d=1.03511e-24 t=8035
 zhuang shang 	装上	c=1 d=1.03511e-24 t=8035
 zhuang tai 	状态	c=193 d=1.15273 t=179097
 zhuang tai ji 	状态机	c=1 d=1 t=141293
-zhuang tai lan 	状态栏	c=17 d=1 t=36339
+zhuang tai lan 	状态栏	c=19 d=1.74826 t=184317
 zhuang wan 	装完	c=1 d=1.03511e-24 t=8035
 zhuang xi tong 	装系统	c=1 d=1.03511e-24 t=8035
 zhuang xia 	装下	c=1 d=1.03511e-24 t=8035
@@ -17767,12 +17769,12 @@ zhui 	追	c=6 d=1 t=62017
 zhui hui 	追回	c=2 d=1 t=165636
 zhui qiu 	追求	c=10 d=1 t=24666
 zhui sha 	追杀	c=1 d=1.03511e-24 t=8035
-zhui sui 	追随	c=1 d=1 t=41438
+zhui sui 	追随	c=2 d=1 t=184055
 zhui xing 	追星	c=1 d=1 t=39400
 zhui zhe 	追着	c=4 d=1 t=129525
 zhui zong 	追踪	c=6 d=1 t=183097
 zhun 	准	c=29 d=1 t=119757
-zhun bei 	准备	c=213 d=1 t=173701
+zhun bei 	准备	c=214 d=1 t=183716
 zhun qing 	准请	c=1 d=1.03511e-24 t=8035
 zhun que 	准确	c=4 d=1 t=155298
 zhun que du 	准确度	c=1 d=1.03511e-24 t=8035
@@ -17824,7 +17826,7 @@ zi ge 	资格	c=1 d=1.03511e-24 t=8035
 zi hao 	自豪	c=1 d=1.03511e-24 t=8035
 zi hou 	字后	c=1 d=1.03511e-24 t=8035
 zi ji 	子集	c=4 d=2.58777e-24 t=8035
-zi ji 	自己	c=1308 d=1.46084 t=183468
+zi ji 	自己	c=1310 d=1.49841 t=183864
 zi ji chi 	自己吃	c=3 d=2.07022e-24 t=8035
 zi ji jiu 	自己就	c=2 d=1 t=24201
 zi jia 	自家	c=1 d=1.03511e-24 t=8035
@@ -17931,7 +17933,7 @@ zong zi 	粽子	c=1 d=1.03511e-24 t=8035
 zong zong 	总总	c=1 d=1.03511e-24 t=8035
 zou 	奏	c=1 d=1.03511e-24 t=8035
 zou 	揍	c=1 d=1.03511e-24 t=8035
-zou 	走	c=1349 d=1.97226 t=183404
+zou 	走	c=1351 d=1.55906 t=183939
 zou bu dao 	走不到	c=2 d=1.55267e-24 t=8035
 zou bu yuan 	走不远	c=1 d=1.03511e-24 t=8035
 zou bu zou 	走不走	c=1 d=1 t=173875
@@ -18018,7 +18020,7 @@ zui hai 	最还	c=1 d=1 t=155260
 zui hao 	最好	c=349 d=1 t=173045
 zui hao wan 	最好玩	c=1 d=1.03511e-24 t=8035
 zui hao yong 	最好用	c=3 d=2.07022e-24 t=8035
-zui hou 	最后	c=263 d=1 t=180936
+zui hou 	最后	c=264 d=1 t=184125
 zui hou mian 	最后面	c=1 d=1.03511e-24 t=8035
 zui huai 	最坏	c=1 d=1 t=179940
 zui ji ben 	最基本	c=3 d=2.07022e-24 t=8035

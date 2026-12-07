@@ -17,7 +17,7 @@ set-option -ga terminal-overrides ",xterm-256color:Tc"
 setw -q -g utf8 on
 setw -g mode-keys vi
 set -sg escape-time 10
-set -g -s status-interval 360
+set -g status-interval 15
 
 set-window-option -g automatic-rename off
 set-option -g allow-rename off
@@ -38,7 +38,7 @@ set-option -g allow-rename off
 
 # set -g status off
 
-bind C-p set-option -g status
+bind C-p set-option status
 
 set -g status-style fg=default,bg=default
 # set -g status-justify centre
@@ -80,6 +80,16 @@ set -gq allow-passthrough on
 set -g visual-activity off
 
 set-option -g focus-events on
+
+# 根据当前活跃 pane 是否为 nvim/vim 自动切换状态栏
+set-hook -g pane-focus-in 'if -F "#{m/r:^(n?vim)$,#{pane_current_command}}" "set status off" "set status on"'
+set-hook -g session-window-changed 'if -F "#{m/r:^(n?vim)$,#{pane_current_command}}" "set status off" "set status on"'
+set-hook -g client-session-changed 'if -F "#{m/r:^(n?vim)$,#{pane_current_command}}" "set status off" "set status on"'
+set-hook -g window-pane-changed {
+    if -F '#{window_active}' {
+        if -F '#{m/r:^(n?vim)$,#{pane_current_command}}' 'set status off' 'set status on'
+    }
+}
 
 # set -g @resurrect-strategy-vim 'session'
 # set -g @resurrect-strategy-nvim 'session'
