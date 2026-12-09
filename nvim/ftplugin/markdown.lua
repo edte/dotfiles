@@ -51,6 +51,26 @@ vim.schedule(function()
 			modes = { 'n', 'no', 'c' },
 			-- 光标所在行显示原始标记，其他行渲染
 			edit_range = { 1, 0 },
+			callbacks = {
+				on_enable = function(buf)
+					local ft = vim.bo[buf].filetype
+					if ft == 'markdown' or ft == 'codecompanion' then
+						require('md_graphics').attach(buf)
+						require('md_graphics').render(buf)
+					end
+				end,
+				on_disable = function(buf)
+					require('md_graphics').clear(buf)
+				end,
+				on_detach = function(buf)
+					require('md_graphics').clear(buf)
+				end,
+			},
+		},
+		markdown = {
+			headings = {
+				enable = false, -- 由 md_graphics 接管 H1-H3 Kitty 图片标题及 H4-H6 渐变
+			},
 		},
 		max_length = 99999,
 
@@ -69,6 +89,10 @@ vim.schedule(function()
 	local buf = vim.api.nvim_get_current_buf()
 	if vim.api.nvim_buf_is_valid(buf) and vim.api.nvim_buf_is_loaded(buf) then
 		pcall(require('markview').render, buf)
+		local ft = vim.bo[buf].filetype
+		if ft == 'markdown' or ft == 'codecompanion' then
+			require('md_graphics').attach(buf)
+		end
 	end
 end)
 
