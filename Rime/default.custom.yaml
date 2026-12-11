@@ -1,0 +1,35 @@
+# Rime default custom settings
+# encoding: utf-8
+
+patch:
+  schema_list:
+    - schema: moran
+    - schema: moran_fixed
+    - schema: moran_sentence
+    - schema: moran_aux
+
+  menu:
+    page_size: 8
+
+  "switcher/save_options/+":
+    - ascii_mode
+
+  ascii_composer:
+    good_old_caps_lock: true
+    switch_key:
+      Shift_L: commit_code
+      Shift_R: noop
+      Control_L: noop
+      Control_R: noop
+      Caps_Lock: clear
+      Eisu_toggle: clear
+
+  "key_binder/bindings/+":
+    - { when: always, accept: Control+space, toggle: ascii_mode }
+    - { when: paging, accept: comma, send: Page_Up }
+    - { when: has_menu, accept: period, send: Page_Down }
+    - { when: always, accept: Control+Shift+3, toggle: ascii_punct }
+    - { when: always, accept: Control+Shift+numbersign, toggle: ascii_punct }
+    - { when: always, accept: Control+Shift+4, toggle: traditionalization }
+    - { when: always, accept: Control+Shift+dollar, toggle: traditionalization }
+    - { when: composing, accept: Control+k, send: Shift+Delete }

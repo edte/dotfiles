@@ -1,186 +1,51 @@
-# 白霜拼音
+[English](README-en.md)
 
-白露凝烟绕玉堂，霜华浸月映回廊。拼将清景藏诗里，音绕庭轩岁月长。
+<h1 align="center">魔然 Rime 輸入方案</h1>
 
-原始配置和词库由[雾凇拼音](https://github.com/iDvel/rime-ice)的 [af2480b](https://github.com/iDvel/rime-ice/commit/af2480ba1b147a6a54c0c21e2997ef451c34e036) commit 修改而来。
+<p align="center">
+<a href="https://github.com/rimeinn/rime-moran/issues"><img src="https://img.shields.io/badge/%E6%AD%A1%E8%BF%8E-%E5%8F%83%E8%88%87%E8%B2%A2%E7%8D%BB-1dd3b0?style=for-the-badge&logo=github"/></a>
+<a href="https://zrmfans.cn/demo/"><img src="https://img.shields.io/badge/Fcitx5-線上試用-1dd3b0?style=for-the-badge&logo=github"/></a>
+</p>
 
-雾凇词库主要的问题是字频和词频不太对，废词有点多，于是重新制作。[相关讨论](https://github.com/iDvel/rime-ice/issues/902)
+授權協議：完整的方案發行依 [GPL v3](https://www.gnu.org/licenses/gpl-3.0.en.html) 協議發佈。若某文件中另有說明，則該文件可依對應許可協議再發行。
 
-主要维护词库、词频。在雾凇词库的基础上删除了不健康词汇，删除了大量冷僻词（频率==1 且分词器分不出的词），删除/调整了诸如“的吧”、“的了”这种不是词的词。手动大量修改了字频 词频。第一步是做了减法。
+---
 
-然后使用 745396750 字的高质量语料，进行分词，重新统计字频、词频，归一化，以达到更好的输入效果。全拼和双拼都可以使用。
+配方：℞ `rimeinn/rime-moran@trad` 傳承字版 ([線上試用](https://zrmfans.cn/demo/))
 
-根据最新评测结果（生成时间: 2026-04-25 16:49:02 +08:00），[白霜拼音](https://github.com/gaboolic/rime-frost)在不使用模型和使用相同模型的评测上，均取得最佳效果，同时也超越商业输入法（关闭云拼音）。参见评测：
+配方：℞ `rimeinn/rime-moran@simp` 簡化字版 ([線上試用](https://zrmfans.cn/zh-Hans/demo/))
 
-[查看rime各方案评测结果](https://github.com/gaboolic/rime-schema-compare/blob/main/report/latest.md)
+本項目爲基於自然碼（雙拼和輔助碼）的、原生支持傳承字的 Rime 方案，簡稱「魔然」。它試圖在「漢字字形」、「效率和確定性」與「輸入體驗」之間取得平衡。具有[多種模式](https://github.com/rimeinn/rime-moran/wiki/%E5%90%84%E8%BC%B8%E5%85%A5%E6%A8%A1%E5%BC%8F%E8%AA%AA%E6%98%8E)、[五重反查](https://github.com/rimeinn/rime-moran/wiki/%E6%95%99%E7%A8%8B#%E5%85%B6%E4%BA%94%E6%9B%B0%E4%BA%94%E9%87%8D%E5%8F%8D%E6%9F%A5)、八萬字、百萬詞庫和多種快捷輸入功能。詳情請參閱[本項目維基](https://github.com/rimeinn/rime-moran/wiki)。
 
-[查看其他windows输入法评测结果](https://github.com/gaboolic/rime-schema-compare/blob/main/report/other_latest.md)
+> [!TIP]
+> 如果您需要高質量的日語和韓語混輸體驗，請參閱 [rime-mkm](https://github.com/rimeinn/rime-mkm) 項目。
 
-评测的代码也是开源的，可复现。
+> [!TIP]
+> 如果您對其他音碼或其他輔助碼感興趣，可參閱 [魔龍（rime-molong）](https://github.com/rimeinn/rime-molong) 項目。
 
-现在推出了windows端独立输入法，可安装[墨奇输入法](https://github.com/gaboolic/moqi-im-windows)，自带白霜拼音作为默认方案。
+魔然是開放的、[社區維護](https://zrmfans.cn/book/misc/acknowledgement.html)的項目。它的樣貌由每一位輸入者定義，歡迎提交 PR 或 Issue。
 
-### 使用方法
+- [瞭解更多](https://zrmfans.cn)
 
-使用方法基本同雾凇拼音，微调了一些触发指令，加入了 lua 辅助码的支持。辅助码是可选项，按下 `` ` `` 开启，不影响正常打字。
+| 簡快碼                              | 整句輔助模式                             |
+|-------------------------------------|------------------------------------------|
+| ![簡快碼](./etc/screenshot-bql.png) | ![整句輔助碼](./etc/screenshot-poem.png) |
 
-默认方案是全拼，可以切换输入方案，也支持自然码双拼、小鹤双拼、微软双拼、搜狗双拼等双拼方案。
+**輔助碼篩選模式**
 
-- 符号 /fh 更多符号详见 <https://github.com/gaboolic/rime-frost/blob/master/symbols_v.yaml>
-- 带调韵母 /a /e /u 等
-- 日期与时间 rq sj xq dt ts
-- 开启句中任意辅助码 ` 使用说明：[句中任意辅助码](/lua/aux_lookup_filter.lua)  拆分说明：[墨奇辅助码拆分说明](https://moqiyinxing.chunqiujinjing.com/index/mo-qi-yin-xing-shuo-ming/fu-zhu-ma-shuo-ming/mo-qi-ma-chai-fen-shuo-ming)
-  ![alt text](others/img/input-liuxingyusamantianji.gif)
-- 部件拆字反查 uU
-- unicode字符 U
-- 数字金额大写 R
-- 农历 N
-- 计算器 V
+https://github.com/user-attachments/assets/ca8a8c1f-d076-47de-94b0-4e935a99a516
 
-### 如何安装&配置文件路径
+# 方案維護
 
-#### 手动下载安装
+master 分支可使用如下命令進行日常維護：
 
-下载本仓库的压缩包 Code - Download ZIP（或者下载 [releases](https://github.com/gaboolic/rime-frost/releases) 最新的 source-code.zip），解压到如下路径即可
-
-- Windows:
-  - 安装[墨奇输入法windows版](https://github.com/gaboolic/moqi-im-windows)的自带方案。Rime配置文件夹在：`%APPDATA%\Moqi\Rime` （可以在右下角输入法右键打开菜单选用户文件夹）
-  - 小狼毫：`%APPDATA%\Rime` （可以在右下角小狼毫输入法右键打开菜单选用户文件夹）复制完之后，去输入法设定里选择白霜拼音，然后重新部署
-  - 注：%APPDATA% 路径实际为 C:\Users\<USER>\AppData\Roaming
-- Mac
-  - [鼠须管](https://github.com/rime/squirrel)路径为 `~/Library/Rime`
-  - [fcitx5-Mac 版](https://github.com/fcitx-contrib/fcitx5-macos)路径为 `~/.local/share/fcitx5/rime`
-- Linux
-  - [fcitx5-rime](https://github.com/fcitx/fcitx5-rime)路径为 `~/.local/share/fcitx5/rime`
-  - fcitx5 flatpak 版的路径 `~/.var/app/org.fcitx.Fcitx5/data/fcitx5/rime`
-  - [ibus-rime](https://github.com/rime/ibus-rime)路径为 `~/.config/ibus/rime`
-- Android
-  - 安装[墨奇输入法安卓版](https://github.com/gaboolic/moqi-im-android)的自带方案。（可以输入法设置页面打开菜单输入zip下载链接来下载）白霜拼音nightly下载链接：<https://github.com/gaboolic/rime-frost/releases/download/nightly/rime-frost-schemas.zip> （有问题时再用最新release下载链接：<https://github.com/gaboolic/rime-frost/releases/latest/download/rime-frost-schemas.zip>）支持九键、二十六键、语音输入
-  - [fcitx5-安卓版](https://github.com/fcitx5-android/fcitx5-android)路径为 `/Android/data/org.fcitx.fcitx5.android/files/data/rime`
-  - [同文](https://github.com/osfans/trime)路径为 `/rime`
-- iOS
-  - [仓输入法](https://github.com/imfuxiao/Hamster)目前已内置，也可以通过【输入方案设置 - 右上角加号 - 方案下载 - 覆盖并部署】来更新白霜拼音。
-  - [元书输入法](https://ihsiao.com/apps/hamster/v3/docs/) 白霜拼音nightly下载链接：<https://github.com/gaboolic/rime-frost/releases/download/nightly/rime-frost-schemas.zip> （有问题时再用最新release下载链接：<https://github.com/gaboolic/rime-frost/releases/latest/download/rime-frost-schemas.zip>）
-
-#### 通过 Git 安装
-
-**首次安装：**
-
-根据用户使用的系统、安装的软件不同，先 cd 到对应的配置文件的父级目录(例如 Windows 为 `%APPDATA%`、mac 鼠须管为 `~/Library/`)，然后执行以下命令：
-
-`git clone --depth 1 https://github.com/gaboolic/rime-frost Rime`
-
-**后续更新：**
-
-在 Rime 文件夹执行 `git pull` 即可。
-
-- Mac: `cd ~/Library/Rime && git pull`
-- Windows: `cd "$env:APPDATA\Rime" && git pull`
-- 其他系统以此类推
-
-#### 通过 东风破 安装
-
-选择配方（others/recipes/*.recipe.yaml）来进行安装或更新：
-
-- ℞ 安装或更新全部文件 执行 `bash rime-install gaboolic/rime-frost:others/recipes/full`
-
-### 无智能模型时的输入效果
-
-![alt text](others/img/gegegojx.png)
-
-![alt text](others/img/mggjdgg.png)
-
-![alt text](others/img/ddmdd.png)
-
-![alt text](others/img/tushuguancangshu.png)
-
-![alt text](others/img/kudsvqw.png)
-
-![alt text](others/img/cqlbtdmdfu.png)
-
-![alt text](others/img/djbwv.png)
-
-![alt text](others/img/刚交的好朋友2.png)
-
-![alt text](others/img/衍射.png)
-
-### 多整句、句中任意辅助码
-
-![alt text](others/img/input-liuxingyusamantianji.gif)
-
-### 不同方案整句效果对比
-
-可以运行 <https://github.com/gaboolic/rime-schema-compare> 来对比各个拼音方案
-
-[查看最新评测结果](https://github.com/gaboolic/rime-schema-compare/blob/main/report/latest.md)
-
-### 语言模型
-
-语言模型说明见 [rime-octagram-data.txt](others/语言模型相关/rime-octagram-data.txt)
-
-修改 rime_frost.custom.yaml，添加：
-
-```yaml
-patch:
-  grammar:
-    language: xxxx
-    non_collocation_penalty: -4
-    collocation_max_length: 5
-    collocation_min_length: 2
-    collocation_penalty: -14
-  translator/contextual_suggestions: true
-  translator/max_homophones: 4
-  translator/max_homographs: 2
+```bash
+make quick                           # 快速更新單字信息
+make dict                            # 更新詞庫中的輔助碼
+make dist                            # 產生純淨方案到 ./dist 目錄下
+make dist DESTDIR=~/Library/Rime     # 將方案拷貝到 DESTDIR
+make test                            # 執行單元測試
+./make_simp_dist.sh                  # 產生簡體版方案到 ./dist 目錄下
 ```
 
-(不想修改rime_frost.custom.yaml 可以下载模型把本项目里的zh-moqi替换掉)
-
-模型从如下地址可以获取：
-
-- [八股文、s1、fcitx5等模型](https://github.com/rimeinn/octagram-data)
-- [墨奇模型](https://github.com/gaboolic/rime-build-grammar)
-- [万象模型](https://github.com/amzxyz/RIME-LMDG/releases/tag/LTS)
-
-### 鸣谢
-
-雾凇词库 <https://github.com/iDvel/rime-ice> 白霜词库的初始词库、绝大部分配置来自雾凇词库
-
-结巴中文分词 <https://github.com/fxsjy/jieba>
-
-汉字转拼音(pypinyin) <https://github.com/mozillazg/python-pinyin>
-
-MNBVC 超大规模中文语料集 <https://github.com/esbatmop/MNBVC> 目前已有 33TB 数据量
-
-kenlm <https://github.com/kpu/kenlm> 官网<https://kheafield.com/code/kenlm/>
-
-kenlm 教程、python 调用 <https://github.com/mattzheng/py-kenlm-model>
-
-吉祥物(于2024-10-12捡来)：
-
-<img src="others/img/white-cat.jpg" width=30%>
-
-### 友情链接
-
-使用白霜词库的方案
-
-墨奇输入法windows版 <https://github.com/gaboolic/moqi-im-windows>
-
-墨奇输入法android版 <https://github.com/gaboolic/moqi-im-android>
-
-墨奇音形 <https://github.com/gaboolic/rime-shuangpin-fuzhuma>
-
-墨奇五笔整句 <https://github.com/gaboolic/rime-wubi-sentence>
-
-薄荷拼音 <https://github.com/Mintimate/oh-my-rime>
-
-雨燕输入法 <https://github.com/gurecn/YuyanIme> 一个开箱即用的安卓输入法
-
-### 赞助
-
-如果觉得项目不错，可以支持一下。[赞助](https://www.chunqiujinjing.com/donate/)
-
-<img src="./others/img/zanshangma.jpg" alt="微信赞赏码" width=300 />
-
-### Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=gaboolic/rime-frost&type=Date)](https://star-history.com/#gaboolic/rime-frost&Date)
+注意：master 分支必須首先 `make quick` 後才能部署。

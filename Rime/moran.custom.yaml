@@ -1,0 +1,6 @@
+# moran custom settings
+# encoding: utf-8
+
+patch:
+  "engine/processors/@before 0": lua_processor@*vim_mode
+  "moran/quick_code_indicator": ""
