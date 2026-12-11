@@ -79,3 +79,5 @@ export NVIM_SOCKET_PATH=/tmp/nvim
 
 export AGY_CLI_HIDE_ACCOUNT_INFO=1
 export AGY_CLI_HIDE_LOGO=1
+
+export PATH="$PATH:/Users/edte/.iwiki"
