@@ -3,6 +3,7 @@ REPO_DIR := $(CURDIR)
 SQUIRREL := /Library/Input Methods/Squirrel.app/Contents/MacOS/Squirrel
 RIME_DICT_MANAGER := /Library/Input Methods/Squirrel.app/Contents/MacOS/rime_dict_manager
 USER_DICT := moran
+FIXED_USER_DICT := moran_fixed_simp.txt
 TMP_SYNC_DIR := tmp
 LAUNCH_AGENT_LABEL := com.edte.rime-userdb-backup
 LAUNCH_AGENT_SRC := launchd/$(LAUNCH_AGENT_LABEL).plist
@@ -19,22 +20,32 @@ all:
 
 userdb:
 	@set -e; \
-	test -d "$(RIME_HOME)/$(USER_DICT).userdb"; \
 	"$(SQUIRREL)" --quit || true; \
 	sleep 1; \
-	(cd "$(RIME_HOME)" && "$(RIME_DICT_MANAGER)" -b "$(USER_DICT)"); \
 	mkdir -p "sync/current"; \
-	cp "$(TMP_SYNC_DIR)/current/$(USER_DICT).userdb.txt" "sync/current/$(USER_DICT).userdb.txt"; \
-	rm -f "$(TMP_SYNC_DIR)/current/$(USER_DICT).userdb.txt"; \
-	rmdir "$(TMP_SYNC_DIR)/current" 2>/dev/null || true; \
-	echo "wrote sync/current/$(USER_DICT).userdb.txt"
+	if [ -d "$(RIME_HOME)/$(USER_DICT).userdb" ]; then \
+		(cd "$(RIME_HOME)" && "$(RIME_DICT_MANAGER)" -b "$(USER_DICT)"); \
+		cp "$(TMP_SYNC_DIR)/current/$(USER_DICT).userdb.txt" "sync/current/$(USER_DICT).userdb.txt"; \
+		rm -f "$(TMP_SYNC_DIR)/current/$(USER_DICT).userdb.txt"; \
+		rmdir "$(TMP_SYNC_DIR)/current" 2>/dev/null || true; \
+		echo "wrote sync/current/$(USER_DICT).userdb.txt"; \
+	fi; \
+	if [ -f "$(RIME_HOME)/$(FIXED_USER_DICT)" ]; then \
+		cp "$(RIME_HOME)/$(FIXED_USER_DICT)" "sync/current/$(FIXED_USER_DICT)"; \
+		echo "wrote sync/current/$(FIXED_USER_DICT)"; \
+	fi
 
 restore-userdb:
 	"$(SQUIRREL)" --quit || true
 	sleep 1
 	@for file in sync/current/*.userdb.txt; do \
+		[ -f "$$file" ] || continue; \
 		(cd "$(RIME_HOME)" && "$(RIME_DICT_MANAGER)" -r "$(REPO_DIR)/$$file"); \
 	done
+	@if [ -f "sync/current/$(FIXED_USER_DICT)" ]; then \
+		cp "sync/current/$(FIXED_USER_DICT)" "$(RIME_HOME)/$(FIXED_USER_DICT)"; \
+		echo "restored $(RIME_HOME)/$(FIXED_USER_DICT)"; \
+	fi
 
 install-userdb-timer:
 	@set -e; \
