@@ -18,11 +18,16 @@ patch:
   # 指定程序默认的输入法
   # 获取：   osascript -e 'id of app "App名"'
   # 中文
-  app_options/company.thebrowser.Browser: {}
-  app_options/com.google.Chrome: {}
-  app_options/com.tencent.qq: {}
-  app_options/com.tencent.WeWorkMac: {}
-  app_options/com.apple.Notes: {}
+  app_options/company.thebrowser.Browser:
+    ascii_mode: false
+  app_options/com.google.Chrome:
+    ascii_mode: false
+  app_options/com.tencent.qq:
+    ascii_mode: false
+  app_options/com.tencent.WeWorkMac:
+    ascii_mode: false
+  app_options/com.apple.Notes:
+    ascii_mode: false
   # 英文
   app_options/net.kovidgoyal.kitty:
     ascii_mode: true

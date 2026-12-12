@@ -34,6 +34,34 @@ function commit() {
     git push
 }
 
+function update_squirrel() {
+    local artifact_json artifact_id artifact_name tmpdir
+    artifact_json=$(gh api 'repos/edte/squirrel/actions/artifacts?per_page=20' \
+        --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "master" and (.name | startswith("Squirrel-")))][0] | "\(.id)\t\(.name)"')
+    if [[ -z "$artifact_json" ]]; then
+        echo "update_squirrel: 未找到 edte/squirrel master 的有效构建包"
+        return 1
+    fi
+
+    artifact_id="${artifact_json%%$'\t'*}"
+    artifact_name="${artifact_json#*$'\t'}"
+    tmpdir=$(mktemp -d /tmp/squirrel-edte.XXXXXX) || return 1
+
+    echo "Downloading ${artifact_name} from edte/squirrel..."
+    if gh api "repos/edte/squirrel/actions/artifacts/${artifact_id}/zip" > "${tmpdir}/${artifact_name}" \
+        && unzip -o -q "${tmpdir}/${artifact_name}" -d "${tmpdir}" \
+        && [[ -f "${tmpdir}/Squirrel.pkg" ]]; then
+        xattr -d com.apple.quarantine "${tmpdir}/Squirrel.pkg" 2>/dev/null || true
+        sudo installer -pkg "${tmpdir}/Squirrel.pkg" -target /
+    else
+        echo "update_squirrel: 下载或解压 ${artifact_name} 失败"
+        rm -rf "${tmpdir}"
+        return 1
+    fi
+
+    rm -rf "${tmpdir}"
+}
+
 function update() {
     tmp=$(pwd)
     cd ~
@@ -50,7 +78,7 @@ function update() {
     curl -LO https://github.com/neovim/neovim/releases/download/nightly/nvim-macos-arm64.tar.gz
     tar xzf nvim-macos-arm64.tar.gz
 
-    brew install --cask squirrel
+    update_squirrel
     bash <(curl https://raw.githubusercontent.com/atuinsh/atuin/main/install.sh)
     zinit self-update
     zinit update --parallel
