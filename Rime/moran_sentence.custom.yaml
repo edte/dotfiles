@@ -1,0 +1,9 @@
+# moran_sentence custom settings
+# encoding: utf-8
+
+patch:
+  "engine/processors/@before 0": lua_processor@*vim_mode
+  "translator/user_dict": moran
+  "moran/charset": simp
+  "emoji/tags":
+    - __disabled__

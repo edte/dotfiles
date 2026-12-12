@@ -1,0 +1,8 @@
+# moran_fixed custom settings
+# encoding: utf-8
+
+patch:
+  "engine/processors/@before 0": lua_processor@*vim_mode
+  "engine/filters/@before last": lua_filter@*moran_hint_filter
+  "moran/quick_code_hint_indicator": "⚡"
+  "moran/quick_code_hint_skip_chars": false

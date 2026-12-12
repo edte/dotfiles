@@ -18,6 +18,7 @@ sync/**
 !sync/
 !sync/*/
 !sync/*/*.userdb.txt
+!sync/*/moran_fixed_simp.txt
 
 others/script/scel2txt/out/*
 others/script/scel2txt/scel/*
