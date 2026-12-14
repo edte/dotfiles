@@ -4,15 +4,40 @@
 
 patch:
   style:
-    color_scheme: clean_white                 # 配色方案
-    translucency: true                        # 背景半透明总开关，不需要关掉即可
-    inline_preedit: true                      # 内嵌预编辑。设置为 false 可在输入法中显示候选拼音
-    corner_radius: 5                          # 候选词个数
-    font_face: "PingFangSC"                   # 候选词字体
-    font_point: 16                            # 候选字词大小
-    label_font_point: 14                      # 候选编号大小
+    color_scheme: clean_light                 # 极简纯净白底（无高亮色块，靠系统蓝高亮首项文字）
     candidate_list_layout: stacked            # 垂直排列
-  preset_color_schemes/clean_white/candidate_list_layout: stacked  # 覆盖 clean_white 主题自带的水平排列
+    inline_preedit: true                      # 内嵌预编辑
+    translucency: true                        # 轻度磨砂毛玻璃
+    mutual_exclusive: false
+    memorize_size: true                       # 记住窗口大小减少抖动
+    corner_radius: 10                         # 窗口圆角
+    hilited_corner_radius: 0
+    border_height: 5                          # 上下内边距
+    border_width: 8                           # 左右内边距
+    line_spacing: 7                           # 候选行间距
+    base_offset: 1                            # 微调 PingFangSC 基线，上下更居中
+    candidate_format: "[label] [candidate] [comment]"
+    font_face: "PingFangSC"                   # 候选词字体
+    font_point: 18                            # 候选字号
+    label_font_face: "PingFangSC"
+    label_font_point: 15                      # 编号字号
+    comment_font_face: "PingFangSC"
+    comment_font_point: 14                    # 拆字/简码提示字号
+
+  # 颜色格式为 0xAABBGGRR（BGR 顺序，前两位 AA 为透明度）
+  preset_color_schemes/clean_light:
+    name: "极简白／Clean Light"
+    color_space: display_p3
+    back_color: 0xf5ffffff                    # #ffffff (96% 磨砂白)
+    candidate_text_color: 0x1f1d1d            # #1d1d1f
+    label_color: 0xa09a9a                     # #9a9aa0
+    comment_text_color: 0xa09a9a              # #9a9aa0
+    hilited_candidate_back_color: 0x00000000  # 透明无色块，避免胶囊上下不对称
+    hilited_candidate_text_color: 0xff7a00    # #007aff（高亮首项用系统蓝）
+    hilited_candidate_label_color: 0xff7a00   # #007aff
+    hilited_comment_text_color: 0xf29b6b      # #6b9bf2
+    text_color: 0x938e8e                      # #8e8e93
+    hilited_text_color: 0x1f1d1d              # #1d1d1f
 
 
   # 删除 mac自带的abc输入法， https://blog.csdn.net/qq_43921353/article/details/139477924

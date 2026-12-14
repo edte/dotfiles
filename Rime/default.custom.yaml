@@ -26,10 +26,3 @@ patch:
 
   "key_binder/bindings/+":
     - { when: always, accept: Control+space, toggle: ascii_mode }
-    - { when: paging, accept: comma, send: Page_Up }
-    - { when: has_menu, accept: period, send: Page_Down }
-    - { when: always, accept: Control+Shift+3, toggle: ascii_punct }
-    - { when: always, accept: Control+Shift+numbersign, toggle: ascii_punct }
-    - { when: always, accept: Control+Shift+4, toggle: traditionalization }
-    - { when: always, accept: Control+Shift+dollar, toggle: traditionalization }
-    - { when: composing, accept: Control+k, send: Shift+Delete }

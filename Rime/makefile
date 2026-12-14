@@ -20,14 +20,34 @@ all:
 
 userdb:
 	@set -e; \
-	"$(SQUIRREL)" --quit || true; \
-	sleep 1; \
 	mkdir -p "sync/current"; \
 	if [ -d "$(RIME_HOME)/$(USER_DICT).userdb" ]; then \
-		(cd "$(RIME_HOME)" && "$(RIME_DICT_MANAGER)" -b "$(USER_DICT)"); \
-		cp "$(TMP_SYNC_DIR)/current/$(USER_DICT).userdb.txt" "sync/current/$(USER_DICT).userdb.txt"; \
-		rm -f "$(TMP_SYNC_DIR)/current/$(USER_DICT).userdb.txt"; \
-		rmdir "$(TMP_SYNC_DIR)/current" 2>/dev/null || true; \
+		tmp_out="$(TMP_SYNC_DIR)/current/$(USER_DICT).userdb.txt"; \
+		rm -rf "$(TMP_SYNC_DIR)/current"; \
+		if pgrep -x Squirrel >/dev/null 2>&1; then \
+			"$(SQUIRREL)" --sync; \
+			prev_size=0; \
+			i=0; \
+			while [ "$$i" -lt 15 ]; do \
+				if [ -s "$$tmp_out" ]; then \
+					size=$$(wc -c < "$$tmp_out" | tr -d ' '); \
+					if [ "$$size" -eq "$$prev_size" ] && [ "$$size" -gt 0 ]; then \
+						break; \
+					fi; \
+					prev_size=$$size; \
+				fi; \
+				sleep 1; \
+				i=$$((i + 1)); \
+			done; \
+			if [ ! -s "$$tmp_out" ]; then \
+				echo "timed out waiting for $$tmp_out" >&2; \
+				exit 1; \
+			fi; \
+		else \
+			(cd "$(RIME_HOME)" && "$(RIME_DICT_MANAGER)" -b "$(USER_DICT)"); \
+		fi; \
+		cp "$$tmp_out" "sync/current/$(USER_DICT).userdb.txt"; \
+		rm -rf "$(TMP_SYNC_DIR)/current"; \
 		echo "wrote sync/current/$(USER_DICT).userdb.txt"; \
 	fi; \
 	if [ -f "$(RIME_HOME)/$(FIXED_USER_DICT)" ]; then \
