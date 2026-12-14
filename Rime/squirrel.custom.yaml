@@ -11,7 +11,8 @@ patch:
     font_face: "PingFangSC"                   # 候选词字体
     font_point: 16                            # 候选字词大小
     label_font_point: 14                      # 候选编号大小
-    candidate_list_layout: linear             # 水平排列
+    candidate_list_layout: stacked            # 垂直排列
+  preset_color_schemes/clean_white/candidate_list_layout: stacked  # 覆盖 clean_white 主题自带的水平排列
 
 
   # 删除 mac自带的abc输入法， https://blog.csdn.net/qq_43921353/article/details/139477924
