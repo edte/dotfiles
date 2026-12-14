@@ -4,7 +4,6 @@ SQUIRREL := /Library/Input Methods/Squirrel.app/Contents/MacOS/Squirrel
 RIME_DICT_MANAGER := /Library/Input Methods/Squirrel.app/Contents/MacOS/rime_dict_manager
 USER_DICT := moran
 FIXED_USER_DICT := moran_fixed_simp.txt
-TMP_SYNC_DIR := tmp
 LAUNCH_AGENT_LABEL := com.edte.rime-userdb-backup
 LAUNCH_AGENT_SRC := launchd/$(LAUNCH_AGENT_LABEL).plist
 LAUNCH_AGENT_DST := $(HOME)/Library/LaunchAgents/$(LAUNCH_AGENT_LABEL).plist
@@ -22,32 +21,18 @@ userdb:
 	@set -e; \
 	mkdir -p "sync/current"; \
 	if [ -d "$(RIME_HOME)/$(USER_DICT).userdb" ]; then \
-		tmp_out="$(TMP_SYNC_DIR)/current/$(USER_DICT).userdb.txt"; \
-		rm -rf "$(TMP_SYNC_DIR)/current"; \
-		if pgrep -x Squirrel >/dev/null 2>&1; then \
-			"$(SQUIRREL)" --sync; \
-			prev_size=0; \
-			i=0; \
-			while [ "$$i" -lt 15 ]; do \
-				if [ -s "$$tmp_out" ]; then \
-					size=$$(wc -c < "$$tmp_out" | tr -d ' '); \
-					if [ "$$size" -eq "$$prev_size" ] && [ "$$size" -gt 0 ]; then \
-						break; \
-					fi; \
-					prev_size=$$size; \
-				fi; \
-				sleep 1; \
-				i=$$((i + 1)); \
-			done; \
-			if [ ! -s "$$tmp_out" ]; then \
-				echo "timed out waiting for $$tmp_out" >&2; \
-				exit 1; \
-			fi; \
-		else \
-			(cd "$(RIME_HOME)" && "$(RIME_DICT_MANAGER)" -b "$(USER_DICT)"); \
-		fi; \
-		cp "$$tmp_out" "sync/current/$(USER_DICT).userdb.txt"; \
-		rm -rf "$(TMP_SYNC_DIR)/current"; \
+		base_tmp="$${TMPDIR:-/tmp}"; \
+		work=$$(mktemp -d "$${base_tmp%/}/rime-userdb.XXXXXX"); \
+		trap 'rm -rf "$$work"' EXIT; \
+		mkdir -p "$$work/rime" "$$work/sync"; \
+		printf 'installation_id: current\nsync_dir: "%s/sync"\n' "$$work" > "$$work/rime/installation.yaml"; \
+		cp -R "$(RIME_HOME)/$(USER_DICT).userdb" "$$work/rime/$(USER_DICT).userdb"; \
+		rm -f "$$work/rime/$(USER_DICT).userdb/LOCK"; \
+		(cd "$$work/rime" && "$(RIME_DICT_MANAGER)" -b "$(USER_DICT)"); \
+		tmp_out="$$work/sync/current/$(USER_DICT).userdb.txt"; \
+		test -s "$$tmp_out"; \
+		cp "$$tmp_out" "sync/current/$(USER_DICT).userdb.txt.tmp"; \
+		mv "sync/current/$(USER_DICT).userdb.txt.tmp" "sync/current/$(USER_DICT).userdb.txt"; \
 		echo "wrote sync/current/$(USER_DICT).userdb.txt"; \
 	fi; \
 	if [ -f "$(RIME_HOME)/$(FIXED_USER_DICT)" ]; then \

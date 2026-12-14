@@ -11,12 +11,5 @@
 #
 # 每行格式：文字 <tab> 编码 <tab> 权重（权重越高，顺序越靠前）
 #
-# 示例：
-秩	rank	0
-中国科学技术大学	ustc	0
-中国科学院大学	ucas	0
-西安交通大学	xjtu	0
-哈尔滨工业大学	hit	0
-复旦大学	fdu	0
-https://zrmfans.cn	ogrwh	0
-Ciallo～(∠・ω＜)⌒☆	ciallo	0
+下来	xl	100
+信令	xl	50
