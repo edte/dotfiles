@@ -81,7 +81,6 @@
 不合	buhe	2
 不好	buhk	1
 不会	buhv	7
-不胜传说	buiu	1
 不就	bujq	2
 不了	bulc	1
 不来	bull	1
@@ -136,7 +135,6 @@
 曾经	cj	1
 草	ck	1
 操作	ckzo	2
-层峦叠嶂	cldv	1
 才行	clxy	3
 才有	clyb	1
 错的	code	1
@@ -162,7 +160,6 @@
 兜底	dbdi	17
 都改	dbgl	1
 都会	dbhv	1
-豆荚	dbjw	1
 都可	dbke	1
 兜鍪	dbmb	1
 都没	dbmz	2
@@ -351,7 +348,6 @@
 规范	gvfj	2
 公众号	gvh	12
 跪下	gvxw	1
-挂旗	gwqi	1
 挂起	gwqi	1
 怪	gy	2
 怪怪	gygy	3
@@ -598,7 +594,6 @@
 两	ld	3
 量	ld	3
 两个	ldge	7
-良机	ldji	1
 两家	ldjw	1
 两种	ldvs	2
 里	li	20
@@ -653,7 +648,6 @@
 买	ml	1
 买票	mlpc	1
 模板	mobj	1
-抹掉	modc	1
 模调	modc	1
 魔法	mofa	1
 模块	moky	1
@@ -697,7 +691,6 @@
 你们	nimf	3
 腻	nio	1
 睨	nioe	1
-逆势	niui	1
 难受	njub	2
 耐	nl	1
 奶粉	nlff	1
