@@ -91,7 +91,6 @@
 不同	buts	1
 布	buu	1
 补上	buuh	2
-不适	buui	38
 部署	buuu	18
 补妆	buvd	1
 不只	buvi	7
@@ -473,7 +472,6 @@
 出现	iuxm	1
 程序	ix	1
 就	j	44
-觉得	j	1
 叫	jc	1
 交流	jclq	1
 焦虑	jclv	1
@@ -721,7 +719,6 @@
 频控	pnks	7
 频率	pnlv	1
 普通	pt	1
-平生所好	push	7
 普通	puts	12
 苹果	pygo	1
 评估	pygu	2
@@ -837,7 +834,6 @@
 听说	tyuo	1
 停止	tyvi	1
 是	u	214
-试	u	11
 啥	ua	65
 傻逼	uabi	2
 沙盒	uahe	2
@@ -856,7 +852,6 @@
 首先	ubxm	4
 爽	ud	1
 双拼	udpn	8
-受到普遍欢迎	udpy	4
 赊	ueb	1
 设备	uebz	6
 涉及	ueji	1
@@ -1039,7 +1034,6 @@
 我们	wom	3
 我们	womf	2
 我说	wouo	2
-握着	wove	2
 我只	wovi	2
 我想	woxd	1
 沃野	woye	1
@@ -1092,7 +1086,6 @@
 现在	xmzl	49
 信	xn	15
 信令	xnly	9
-心灵	xnly	19
 心累	xnlz	1
 像你那样	xnny	1
 心思	xnsi	1

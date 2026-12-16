@@ -3119,7 +3119,7 @@ B盘	bpj
 不胜	buug
 不上	buuh
 补上	buuh
-不适	buui
+不是	buui
 不少	buuk
 不说	buuo
 不顺	buup
@@ -19956,7 +19956,7 @@ I盘	ipj
 沉醉于	izy
 吹奏乐	izy
 就	j	jqyj
-觉得	j
+就是	j
 骄傲	ja
 基本	jb
 句柄	jb
@@ -31124,6 +31124,7 @@ Keynote	knt
 纳降	naxd
 纳新	naxn
 拿下	naxw
+哪些	naxx
 那些	naxx
 那行	naxy
 哪样	nay
@@ -34224,7 +34225,6 @@ P图	ptu
 仆人	purf
 蒲绒	purs
 菩萨	pusa
-平生所好	push
 朴素	pusu
 埔	put
 堡	putb
@@ -34591,7 +34591,7 @@ PVP	pvp
 配载	pzzl
 赔罪	pzzv
 去	q	quts
-其	q
+请求	q
 亲爱	qa
 气昂昂	qaa
 亲爱的	qad
@@ -36044,6 +36044,7 @@ PVP	pvp
 全副	qrfu
 圈肥	qrfz
 劝告	qrgk
+全改	qrgl
 全国	qrgo
 颧骨	qrgu
 权贵	qrgv
@@ -36987,7 +36988,7 @@ PVP	pvp
 前奏曲	qzq
 起作用	qzy
 人	r	rfpd
-认	r
+然后	r
 热爱	ra
 肉	rb
 肉	rba
@@ -42474,7 +42475,7 @@ T恤衫	txuj
 替罪羊	tzy
 甜滋滋	tzz
 是	u	uiop
-试	u	uiyu
+啥	u
 啥	ua
 痧	uab
 沙坝	uaba
@@ -42999,7 +43000,6 @@ T恤衫	txuj
 孀	udnu
 双排	udpl
 双拼	udpn
-受到普遍欢迎	udpy
 双抢	udqd
 双亲	udqn
 双全	udqr
@@ -44204,6 +44204,7 @@ T恤衫	txuj
 视听	uity
 试听	uity
 蚀	uiu
+是啥	uiua
 失手	uiub
 尸首	uiub
 柿霜	uiud
@@ -44213,7 +44214,7 @@ T恤衫	txuj
 师生	uiug
 时尚	uiuh
 史上	uiuh
-事实	uiui
+试试	uiui
 屎山	uiuj
 屎	uium
 是说	uiuo
@@ -44270,6 +44271,7 @@ T恤衫	txuj
 时序	uixu
 试下	uixw
 实行	uixy
+试	uiy	uiyu
 识	uiy
 诗	uiy
 施压	uiya
@@ -45673,7 +45675,7 @@ U盘	upj
 受阻于	uzy
 双子座	uzz
 这	v	vezw
-之	v	vidd
+这个	v
 炸	va
 痄	vab
 眨巴	vaba
@@ -46789,6 +46791,7 @@ U盘	upj
 制裁	vicl
 只存	vicp
 芷	vicv
+之	vid	vidd
 制	vid
 直达	vida
 智斗	vidb
@@ -46867,7 +46870,6 @@ U盘	upj
 直肠	viih
 职场	viih
 支持	viii
-智齿	viii
 纸船	viir
 直冲	viis
 治虫	viis
@@ -49761,7 +49763,6 @@ U盘	upj
 涡扇	wouj
 我说	wouo
 我这	wove
-握着	wove
 我只	wovi
 握住	wovu
 窝窝	wowo
@@ -52042,7 +52043,6 @@ Word	wrd
 心率	xnlv
 心律	xnlv
 信令	xnly
-心灵	xnly
 心累	xnlz
 新苗	xnmc
 囟门	xnmf
@@ -55107,10 +55107,9 @@ Word	wrd
 一阵	yivf
 议政	yivg
 一张	yivh
+一直	yivi
 一致	yivi
 已知	yivi
-意志	yivi
-抑制	yivi
 驿站	yivj
 依照	yivk
 一朝	yivk
