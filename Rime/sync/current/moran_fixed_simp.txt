@@ -400,7 +400,6 @@
 还有	hlyb	13
 还在	hlzl	3
 或者	hove	12
-活着	hove	1
 混乱	hplr	1
 换	hr	1
 换个	hrge	3
@@ -888,7 +887,6 @@
 商业	uhye	1
 事	ui	2
 时常	ui	1
-十八	uiba	1
 失败	uibl	1
 是不	uibu	1
 时代	uidl	2
@@ -901,7 +899,6 @@
 市区	uiqu	1
 实现	uixm	5
 时序	uixu	1
-实用	uiys	1
 适应	uiyy	1
 删	uj	5
 山	uj	3
@@ -942,7 +939,6 @@
 折腾	vetg	3
 磔	veu	1
 这啥	veua	2
-这时	veui	1
 这种	vevs	10
 这些	vexx	11
 这样	veyh	9
@@ -963,7 +959,6 @@
 正式	vgui	1
 只	vi	25
 制	vid	1
-指导	vidk	1
 知道	vidk	18
 只发	vifa	1
 执法	vifa	1
