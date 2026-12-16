@@ -380,7 +380,6 @@
 号	hkk	12
 好困	hkkp	1
 号码	hkma	1
-好事	hkui	1
 好书	hkuu	1
 好像	hkxd	20
 好友	hkyb	1
@@ -896,7 +895,6 @@
 说	uo	11
 说错	uoco	1
 说明	uomy	1
-硕士	uoui	3
 说是	uoui	1
 说下	uoxw	1
 事实	us	1
