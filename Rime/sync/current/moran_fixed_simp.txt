@@ -9,7 +9,6 @@
 阿波罗计划	abjh	1
 按	an	12
 按键	anjm	2
-不	b	30
 吧	b	51
 把	ba	7
 标题	bcti	2
@@ -655,7 +654,6 @@
 追求	vvqq	1
 只有	vy	2
 这样	vy	1
-为	w	4
 我	w	44
 问	wf	1
 文案	wfan	7
@@ -689,7 +687,6 @@
 微信	wzxn	2
 唯一	wzyi	3
 下	x	10
-新	x	9
 小	xc	14
 小鹤	xche	2
 小城	xcig	1
