@@ -744,7 +744,6 @@
 起	qi	1
 起码	qima	2
 其他	qita	11
-其它	qita	2
 其实	qiui	5
 企业	qiye	1
 前端	qmdr	1
