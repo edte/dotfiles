@@ -26,9 +26,9 @@ api.map('zi','zt');
 api.map('on','oh');
 
 // optional, clean zt
-api.unmap('zt')
+api.unmap('zt');
 
-api.map('oo','gn')
+api.map('oo','gn');
 
 api.map('H', 'S');
 api.map('L', 'D');
@@ -40,9 +40,8 @@ api.map('<tab>', '<Ctrl-6>');
 api.map('e', ';U');      // Edit current URL, and open in same tab
 api.map('E', ';u');      // Edit current URL, and open in new tab
 
-
 // Open Chrome Flags
-api.mapkey('gF', '#12Open Chrome Flags', () => { tabOpenLink("chrome://flags/"); });
+api.mapkey('gF', '#12Open Chrome Flags', () => { api.tabOpenLink("chrome://flags/"); });
 
 //api.Hints.setCharacters('asdgyuiopqwertnmzxcvb');
 
@@ -64,6 +63,7 @@ api.vunmap('<Ctrl-j>');
 api.unmap('R');
 api.unmap('B');
 api.unmap('S');
+api.unmap('ss');
 api.unmap('D');
 //api.unmap('w');
 api.unmap('C');
@@ -89,8 +89,8 @@ api.map('aa', ":document.title=prompt ('new tab name')");
 
 //--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 // general
-enableAutoFocus=false;
-omnibarHistoryCacheSize=1000000;
+settings.enableAutoFocus = false;
+settings.omnibarHistoryCacheSize = 1000000;
 
 settings.cursorAtEndOfInput	=false;
 settings.digitForRepeat	=false;
