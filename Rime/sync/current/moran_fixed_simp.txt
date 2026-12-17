@@ -2,7 +2,7 @@
 #@/db_name	moran_fixed_simp
 #@/db_type	tabledb
 #@/rime_version	1.17.0
-#@/tick	3902
+#@/tick	3942
 ”	;g	1
 %	;l	1
 啊	a	25
@@ -10,7 +10,7 @@
 按	an	20
 按键	anjm	5
 安全	anqr	1
-吧	b	99
+吧	b	100
 吧	ba	7
 把	ba	16
 标题	bcti	6
@@ -67,6 +67,7 @@
 不是	bs	37
 不是办法	bsbf	1
 不三不四	bsbs	1
+不	bu	1
 补	bu	16
 不安	buan	2
 不错	buco	1
@@ -95,7 +96,7 @@
 不同	buts	2
 布	buu	1
 补上	buuh	2
-不是	buui	2
+不是	buui	3
 部署	buuu	18
 补妆	buvd	1
 不只	buvi	7
@@ -104,10 +105,10 @@
 补种	buvs	1
 不许	buxu	4
 不写	buxx	2
-不行	buxy	4
+不行	buxy	5
 不宜	buyi	1
 不要	buyk	5
-不用	buys	6
+不用	buys	7
 不应	buyy	4
 不知道	bvd	1
 不支持	bvi	1
@@ -149,8 +150,8 @@
 存在	cpzl	1
 测试环境	cuhj	1
 大	d	7
-的	d	283
-打	da	40
+的	d	285
+打	da	41
 大笔	dabi	1
 大步	dabu	1
 打断	dadr	2
@@ -191,7 +192,7 @@
 蛋疼	djtg	1
 但是	djui	11
 单子	djz	2
-单字	djzi	3
+单字	djzi	6
 到	dk	8
 倒闭	dkbi	1
 导	dkc	1
@@ -391,6 +392,7 @@
 很假	hfjw	1
 很难	hfnj	1
 很爽	hfud	1
+很想	hfxd	1
 坏分子	hfz	1
 横	hgm	1
 行	hh	1
@@ -415,7 +417,7 @@
 还能	hlng	1
 还是	hlui	14
 互联网	hlw	1
-还有	hlyb	16
+还有	hlyb	18
 还在	hlzl	4
 或者	hove	12
 混乱	hplr	1
@@ -458,7 +460,7 @@
 成	ig	5
 成功	iggs	1
 程序	igxu	9
-长	ih	11
+长	ih	12
 长度	ihdu	1
 常见	ihjm	1
 厂商	ihuh	6
@@ -559,6 +561,7 @@
 就行	jqxy	12
 就有	jqyb	1
 就要	jqyk	2
+救灾	jqzl	1
 渐入佳境	jrjj	1
 肌肉记忆	jrjy	1
 具体	juti	3
@@ -587,14 +590,15 @@
 客户	kehu	6
 可能	keng	7
 可是	keui	1
-可以	keyi	41
+可以	keyi	42
 肯定	kfdy	2
 坑	kg	1
 客户端	khd	4
+看	kj	3
 砍	kj	4
 看错	kjco	1
 快捷键	kjj	1
-看看	kjkj	20
+看看	kjkj	22
 看上	kjuh	1
 靠	kk	1
 考考	kkkk	20
@@ -617,7 +621,7 @@
 快速	kysu	1
 快书	kyuu	1
 快意	kyyi	1
-了	l	166
+了	l	167
 拉	la	3
 垃圾	laji	2
 拉胯	lakw	1
@@ -636,7 +640,7 @@
 礼物	liwu	1
 离线	lixm	2
 拦截	ljjx	2
-懒人	ljrf	6
+懒人	ljrf	7
 老	lk	10
 老板	lkbj	4
 老土	lktu	2
@@ -666,7 +670,7 @@
 类型	lzxy	6
 么	m	1
 没	m	44
-吗	ma	68
+吗	ma	69
 码表	mabc	1
 麻烦	mafj	1
 码	mau	10
@@ -720,13 +724,15 @@
 哪些	nax	6
 那些	naxx	9
 那样	nayh	2
-呢	ne	27
+呢	ne	28
 能	ng	9
 那个	ng	2
 能不	ngbu	1
 能动	ngds	1
 能力	ngli	1
-你	ni	20
+你	ni	21
+你猜	nicl	1
+你看	nikj	1
 你们	nimf	6
 腻	nio	1
 睨	nioe	1
@@ -777,8 +783,8 @@
 强心	qdxn	8
 起	qi	1
 起码	qima	2
-其他	qita	12
-其实	qiui	5
+其他	qita	13
+其实	qiui	6
 企业	qiye	1
 前端	qmdr	1
 前面	qmmm	2
@@ -788,6 +794,7 @@
 群友	qpyb	1
 求救	qqjq	1
 全	qr	14
+全改	qrgl	1
 全拼	qrpn	3
 全是	qrui	2
 权限	qrxm	3
@@ -881,7 +888,7 @@
 听歌	tyge	1
 听说	tyuo	1
 停止	tyvi	1
-是	u	232
+是	u	233
 啥	ua	71
 沙坝	uaba	2
 傻逼	uabi	5
@@ -896,7 +903,7 @@
 手机	ubji	2
 绶	ubs	2
 时不时	ubu	3
-是不是	ubu	17
+是不是	ubu	18
 收受	ubub	6
 首先	ubxm	4
 爽	ud	1
@@ -907,7 +914,7 @@
 设计	ueji	1
 设置	uevi	15
 审核	ufhe	1
-什么	ufme	13
+什么	ufme	14
 深圳	ufvf	1
 身下	ufxw	1
 剩下	ugxw	1
@@ -979,7 +986,7 @@
 磔	veu	1
 这啥	veua	2
 这种	vevs	11
-这些	vexx	11
+这些	vexx	12
 这样	veyh	9
 真	vf	1
 真乖	vfgy	1
@@ -1012,7 +1019,7 @@
 直观	vigr	2
 之后	vihb	9
 咫	vii	3
-支持	viii	12
+支持	viii	13
 知己	viji	1
 直接	vijx	10
 滞留	vilq	1
@@ -1033,7 +1040,7 @@
 站	vj	2
 粘贴	vjtx	1
 展示	vjui	1
-找	vk	2
+找	vk	3
 找到	vkdk	1
 招待	vkdl	1
 证明效力	vmxl	1
@@ -1062,20 +1069,20 @@
 只有	vy	2
 这样	vy	1
 我	w	64
-问	wf	6
+问	wf	7
 文案	wfan	22
-文本	wfbf	6
+文本	wfbf	7
 文	wfdd	4
 文档	wfdh	1
 文法	wffa	1
 问号	wfhk	1
 文件	wfjm	5
-问题	wfti	31
+问题	wfti	32
 问问	wfwf	2
 问下	wfxw	1
 文字	wfzi	3
 忘了	whle	1
-网络	whlo	1
+网络	whlo	3
 完	wj	2
 完成	wjig	1
 完全	wjqr	3
@@ -1086,7 +1093,7 @@
 外面	wm	1
 我们	wm	6
 我们的	wmd	3
-我	wo	61
+我	wo	62
 我还	wohl	2
 我看	wokj	4
 我们	wom	3
@@ -1132,7 +1139,7 @@
 想到	xddk	2
 香港	xdgh	1
 相关	xdgr	2
-像	xdr	1
+像	xdr	2
 相似	xdsi	2
 相同	xdts	1
 想着	xdve	1
@@ -1149,11 +1156,12 @@
 线	xms	1
 限制	xmvi	7
 现有	xmyb	4
-现在	xmzl	53
+现在	xmzl	54
 信	xn	15
 信令	xnly	9
 心累	xnlz	1
 像你那样	xnny	1
+信任	xnrf	1
 心思	xnsi	1
 心跳	xntc	4
 信息	xnxi	1
@@ -1231,7 +1239,7 @@
 以及	yiji	1
 有产阶级	yijj	1
 依据	yiju	1
-已经	yijy	2
+已经	yijy	4
 依赖	yill	1
 一起	yiqi	2
 以前	yiqm	12
@@ -1271,7 +1279,7 @@
 愿意	yryi	1
 原因	yryn	2
 意思	ys	23
-用	ys	7
+用	ys	8
 拥抱	ysbk	1
 永不	ysbu	1
 用到	ysdk	2
@@ -1326,7 +1334,7 @@
 在哪	zlna	1
 在想	zlxd	1
 在线	zlxm	10
-怎么	zm	3
+怎么	zm	4
 做	zo	1
 做成	zoig	1
 作品	zopn	2
@@ -1338,7 +1346,7 @@
 组长	zuvh	1
 最大	zvda	1
 最后	zvhb	1
-最好	zvhk	8
+最好	zvhk	9
 最长	zvih	2
 觜	zvj	1
 最快	zvky	1
