@@ -16,17 +16,28 @@ local function vim_mode(key, env)
         return 2
     end
 
-    -- Ctrl+W: composing -> clear box; Chinese idle -> Option+BackSpace; ASCII/terminal -> passthrough
+    -- Ctrl+Space: clear composing box before toggling ascii_mode
+    if key.keycode == 0x20 and key:ctrl() and not key:alt() and not key:super() and not key:shift() then
+        if context:is_composing() then
+            context:clear()
+        end
+        context:set_option("ascii_mode", not context:get_option("ascii_mode"))
+        return 1
+    end
+
+    -- Ctrl+W:
+    --   composing -> clear box first
+    --   terminal (vim_mode=true) -> passthrough Ctrl+W natively
+    --   GUI app (Chinese or English) -> send Option+BackSpace (native macOS word delete)
     if key.keycode == 0x77 and key:ctrl() and not key:alt() and not key:super() and not key:shift() then
         if context:is_composing() then
             context:clear()
-            return 1
         end
-        if not context:get_option("ascii_mode") then
-            os.execute(SEND_OPT_BS .. " &")
-            return 1
+        if context:get_option("vim_mode") then
+            return 2
         end
-        return 2
+        os.execute(SEND_OPT_BS .. " &")
+        return 1
     end
 
     return 2
