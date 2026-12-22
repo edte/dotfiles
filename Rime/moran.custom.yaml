@@ -3,5 +3,6 @@
 
 patch:
   "engine/processors/@before 0": lua_processor@*vim_mode
+  "engine/processors/@after 0": lua_processor@*reverse_paging
   "moran/quick_code_indicator": ""
   "moran/charset": simp
