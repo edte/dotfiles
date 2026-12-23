@@ -29,8 +29,8 @@ UPDATE_HISTORY_SCRIPT="$CURRENT_DIR/update_history.sh"
 agy_windows=$(tmux list-panes -a -F "#{session_name}:#{window_index}	#{pane_current_command}" | awk -F '\t' '$2 == "agy" { print $1 }' | sort -u)
 
 windows=$(
-    tmux list-windows -a -F "#{session_name}:#{window_index}: #{window_name}	#{@agent_state}	#{@is_companion}" |
-        awk -F '\t' '$3 != "1" { print $1 "\t" $2 }' |
+    tmux list-windows -a -F "#{session_name}:#{window_index}: #{window_name}	#{@agent_state}	#{@is_companion}	#{session_name}	#{window_name}" |
+        awk -F '\t' '$3 != "1" && $5 != ($4 "-shell") { print $1 "\t" $2 }' |
         awk -v cur="$current_window" 'index($0, cur) != 1' |
         AGY_LIST="$agy_windows" awk -F '\t' '
             BEGIN {
