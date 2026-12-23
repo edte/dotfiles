@@ -9,7 +9,7 @@
 
 # set -g default-terminal "screen-256color"
 
-# set -g default-terminal "xterm-256color"
+set -g default-terminal "tmux-256color"
 set-option -ga terminal-overrides ",xterm-256color:Tc"
 
 setw -g mode-keys vi
@@ -32,10 +32,7 @@ set -g status-interval 15
 
 # set -g status off
 
-set -g status-style fg=default,bg=default
-# set -g status-justify centre
-set-option -g status-bg default
-set-option -g status-fg colour240
+set -g status-style fg=colour240,bg=default
 
 # 其他设置保持不变
 setw -g window-status-activity-style fg='colour154',bg='colour235',none

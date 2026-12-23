@@ -26,7 +26,7 @@ PREVIEW_SCRIPT="$CURRENT_DIR/preview_pane.sh"
 SORT_SCRIPT="$CURRENT_DIR/sort_windows.sh"
 UPDATE_HISTORY_SCRIPT="$CURRENT_DIR/update_history.sh"
 
-agy_windows=$(tmux list-panes -a -F "#{session_name}:#{window_index} #{pane_current_command}" | awk '$2 == "agy" { print $1 }' | sort -u)
+agy_windows=$(tmux list-panes -a -F "#{session_name}:#{window_index}	#{pane_current_command}" | awk -F '\t' '$2 == "agy" { print $1 }' | sort -u)
 
 windows=$(
     tmux list-windows -a -F "#{session_name}:#{window_index}: #{window_name}	#{@agent_state}	#{@is_companion}" |
@@ -68,7 +68,10 @@ stale_windows=$(
         '
 )
 if [ -n "$stale_windows" ]; then
-    printf "%s\n" "$stale_windows" | xargs -I{} tmux set-option -wu -t {} @agent_state 2>/dev/null || true
+    while IFS= read -r win; do
+        [ -n "$win" ] || continue
+        tmux set-option -wu -t "$win" @agent_state 2>/dev/null || true
+    done <<< "$stale_windows"
 fi
 
 [ -n "$windows" ] || exit 0

@@ -10,8 +10,15 @@ if [ "$is_companion" = "1" ]; then
     return_wid=$(tmux display-message -p '#{@companion_return_wid}' 2>/dev/null || true)
     if [ -n "$return_wid" ] && tmux display-message -p -t "$return_wid" '#{window_id}' >/dev/null 2>&1; then
         tmux switch-client -t "$return_wid"
+        if [ "$return_wid" != "$current_wid" ]; then
+            tmux set-option -g @last_window_id "$current_wid"
+        fi
     else
         tmux last-window
+        new_wid=$(tmux display-message -p '#{window_id}')
+        if [ "$new_wid" != "$current_wid" ]; then
+            tmux set-option -g @last_window_id "$current_wid"
+        fi
     fi
     exit 0
 fi
@@ -24,8 +31,10 @@ companion_wid=$(
 if [ -n "$companion_wid" ]; then
     tmux set-option -w -t "$companion_wid" @companion_return_wid "$current_wid"
     tmux select-window -t "$companion_wid"
+    tmux set-option -g @last_window_id "$current_wid"
 else
     new_wid=$(tmux new-window -P -F '#{window_id}' -n "${current_session}-shell" -c '#{pane_current_path}')
     tmux set-option -w -t "$new_wid" @is_companion 1
     tmux set-option -w -t "$new_wid" @companion_return_wid "$current_wid"
+    tmux set-option -g @last_window_id "$current_wid"
 fi
