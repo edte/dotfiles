@@ -13,23 +13,7 @@
 # zmodload zsh/zprof
 
 # ----------------- zinit 基础,不要动 ------------------------------------------------------------------------------------------------------------
-# 优先使用 .local/bin 和独立安装的 Atuin,然后是 homebrew,最后是 /usr/local/bin
-typeset -U path PATH
-path=(
-    "$HOME/.local/bin"
-    "$HOME/.atuin/bin"
-    /opt/homebrew/bin
-    "$HOME/bin"
-    /usr/local/bin
-    $path
-)
-source ~/.bash_profile
-# bash_profile 可能会修改 PATH,再次确保 .local/bin 和独立安装的 Atuin 在最前面
-path=(
-    "$HOME/.local/bin"
-    "$HOME/.atuin/bin"
-    $path
-)
+# PATH 统一在 env.zsh 中维护和去重
 # source your own zsh file if exists
 # [ -f ~/.config/.zsh.sh ] && source ~/.config/.zsh.sh
 

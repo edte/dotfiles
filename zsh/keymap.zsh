@@ -31,9 +31,10 @@ zstyle ':autocomplete:history-search-backward:*' list-lines 1024
 
 zstyle ':autocomplete:*' frecent-dirs off
 
-zle -N zle-line-init
-zle -N zle-line-finish
-zle -N zle-keymap-select
+autoload -Uz add-zle-hook-widget
+add-zle-hook-widget zle-line-init _update_cursor_shape
+add-zle-hook-widget zle-line-finish _update_cursor_shape
+add-zle-hook-widget zle-keymap-select _update_cursor_shape
 
 # c-z
 fancy-ctrl-z() {

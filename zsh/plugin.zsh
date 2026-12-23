@@ -36,8 +36,6 @@ zi light zdharma-continuum/fast-syntax-highlighting
 # 一个简单的 zsh 插件，用包含日期/时间的 fzf 驱动选择替换 Ctrl+R
 # zinit ice lucid wait'0'
 # zinit light joshskidmore/zsh-fzf-history-search
-# 完成后将光标置于行尾
-export ZSH_FZF_HISTORY_SEARCH_END_OF_LINE=true
 
 # atuin 统一在 eval.zsh 中初始化，避免重复加载和覆盖键位
 # zinit load atuinsh/atuin

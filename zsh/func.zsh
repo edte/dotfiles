@@ -19,10 +19,7 @@ function path() {
 function branch() {
     git branch --show-current | pbcopy
 }
-
-function gitbranch() {
-    git branch --show-current | pbcopy
-}
+alias gitbranch=branch
 
 function backup() {
     (cd ~/dotfiles/ && git add . && git commit && git push origin master)
@@ -33,6 +30,7 @@ function commit() {
     git commit
     git push
 }
+alias gm=commit
 
 function update_squirrel() {
     local artifact_json artifact_id artifact_name tmpdir
@@ -139,9 +137,8 @@ function _history_substring_search_config() {
     [[ -n "${terminfo[kcud1]-}" ]] && bindkey "$terminfo[kcud1]" history-substring-search-down
 }
 
-# 光标改为线格式
-function zle-keymap-select zle-line-init zle-line-finish
-{
+# 光标改为线格式（通过 add-zle-hook-widget 注册，避免覆盖插件 hook）
+function _update_cursor_shape() {
     case $KEYMAP in
     vicmd) print -n '\033[1 q' ;;        # block cursor
     viins | main) print -n '\033[5 q' ;; # line cursor
@@ -169,14 +166,7 @@ byte() {
         print -n -- "$1" | wc -c
     fi
 }
-
-len() {
-    if [[ -f $1 ]]; then
-        wc -c <"$1"
-    else
-        print -n -- "$1" | wc -c
-    fi
-}
+alias len=byte
 
 # 统计字符数
 char() {
@@ -200,12 +190,6 @@ zlog() {
     mkdir -p ~/test
     [[ -e ~/test/tmp.log ]] && trash ~/test/tmp.log
     unzip -p "$1" >~/test/tmp.log && nvim ~/test/tmp.log
-}
-
-gm() {
-    git add .
-    git commit
-    git push
 }
 
 gi() {

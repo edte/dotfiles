@@ -46,6 +46,9 @@ export EDITOR=nvim
 # *) export PATH="$PNPM_HOME:$PATH" ;;
 # esac
 
+# 保留原有 JetBrains VM options 环境变量（原由 ~/.bash_profile 加载）
+[[ -f "$HOME/.jetbrains.vmoptions.sh" ]] && source "$HOME/.jetbrains.vmoptions.sh"
+
 # 优先使用本地 bin、独立安装的 Atuin 和官方 Neovim Nightly，然后是 Homebrew 和 /usr/local/bin。
 typeset -U path PATH
 path=(
@@ -53,7 +56,9 @@ path=(
     "$HOME/.atuin/bin"
     "$HOME/nvim-macos-arm64/bin"
     /opt/homebrew/bin
+    "$HOME/bin"
     /usr/local/bin
+    "$HOME/.cargo/bin"
     $path
     "$GOPATH/bin"
     "$HOME/dotfiles/zsh/shell"
