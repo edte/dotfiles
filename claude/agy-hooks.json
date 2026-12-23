@@ -3,21 +3,21 @@
     "SessionStart": [
       {
         "type": "command",
-        "command": "~/.tmux/plugins/tmux-fzf/scripts/agent_state.sh session_start",
+        "command": "~/dotfiles/tmux/scripts/agent_state.sh session_start",
         "timeout": 5
       }
     ],
     "PreInvocation": [
       {
         "type": "command",
-        "command": "~/.tmux/plugins/tmux-fzf/scripts/agent_state.sh pre_invocation",
+        "command": "~/dotfiles/tmux/scripts/agent_state.sh pre_invocation",
         "timeout": 5
       }
     ],
     "Stop": [
       {
         "type": "command",
-        "command": "~/.tmux/plugins/tmux-fzf/scripts/agent_state.sh stop",
+        "command": "~/dotfiles/tmux/scripts/agent_state.sh stop",
         "timeout": 5
       }
     ]
