@@ -153,11 +153,22 @@ function github_config {
     git config user.email zzzzip6@gmail.com
 }
 
+function ls() {
+    [[ -t 1 && $# -eq 0 ]] && command clear
+    command lsd "$@"
+}
+
+function pwd() {
+    [[ -t 1 && $# -eq 0 ]] && command clear
+    builtin pwd "$@"
+}
+
 function gs() {
+    [[ -t 1 && $# -eq 0 ]] && command clear
     if git status &>/dev/null; then
         git status -s
     else
-        ls
+        command lsd
     fi
 }
 
