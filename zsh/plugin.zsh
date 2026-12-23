@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/zsh
 
 # ----------------- plugins ------------------------------------------------------------------------------------------------------------
 # TODO:
@@ -38,8 +38,8 @@ zi light zdharma/fast-syntax-highlighting
 # 完成后将光标置于行尾
 export ZSH_FZF_HISTORY_SEARCH_END_OF_LINE=true
 
-# 替换，也是c-r搜索，但是功能更多
-zinit load atuinsh/atuin
+# atuin 统一在 eval.zsh 中初始化，避免重复加载和覆盖键位
+# zinit load atuinsh/atuin
 
 # 彩色man手册
 # zinit ice lucid wait='1'

@@ -1,14 +1,18 @@
-#!/bin/bash
+#!/bin/zsh
 
 # ----------------- keymap ------------------------------------------------------------------------------------------------------------
 # bindkey "jj" clear-screen
 # bindkey "jk" clear-screen
 # bindkey -M viins jk vi-cmd-mode
 bindkey ',' autosuggest-accept
-bindkey '\t' menu-select "$terminfo[kcbt]" menu-select
-bindkey -M menuselect '\t' menu-complete "$terminfo[kcbt]" reverse-menu-complete
+bindkey '\t' menu-select
+bindkey -M menuselect '\t' menu-complete
+if [[ -n "$terminfo[kcbt]" ]]; then
+    bindkey "$terminfo[kcbt]" menu-select
+    bindkey -M menuselect "$terminfo[kcbt]" reverse-menu-complete
+fi
 
-bindkey '^R' .history-incremental-search-backward
+# Ctrl+R 由 eval.zsh 中的 atuin init zsh 接管
 
 # History menu.
 zstyle ':autocomplete:history-search-backward:*' list-lines 1024

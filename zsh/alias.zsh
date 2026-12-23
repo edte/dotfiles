@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/zsh
 
 # -----------sages----- alias ------------------------------------------------------------------------------------------------------------
 #file
@@ -34,23 +34,24 @@ alias rg="rg -i -z"
 alias grep="rg"
 alias tf='tail -f '
 alias cloc='scc'
-alias log='tspin'
-alias du=dust
-alias df=duf
+# 以下工具当前环境未安装，按需恢复
+# alias log='tspin'
+# alias du=dust
+# alias df=duf
 # alias tree=yazi
 alias find=fd
 # alias ps=procs
 alias ps='ps aux'
 alias -g g='| _g'
-alias bench=hyperfine
+# alias bench=hyperfine
 alias cp="cp -v"
 alias mv="mv -v"
 # alias tree="eza --tree --icons"
 
-alias ch=cheat
-alias list=cheat
+# alias ch=cheat
+# alias list=cheat
 
-alias dns=dog
+# alias dns=dog
 
 #git
 alias gc="git clone"
@@ -187,9 +188,9 @@ alias mi="make mini"
 alias p="printenv | fzf --multi | pbcopy"
 
 #else
-alias gcc="gcc-5"
+# alias gcc="gcc-5" # 当前环境未安装 gcc-5
 # alias proc="ps aux| grep "
-alias task='/Users/edte/asynctasks.vim/bin/asynctask -f'
+# alias task='/Users/edte/asynctasks.vim/bin/asynctask -f' # 路径不存在
 # alias q='exit'
 alias quit='exit'
 
@@ -212,19 +213,20 @@ alias vr="nvim README.md"
 alias vm='nvim main.go'
 alias vi='nvim init.lua'
 alias vp="PROF=1 nvim"
-alias vtask="nim /Users/edte/.config/asynctask/tasks.ini"
+alias vtask="nvim /Users/edte/.config/asynctask/tasks.ini"
 alias vtmux='nvim ~/dotfiles/tmux'
-alias zkitty='cd /Users/edte/.config/kitty'
-alias vkitty='nvim /Users/edte/.config/kitty/kitty.conf'
-alias zconf='cd /Users/edte/config'
-alias zconfig='cd /Users/edte/config'
-alias vtest='/Users/edte/go/src/test'
-alias zzsh="cd /Users/edte/.config/zsh"
+# 以下路径当前不存在，按需恢复
+# alias zkitty='cd /Users/edte/.config/kitty'
+# alias vkitty='nvim /Users/edte/.config/kitty/kitty.conf'
+# alias zconf='cd /Users/edte/config'
+# alias zconfig='cd /Users/edte/config'
+alias vtest='nvim /Users/edte/go/src/test'
+alias zzsh="cd ~/dotfiles/zsh"
 alias tailf="tail -f"
 
 # brew tap universal-ctags/universal-ctags
 # brew install --HEAD universal-ctags
-alias ctags="$(brew --prefix)/bin/ctags --recurse=yes"
+alias ctags="/opt/homebrew/bin/ctags --recurse=yes"
 
 alias cs='cd $(git rev-parse --show-toplevel)'
 # alias pip=pipx

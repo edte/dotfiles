@@ -1,33 +1,14 @@
-#!/bin/bash
+#!/bin/zsh
 
 # 开启 ZSH 自带的自动补全：
 setopt AUTO_PUSHD
 
 # export DYLD_LIBRARY_PATH="$(brew --prefix)/lib:$DYLD_LIBRARY_PATH"
 
-export LANGUAGE=en_US
-export LANG=en_US.UTF-8
-
-# PATH 设置 - 从低优先级到高优先级设置(后面的会覆盖前面的)
-# 1. 其他工具
-export PATH=/usr/local/bin:$PATH
-export PATH=/usr/local/go/bin:$PATH
-# 2. Homebrew (确保 homebrew 的工具优先于系统自带的)
-export PATH=/opt/homebrew/bin:$PATH
-# 3. 本地 bin 目录 (最高优先级)
-export PATH=/home/edte/.local/bin:$PATH
-export PATH=$HOME/.local/bin:$PATH
-
-# export HTTP_PROXY=
-# export HTTPS_PROXY=
-# export NO_PROXY="localhost,127.0.0.1"
-# export http_proxy=$HTTP_PROXY
-# export https_proxy=$HTTPS_PROXY
-# export no_proxy=$NO_PROXY
-
+# PATH 设置 - 统一在下方去重并按优先级排列
 export GOPATH=/Users/edte/go
 export GOBIN=/Users/edte/go/bin
-export PATH=$PATH:$GOPATH/bin
+export PATH="$PATH:$GOPATH/bin"
 
 export LANG=zh_CN.UTF-8
 export LANGUAGE=zh_CN.UTF-8
@@ -70,7 +51,7 @@ export EDITOR=nvim
 # esac
 
 # 优先使用本地 bin、独立安装的 Atuin 和官方 Neovim Nightly，然后是 Homebrew 和 /usr/local/bin。
-PATH_CLEANED=$(echo $PATH | tr ':' '\n' | grep -v "^/usr/local/bin$" | grep -v "^/opt/homebrew/bin$" | grep -v "^$HOME/.local/bin$" | grep -v "^$HOME/.atuin/bin$" | grep -Fvx "$HOME/nvim-macos-arm64/bin" | grep -v "^/home/edte/.local/bin$" | tr '\n' ':' | sed 's/:$//')
+PATH_CLEANED=$(echo $PATH | tr ':' '\n' | grep -v "^/usr/local/bin$" | grep -v "^/opt/homebrew/bin$" | grep -v "^$HOME/.local/bin$" | grep -v "^$HOME/.atuin/bin$" | grep -Fvx "$HOME/nvim-macos-arm64/bin" | tr '\n' ':' | sed 's/:$//')
 export PATH=$HOME/.local/bin:$HOME/.atuin/bin:$HOME/nvim-macos-arm64/bin:/opt/homebrew/bin:/usr/local/bin:$PATH_CLEANED
 
 export PATH=$PATH:~/dotfiles/zsh/shell/

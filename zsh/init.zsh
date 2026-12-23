@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/zsh
 
 # https://apple.stackexchange.com/questions/10467/how-to-increase-keyboard-key-repeat-rate-on-os-x
 # mac 优化速度
@@ -9,7 +9,8 @@
 
 # 优化启动时间
 # https://blog.skk.moe/post/make-oh-my-zsh-fly/
-zmodload zsh/zprof
+# 按需开启以排查启动耗时（配合 benchplugin 使用）
+# zmodload zsh/zprof
 
 # ----------------- zinit 基础,不要动 ------------------------------------------------------------------------------------------------------------
 # 优先使用 .local/bin 和独立安装的 Atuin,然后是 homebrew,最后是 /usr/local/bin

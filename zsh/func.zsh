@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/zsh
 
 # ----------------- func ------------------------------------------------------------------------------------------------------------
 # pipe grep helper: with pattern use rg, without pattern pass through
@@ -13,7 +13,7 @@ function _g() {
 
 # path 复制pwd路径
 function path() {
-    realpath | pbcopy
+    realpath . | pbcopy
 }
 
 function branch() {
@@ -198,7 +198,7 @@ line() {
 
 zlog() {
     rm -rf ~/test/tmp.log
-    unzip -p "$1" | >~/test/tmp.log | v ~/test/tmp.log
+    unzip -p "$1" >~/test/tmp.log && nvim ~/test/tmp.log
 }
 
 gm() {
@@ -208,9 +208,18 @@ gm() {
 }
 
 gw() {
-    local files=$(git status -s | awk '{print $2}')
-    [[ -z "$files" ]] && return
-    local selected=(${(f)"$(echo "$files" | fzf -m --cycle \
+    local files=()
+    local entry path_entry
+    while IFS= read -r -d '' entry; do
+        # rename/copy 记录在 -z 模式下格式为 "XY new\0old\0"，需要跳过紧随其后的 old
+        path_entry="${entry:3}"
+        if [[ "${entry:0:2}" == *R* || "${entry:0:2}" == *C* ]]; then
+            IFS= read -r -d '' _
+        fi
+        [[ -n "$path_entry" ]] && files+=("$path_entry")
+    done < <(git status --porcelain=v1 -z)
+    [[ ${#files} -eq 0 ]] && return
+    local selected=(${(f)"$(printf '%s\n' "${files[@]}" | fzf -m --cycle \
         --layout=reverse \
         --bind 'start:disable-search' \
         --bind 'j:down,k:up' \
@@ -222,5 +231,5 @@ gw() {
         --preview 'git diff -- {} | DELTA_FEATURES=+ delta --width=$FZF_PREVIEW_COLUMNS' \
         --preview-window=left:87%)"})
     [[ ${#selected} -eq 0 ]] && return
-    nvim ${selected}
+    nvim "${selected[@]}"
 }
