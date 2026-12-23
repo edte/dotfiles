@@ -34,6 +34,7 @@ alias pd=pwd
 alias pw=pwd
 alias wd=pwd
 alias l=lsd
+alias ls=lsd
 alias ll="ls -l"
 # alias ll='ls --totl-size -l --date "+%F %T"'
 alias lt='ls -lt  --date "+%F %T" | head -n 8'
