@@ -190,10 +190,28 @@ gd() {
     return "$render_status"
 }
 alias gpl="git pull"
+gsd() {
+    {
+        if git rev-parse --is-inside-work-tree &>/dev/null; then
+            git -c color.status=always status -s
+        else
+            gs
+            return
+        fi
+        echo
+        gd "$@"
+    } | {
+        if [[ -t 1 ]]; then
+            LESS= less -R
+        else
+            cat
+        fi
+    }
+}
 alias sg=gs
 alias dg=gd
-alias gsgd='gs && gd'
-alias sgd='gs && gd'
+alias gsgd=gsd
+alias sgd=gsd
 alias gpom='git pull origin master'
 alias gdc='git diff --check'
 alias gcom='git checkout master'
