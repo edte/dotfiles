@@ -77,7 +77,9 @@ zinit load 'ericbn/zsh-history-substring-search'
 # zinit snippet OMZ::lib/completion.zsh
 # zinit snippet OMZ::lib/history.zsh
 # zinit snippet OMZ::lib/key-bindings.zsh
-zinit snippet OMZ::plugins/svn
+# zinit snippet OMZ::plugins/svn
+# ys 主题提示符会调用 svn_prompt_info，提供空函数避免报错
+svn_prompt_info() {}
 zinit snippet OMZ::lib/async_prompt.zsh
 
 # 加载 Oh My Zsh 的主题：ys
