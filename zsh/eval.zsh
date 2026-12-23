@@ -35,8 +35,33 @@ _zsh_cache_eval() {
     source "$cache_file"
 }
 
-[[ -x "$HOME/.local/bin/mise" ]] && _zsh_cache_eval mise "$HOME/.local/bin/mise" activate zsh
-(( $+commands[atuin] )) && _zsh_cache_eval atuin "$commands[atuin]" init zsh
+if [[ -x "$HOME/.local/bin/mise" ]]; then
+    _mise_cache_file="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/mise.zsh"
+    if [[ ! -s "$_mise_cache_file" || "$HOME/.local/bin/mise" -nt "$_mise_cache_file" ]]; then
+        command rm -rf "${ZINIT[SNIPPETS_DIR]:-$HOME/.local/share/zinit/snippets}/Users--edte--.cache--zsh" 2>/dev/null
+        _zsh_cache_eval mise "$HOME/.local/bin/mise" activate zsh
+    elif (( $+functions[zinit] )); then
+        zinit ice wait'0' lucid
+        zinit snippet "$_mise_cache_file"
+    else
+        source "$_mise_cache_file"
+    fi
+    unset _mise_cache_file
+fi
+
+if (( $+commands[atuin] )); then
+    if [[ -z "${ATUIN_SESSION:-}" || "${ATUIN_SHLVL:-}" != "$SHLVL" ]]; then
+        printf -v ATUIN_SESSION '%04x%04x-%04x-4%03x-%x%03x-%04x%04x%04x' \
+            $(( (RANDOM << 1) | (RANDOM & 1) )) $(( (RANDOM << 1) | (RANDOM & 1) )) \
+            $(( (RANDOM << 1) | (RANDOM & 1) )) $(( RANDOM & 0x0fff )) \
+            $(( (RANDOM & 0x0003) | 8 )) $(( RANDOM & 0x0fff )) \
+            $(( (RANDOM << 1) | (RANDOM & 1) )) $(( (RANDOM << 1) | (RANDOM & 1) )) \
+            $(( (RANDOM << 1) | (RANDOM & 1) ))
+        export ATUIN_SESSION
+        export ATUIN_SHLVL=$SHLVL
+    fi
+    _zsh_cache_eval atuin "$commands[atuin]" init zsh
+fi
 unfunction _zsh_cache_eval
 
 # [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
