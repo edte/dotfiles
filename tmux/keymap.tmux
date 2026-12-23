@@ -50,6 +50,7 @@ bind v splitw -h -c '#{pane_current_path}' # 垂直方向新增面板，默认�
 bind-key c confirm-before "kill-pane"
 
 bind-key -T prefix m resize-pane -Z # 最大化当前面板，再重复一次按键后恢复正常
+bind-key -n "c-g" run-shell -b "~/dotfiles/tmux/toggle_shell.sh"
 # bind > swap-pane -D                          # 向前置换当前面板
 # bind < swap-pane -U                          # 向前置换当前面板
 bind -r h select-pane -L # move left
@@ -80,7 +81,6 @@ unbind b
 unbind %
 unbind x
 unbind n
-unbind p
 unbind &
 unbind space
 # unbind ;

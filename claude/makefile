@@ -72,6 +72,7 @@ agy-sync-trust:
 agy: agy-sync-trust
 	@mkdir -p $(AGY) $(AGY_CFG)
 	$(call link,$(SRC)/agy-settings.json,$(AGY)/settings.json)
+	$(call link,$(SRC)/agy-hooks.json,$(AGY_CFG)/hooks.json)
 	$(call link,$(SRC)/rules.md,$(AGY_CFG)/GEMINI.md)
 	$(call link,$(SRC)/mcp.json,$(AGY_CFG)/mcp_config.json)
 	$(call deploy_skills,$(AGY_CFG))
@@ -84,4 +85,4 @@ clean:
 	rm -f $(CLAUDE_INT)/CLAUDE.md.bk
 	rm -f $(CODEX)/AGENTS.md.bk $(CODEX)/config.toml.bk
 	rm -f $(CODEX_INT)/AGENTS.md.bk $(CODEX_INT)/config.toml.bk
-	rm -f $(AGY)/settings.json.bk $(AGY_CFG)/GEMINI.md.bk $(AGY_CFG)/mcp_config.json.bk
+	rm -f $(AGY)/settings.json.bk $(AGY_CFG)/hooks.json.bk $(AGY_CFG)/GEMINI.md.bk $(AGY_CFG)/mcp_config.json.bk
