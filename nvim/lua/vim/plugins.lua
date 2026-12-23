@@ -256,8 +256,8 @@ M.list = {
 		config = function()
 			require('hlslens').setup()
 
-			nmap('n', [[<Cmd>execute('normal! ' . v:count1 . 'n')<CR><Cmd>lua require('hlslens').start()<CR>]])
-			nmap('N', [[<Cmd>execute('normal! ' . v:count1 . 'N')<CR><Cmd>lua require('hlslens').start()<CR>]])
+			nmap('n', [[<Cmd>execute('normal! ' . v:count1 . 'n')<CR>zzzv<Cmd>lua require('hlslens').start()<CR>]])
+			nmap('N', [[<Cmd>execute('normal! ' . v:count1 . 'N')<CR>zzzv<Cmd>lua require('hlslens').start()<CR>]])
 			nmap('*', [[*<Cmd>lua require('hlslens').start()<CR>]])
 			nmap('#', [[#<Cmd>lua require('hlslens').start()<CR>]])
 			nmap('g*', [[g*<Cmd>lua require('hlslens').start()<CR>]])
@@ -296,7 +296,6 @@ M.list = {
 
 	{
 		'abecodes/tabout.nvim',
-		lazy = false,
 		config = function()
 			require('tabout').setup({
 				tabkey = '<Tab>', -- key to trigger tabout, set to an empty string to disable
@@ -319,7 +318,6 @@ M.list = {
 				exclude = {}, -- tabout will ignore these filetypes
 			})
 		end,
-		opt = true, -- Set this to true if the plugin is optional
 		event = 'InsertCharPre', -- Set the event to 'InsertCharPre' for better compatibility
 		priority = 1000,
 	},

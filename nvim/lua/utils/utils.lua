@@ -6,8 +6,8 @@ local M = {}
 M.require = function(package_name)
 	local status, plugin = pcall(require, package_name)
 	if not status then
-		print('Error loading package ' .. package_name .. ': ' .. package_name)
-		log.error('Error loading package ' .. package_name .. ': ' .. package_name)
+		print('Error loading package ' .. package_name .. ': ' .. tostring(plugin))
+		log.error('Error loading package ' .. package_name .. ': ' .. tostring(plugin))
 		return nil
 	else
 		return plugin
@@ -60,7 +60,9 @@ M.print = function(tbl, level, filteDefault)
 	end
 
 	local msg = ''
-	filteDefault = filteDefault or true
+	if filteDefault == nil then
+		filteDefault = true
+	end
 	level = level or 1
 	local indent_str = ''
 	for i = 1, level do

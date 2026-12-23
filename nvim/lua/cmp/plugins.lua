@@ -2,20 +2,6 @@ local M = {}
 
 M.list = {
 
-	-- 自定义代码片段
-	{
-		'L3MON4D3/LuaSnip',
-		lazy = true,
-		event = 'InsertEnter',
-		config = function()
-			require('luasnip.loaders.from_lua').load({ paths = NEOVIM_CONFIG_PATH .. '/lua/cmp/luasnippets' })
-		end,
-		opts = {
-			history = true,
-			delete_check_events = 'TextChanged',
-		},
-	},
-
 	-- 彩色补全
 	{
 		'xzbdmw/colorful-menu.nvim',
@@ -135,7 +121,12 @@ M.list = {
 			{
 				'L3MON4D3/LuaSnip',
 				event = 'InsertEnter',
-				config = function()
+				opts = {
+					history = true,
+					delete_check_events = 'TextChanged',
+				},
+				config = function(_, opts)
+					require('luasnip').setup(opts)
 					require('luasnip.loaders.from_vscode').lazy_load()
 					require('luasnip.loaders.from_lua').load({ paths = NEOVIM_CONFIG_PATH .. '/lua/cmp/luasnippets' })
 				end,
@@ -143,6 +134,22 @@ M.list = {
 		},
 
 		config = function()
+			local function set_cmp_kind_highlights()
+				vim.api.nvim_set_hl(0, 'CmpItemKindFunction', { fg = '#CB6460' })
+				vim.api.nvim_set_hl(0, 'CmpItemKindInterface', { fg = '#659462' })
+				vim.api.nvim_set_hl(0, 'CmpItemKindConstant', { fg = '#BD805C' })
+				vim.api.nvim_set_hl(0, 'CmpItemKindVariable', { fg = '#BD805C' })
+				vim.api.nvim_set_hl(0, 'CmpItemKindStruct', { fg = '#6089EF' })
+				vim.api.nvim_set_hl(0, 'CmpItemKindClass', { fg = '#6089EF' })
+				vim.api.nvim_set_hl(0, 'CmpItemKindMethod', { fg = '#A25553' })
+				vim.api.nvim_set_hl(0, 'CmpItemKindField', { fg = '#BD805C' })
+			end
+			set_cmp_kind_highlights()
+			vim.api.nvim_create_autocmd('ColorScheme', {
+				group = vim.api.nvim_create_augroup('BlinkCmpKindHighlights', { clear = true }),
+				callback = set_cmp_kind_highlights,
+			})
+
 			require('blink.cmp').setup({
 				cmdline = { enabled = false },
 
@@ -288,18 +295,6 @@ M.list = {
 										return ctx.kind_icon .. ctx.icon_gap
 									end,
 									highlight = function(ctx)
-										-- log.error(ctx.source_name, ctx.kind)
-
-										-- cmp icon highlight
-										vim.cmd('highlight CmpItemKindFunction guifg=#CB6460')
-										vim.cmd('highlight CmpItemKindInterface guifg=#659462')
-										vim.cmd('highlight CmpItemKindConstant guifg=#BD805C')
-										vim.cmd('highlight CmpItemKindVariable guifg=#BD805C')
-										vim.cmd('highlight CmpItemKindStruct guifg=#6089EF')
-										vim.cmd('highlight CmpItemKindClass guifg=#6089EF')
-										vim.cmd('highlight CmpItemKindMethod guifg=#A25553')
-										vim.cmd('highlight CmpItemKindField guifg=#BD805C')
-
 										if ctx.kind == 'Function' then
 											return 'CmpItemKindFunction'
 										elseif ctx.kind == 'Interface' then

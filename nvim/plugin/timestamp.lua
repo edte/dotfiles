@@ -22,10 +22,9 @@ local function get_token()
 	local line = vim.api.nvim_buf_get_lines(0, c_row - 1, c_row, false)[1]
 
 	local result = ""
-	local trim_line = trim(line)
 
 	-- 新增判断：如果当前光标下的字符不是数字，直接返回
-	local current_char = string.sub(trim_line, c_col + 1, c_col + 1)
+	local current_char = string.sub(line, c_col + 1, c_col + 1)
 	-- log.error(current_char)
 	if tonumber(current_char) == nil then
 		return current_char
@@ -33,7 +32,7 @@ local function get_token()
 
 	-- 从光标位置向左查找数字
 	for i = c_col, 1, -1 do
-		local char = string.sub(trim_line, i, i)
+		local char = string.sub(line, i, i)
 		-- log.error(char)
 		if tonumber(char) ~= nil then
 			-- log.error("*")
@@ -48,8 +47,8 @@ local function get_token()
 	end
 
 	-- 从光标位置向右查找数字
-	for i = c_col + 1, #trim_line do
-		local char = string.sub(trim_line, i, i)
+	for i = c_col + 1, #line do
+		local char = string.sub(line, i, i)
 		-- log.error(char)
 		if tonumber(char) ~= nil then
 			result = result .. char

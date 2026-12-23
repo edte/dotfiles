@@ -5,7 +5,6 @@ if not vim.g.keymap_loaded then
 	}, { confirm = false })
 end
 
-nmap('}', '}w')
 nmap('}', '}j')
 vim.cmd("nnoremap <expr><silent> { (col('.')==1 && len(getline(line('.')-1))==0? '2{j' : '{j')")
 
@@ -64,14 +63,12 @@ nmap('U', '<c-r>')
 nmap('<C-]>', '<C-]>zz')
 
 nmap('<c-n>', function()
-	vim.diagnostic.goto_next()
-	-- vim.diagnostic.jump({ count = 1, float = true })
+	vim.diagnostic.jump({ count = 1 })
 	zz()
 end)
 
 nmap('<c-p>', function()
-	vim.diagnostic.goto_prev()
-	-- vim.diagnostic.jump({ count = -1, float = true })
+	vim.diagnostic.jump({ count = -1 })
 	zz()
 end)
 
@@ -91,15 +88,8 @@ end)
 -- map("n", "S", "", opt)                          -- 取消 s 默认功能
 
 -- 交换 : ;
-
-cmd('noremap ; :')
-cmd('noremap : ;')
-
 cmd('nnoremap ; :')
 cmd('nnoremap : ;')
-
-cmd('inoremap ; :')
-cmd('inoremap : ;')
 
 cmd('nnoremap <Enter> o<ESC>') -- Insert New Line quickly
 

@@ -139,8 +139,9 @@ vim.api.nvim_create_autocmd("BufEnter", {
 	group = vim.api.nvim_create_augroup("nvim_rooter", { clear = true }),
 	nested = true,
 	callback = function()
-		-- 将当前工作目录更改为正在编辑的文件的目录
-		-- cmd("cd %:p:h")
+		if vim.bo.buftype ~= "" then
+			return
+		end
 		M.set_pwd(M.get_project_root())
 	end,
 })

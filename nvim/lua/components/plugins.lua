@@ -104,11 +104,9 @@ M.list = {
 						cmd('argdelete *')
 					end
 
-					-- 先保存所有 window 的视图（同步），再异步写 session
+					-- 先保存所有 window 的视图，再同步写 session（退出阶段 vim.schedule 可能来不及执行）
 					save_all_views()
-					vim.schedule(function()
-						MiniSessions.write(GetPath())
-					end)
+					MiniSessions.write(GetPath())
 				end,
 			})
 		end,
@@ -1300,7 +1298,7 @@ M.list = {
 
 			require('codecompanion').setup({
 				opts = {
-					log_level = 'DEBUG', -- TRACE|DEBUG|ERROR|INFO
+					log_level = 'INFO', -- TRACE|DEBUG|ERROR|INFO
 					language = '中文',
 				},
 

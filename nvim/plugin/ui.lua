@@ -98,7 +98,7 @@ local function getProjectName()
 	end
 
 	if vim.env.TMUX ~= nil then
-		local result = vim.fn.system({ 'tmux', 'display-message', '-p', '#W' }):gsub('%c', '')
+		local result = cached_system_call('tmux_window', { 'tmux', 'display-message', '-p', '#W' })
 		git_cache['project_name'] = result
 		return result
 	end
@@ -156,12 +156,9 @@ local function get_branch()
 		return git_cache['git_branch'] or ''
 	end
 
-	local res = cached_system_call('git_branch', 'git branch --show-current')
-	if res == '致命错误：不是 git 仓库（或者任何父目录）：.git' then
-		return ''
-	end
+	local res = cached_system_call('git_branch', 'git branch --show-current 2>/dev/null')
 	if res == '' then
-		res = cached_system_call('git_head', 'git rev-parse HEAD')
+		res = cached_system_call('git_head', 'git rev-parse --short HEAD 2>/dev/null')
 	end
 	git_cache['git_branch'] = res
 	return res

@@ -184,5 +184,3 @@ end
 
 -- https://github.com/neovim/neovim/pull/27855
 -- require("vim._extui").enable({})
-
-vim.cmd('syntax on')

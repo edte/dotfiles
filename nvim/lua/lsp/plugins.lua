@@ -127,7 +127,7 @@ M.list = {
 	-- Neovim 的异步 linter 插件对内置语言服务器协议支持进行了补充
 	{
 		'mfussenegger/nvim-lint',
-		events = { 'BufWritePost', 'BufReadPost', 'InsertLeave' },
+		event = { 'BufWritePost', 'BufReadPost', 'InsertLeave' },
 		opts = {
 			-- Event to trigger linters
 			events = { 'BufWritePost', 'BufReadPost', 'InsertLeave' },

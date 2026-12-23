@@ -31,6 +31,9 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 	group = vim.api.nvim_create_augroup("timestamp_backupext", { clear = true }),
 	pattern = "*",
 	callback = function()
+		if vim.bo.buftype ~= "" or vim.fn.expand("%:p") == "" then
+			return
+		end
 		local dir = vim.fn.expand("%:p:h")
 		local filename = vim.fn.expand("%:t")
 		local timestamp = vim.fn.strftime("%Y-%m-%d-%H%M%S")

@@ -14,7 +14,6 @@ local open_files = {
 	"doc",
 	"docx",
 	"mov",
-	"png",
 }
 
 for _, ext in ipairs(open_files) do
@@ -29,8 +28,8 @@ for _, ext in ipairs(open_files) do
 			-- Get the full path of the current file
 			local fn = vim.fn.expand("%:p")
 
-			-- Open the file using xdg-open
-			vim.fn.jobstart('open "' .. fn .. '"')
+			-- Open the file using macOS open (list form avoids shell escaping issues)
+			vim.fn.jobstart({ 'open', fn })
 
 			-- Switch back to the previous buffer
 			if vim.fn.buflisted(prev_buf) == 1 then
