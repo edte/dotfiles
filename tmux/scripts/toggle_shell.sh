@@ -2,21 +2,23 @@
 
 # Toggle companion shell window inside the current session.
 
-current_session=$(tmux display-message -p '#{session_name}')
-current_wid=$(tmux display-message -p '#{window_id}')
-current_wname=$(tmux display-message -p '#{window_name}')
+sep=$'\x1f'
+IFS="$sep" read -r current_session current_wid current_wname is_companion return_wid < <(
+    tmux display-message -p "#{session_name}${sep}#{window_id}${sep}#{window_name}${sep}#{@is_companion}${sep}#{@companion_return_wid}"
+)
 
-is_companion=$(tmux display-message -p '#{@is_companion}')
 if [ "$is_companion" = "1" ] || [ "$current_wname" = "${current_session}-shell" ]; then
-    tmux set-option -w -t "$current_wid" @is_companion 1
-    return_wid=$(tmux display-message -p '#{@companion_return_wid}' 2>/dev/null || true)
     if [ -n "$return_wid" ] && tmux display-message -p -t "$return_wid" '#{window_id}' >/dev/null 2>&1; then
-        tmux switch-client -t "$return_wid"
         if [ "$return_wid" != "$current_wid" ]; then
-            tmux set-option -g @last_window_id "$current_wid"
+            tmux set-option -w -t "$current_wid" @is_companion 1 \
+                \; switch-client -t "$return_wid" \
+                \; set-option -g @last_window_id "$current_wid"
+        else
+            tmux set-option -w -t "$current_wid" @is_companion 1 \
+                \; switch-client -t "$return_wid"
         fi
     else
-        tmux last-window
+        tmux set-option -w -t "$current_wid" @is_companion 1 \; last-window
         new_wid=$(tmux display-message -p '#{window_id}')
         if [ "$new_wid" != "$current_wid" ]; then
             tmux set-option -g @last_window_id "$current_wid"
@@ -25,19 +27,23 @@ if [ "$is_companion" = "1" ] || [ "$current_wname" = "${current_session}-shell" 
     exit 0
 fi
 
-companion_wid=$(
-    tmux list-windows -t "$current_session" -F '#{window_id}	#{window_name}	#{@is_companion}' |
-        awk -F '\t' -v target="${current_session}-shell" '$3 == "1" || $2 == target { print $1; exit }'
-)
+target_name="${current_session}-shell"
+companion_wid=""
+while IFS="$sep" read -r wid wname wcomp; do
+    if [ "$wcomp" = "1" ] || [ "$wname" = "$target_name" ]; then
+        companion_wid="$wid"
+        break
+    fi
+done < <(tmux list-windows -t "$current_session" -F "#{window_id}${sep}#{window_name}${sep}#{@is_companion}")
 
 if [ -n "$companion_wid" ]; then
-    tmux set-option -w -t "$companion_wid" @is_companion 1
-    tmux set-option -w -t "$companion_wid" @companion_return_wid "$current_wid"
-    tmux select-window -t "$companion_wid"
-    tmux set-option -g @last_window_id "$current_wid"
+    tmux set-option -w -t "$companion_wid" @is_companion 1 \
+        \; set-option -w -t "$companion_wid" @companion_return_wid "$current_wid" \
+        \; select-window -t "$companion_wid" \
+        \; set-option -g @last_window_id "$current_wid"
 else
-    new_wid=$(tmux new-window -P -F '#{window_id}' -n "${current_session}-shell" -c '#{pane_current_path}')
-    tmux set-option -w -t "$new_wid" @is_companion 1
-    tmux set-option -w -t "$new_wid" @companion_return_wid "$current_wid"
-    tmux set-option -g @last_window_id "$current_wid"
+    new_wid=$(tmux new-window -P -F '#{window_id}' -n "$target_name" -c '#{pane_current_path}')
+    tmux set-option -w -t "$new_wid" @is_companion 1 \
+        \; set-option -w -t "$new_wid" @companion_return_wid "$current_wid" \
+        \; set-option -g @last_window_id "$current_wid"
 fi
