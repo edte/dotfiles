@@ -6,6 +6,7 @@ CURRENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 current_session=$(tmux display-message -p '#{session_name}')
 current_window_index=$(tmux display-message -p '#{window_index}')
+current_window_id=$(tmux display-message -p '#{window_id}')
 current_window_name=$(tmux display-message -p '#{window_name}')
 
 TMUX_FZF_BIN="$(which fzf-tmux)"
@@ -124,8 +125,4 @@ fi
 
 bash "$UPDATE_HISTORY_SCRIPT" "$target"
 
-# echo "current": $current_session:$current_window:$current_window_name
-
-tmp_file="/tmp/tmux_previous"
-
-echo -e "$current_session\n$current_window_index" >"$tmp_file"
+tmux set-option -g @last_window_id "$current_window_id"

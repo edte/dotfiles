@@ -1,57 +1,35 @@
 #!/bin/bash
 
-# tmux 跳转到前一个window，不区分session
+# Jump back to the previous tmux window (stored in server option @last_window_id).
 
 CURRENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 UPDATE_HISTORY_SCRIPT="$CURRENT_DIR/update_history.sh"
 
-current_session=$(tmux display-message -p '#{session_name}')
-current_window=$(tmux display-message -p '#{window_index}')
+current_wid=$(tmux display-message -p '#{window_id}')
+prev_wid=$(tmux show-option -gqv @last_window_id)
 
-tmp_file="/tmp/tmux_previous"
-lock_dir="${tmp_file}.lock"
-
-write_state() {
-    local tmp_write_file="${tmp_file}.$$"
-    printf "%s\n%s\n" "$1" "$2" >"$tmp_write_file"
-    mv "$tmp_write_file" "$tmp_file"
-}
-
-cleanup() {
-    rmdir "$lock_dir" 2>/dev/null || true
-}
-
-if ! mkdir "$lock_dir" 2>/dev/null; then
+if [ -z "$prev_wid" ]; then
+    tmux set-option -g @last_window_id "$current_wid"
     exit 0
 fi
 
-trap cleanup EXIT
-
-if [ -f "$tmp_file" ]; then
-    IFS=$'\n' read -d '' -r -a previous_values <"$tmp_file"
-    previous_session="${previous_values[0]}"
-    previous_window="${previous_values[1]}"
-else
-    previous_session=""
-    previous_window=""
-fi
-
-if [ -z "$previous_session" ] || [ -z "$previous_window" ]; then
-    write_state "$current_session" "$current_window"
+if [ "$current_wid" = "$prev_wid" ]; then
     exit 0
 fi
 
-if [ "$current_session" = "$previous_session" ] && [ "$current_window" = "$previous_window" ]; then
+target_key=$(tmux display-message -p -t "$prev_wid" '#{session_name}:#{window_index}' 2>/dev/null || true)
+if [ -z "$target_key" ]; then
+    tmux set-option -g @last_window_id "$current_wid"
     exit 0
 fi
 
-tmux switch-client -t "${previous_session}:${previous_window}"
+tmux switch-client -t "$prev_wid"
 
-prev_state=$(tmux display-message -p -t "${previous_session}:${previous_window}" '#{@agent_state}' 2>/dev/null || true)
+prev_state=$(tmux display-message -p -t "$prev_wid" '#{@agent_state}' 2>/dev/null || true)
 if [ "$prev_state" = "done" ] || [ "$prev_state" = "error" ]; then
-    tmux set-option -w -t "${previous_session}:${previous_window}" @agent_state idle 2>/dev/null || true
+    tmux set-option -w -t "$prev_wid" @agent_state idle 2>/dev/null || true
 fi
 
-bash "$UPDATE_HISTORY_SCRIPT" "${previous_session}:${previous_window}"
+bash "$UPDATE_HISTORY_SCRIPT" "$target_key"
 
-write_state "$current_session" "$current_window"
+tmux set-option -g @last_window_id "$current_wid"

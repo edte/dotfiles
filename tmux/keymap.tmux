@@ -3,7 +3,7 @@
 # -- system keymap ---------------------------------------------------------------------------------------------------------
 bind r source-file ~/.tmux.conf \; display-message "Config reloaded.." # 重载配置
 
-bind-key -n "c-q" kill-server
+bind-key -n "c-q" confirm-before -p "kill-server? (y/n)" "kill-server"
 
 # Ctrl+b	?	显示快捷键帮助文档
 # Ctrl+b	:	进入命令行模式，此时可直接输入 ls 等命令

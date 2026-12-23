@@ -14,13 +14,9 @@ set-environment -g PATH "/opt/homebrew/bin:/usr/local/bin:/bin:/usr/bin"
 # set -g default-terminal "xterm-256color"
 set-option -ga terminal-overrides ",xterm-256color:Tc"
 
-setw -q -g utf8 on
 setw -g mode-keys vi
 set -sg escape-time 10
 set -g status-interval 15
-
-set-window-option -g automatic-rename off
-set-option -g allow-rename off
 
 # https://dev.to/brandonwallace/make-your-tmux-status-line-100-better-with-bash-mgf
 
@@ -44,10 +40,6 @@ set -g status-style fg=default,bg=default
 # set -g status-justify centre
 set-option -g status-bg default
 set-option -g status-fg colour240
-
-set-window-option -g window-status-style fg=magenta
-set-window-option -g window-status-style bg=default
-set -g window-status-current-format "#[fg=black,bold bg=default]│#[fg=colour135 bg=black]#I#[fg=black,bold bg=default]│"
 
 # 其他设置保持不变
 setw -g window-status-activity-style fg='colour154',bg='colour235',none
