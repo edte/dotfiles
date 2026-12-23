@@ -8,14 +8,10 @@ setopt AUTO_PUSHD
 # PATH 设置 - 统一在下方去重并按优先级排列
 export GOPATH=/Users/edte/go
 export GOBIN=/Users/edte/go/bin
-export PATH="$PATH:$GOPATH/bin"
 
 export LANG=zh_CN.UTF-8
 export LANGUAGE=zh_CN.UTF-8
 export LC_ALL=zh_CN.UTF-8
-
-# #oh my zsh 内置了安全功能、避免 oh my zsh 插件使用不安全的目录和文件,但是这意味着插件在加载时需要通过一系列 security checker。通过禁用安全功能 (export ZSH_DISABLE_COMPFIX="true")可以使 zsh 启动速度加快 0.06s。微不足道,但值得一试。
-export ZSH_DISABLE_COMPFIX="true"
 
 # export DYLD_LIBRARY_PATH=/usr/local/lib
 
@@ -51,14 +47,20 @@ export EDITOR=nvim
 # esac
 
 # 优先使用本地 bin、独立安装的 Atuin 和官方 Neovim Nightly，然后是 Homebrew 和 /usr/local/bin。
-PATH_CLEANED=$(echo $PATH | tr ':' '\n' | grep -v "^/usr/local/bin$" | grep -v "^/opt/homebrew/bin$" | grep -v "^$HOME/.local/bin$" | grep -v "^$HOME/.atuin/bin$" | grep -Fvx "$HOME/nvim-macos-arm64/bin" | tr '\n' ':' | sed 's/:$//')
-export PATH=$HOME/.local/bin:$HOME/.atuin/bin:$HOME/nvim-macos-arm64/bin:/opt/homebrew/bin:/usr/local/bin:$PATH_CLEANED
-
-export PATH=$PATH:~/dotfiles/zsh/shell/
+typeset -U path PATH
+path=(
+    "$HOME/.local/bin"
+    "$HOME/.atuin/bin"
+    "$HOME/nvim-macos-arm64/bin"
+    /opt/homebrew/bin
+    /usr/local/bin
+    $path
+    "$GOPATH/bin"
+    "$HOME/dotfiles/zsh/shell"
+    /Users/edte/.iwiki
+)
 
 export NVIM_SOCKET_PATH=/tmp/nvim
 
 export AGY_CLI_HIDE_ACCOUNT_INFO=1
 export AGY_CLI_HIDE_LOGO=1
-
-export PATH="$PATH:/Users/edte/.iwiki"

@@ -25,7 +25,7 @@ function gitbranch() {
 }
 
 function backup() {
-    cd ~/dotfiles/ && git add . && git commit && git push origin master && cd -
+    (cd ~/dotfiles/ && git add . && git commit && git push origin master)
 }
 
 function commit() {
@@ -63,32 +63,33 @@ function update_squirrel() {
 }
 
 function update() {
+    local tmp
     tmp=$(pwd)
-    cd ~
+    cd ~ || return 1
     mv gongfeng-copilot-vim-latest.tar.gz gongfeng-copilot-vim-latest.tar.gz.bk
-    wget https://mirrors.tencent.com/repository/generic/gongfeng-copilot/vim/gongfeng-copilot-vim-latest.tar.gz
-    tar -xzvf gongfeng-copilot-vim-latest.tar.gz
-    cp -r vim/ copilot
-    cd copilot
+    wget https://mirrors.tencent.com/repository/generic/gongfeng-copilot/vim/gongfeng-copilot-vim-latest.tar.gz || { cd "$tmp"; return 1; }
+    tar -xzvf gongfeng-copilot-vim-latest.tar.gz || { cd "$tmp"; return 1; }
+    cp -r vim/ copilot || { cd "$tmp"; return 1; }
+    cd copilot || { cd "$tmp"; return 1; }
     git add .
     git commit -m "update"
     git push origin master
 
-    cd ~
-    curl -LO https://github.com/neovim/neovim/releases/download/nightly/nvim-macos-arm64.tar.gz
-    tar xzf nvim-macos-arm64.tar.gz
+    cd ~ || return 1
+    curl -fSLO https://github.com/neovim/neovim/releases/download/nightly/nvim-macos-arm64.tar.gz || { cd "$tmp"; return 1; }
+    tar xzf nvim-macos-arm64.tar.gz || { cd "$tmp"; return 1; }
 
     update_squirrel
-    bash <(curl https://raw.githubusercontent.com/atuinsh/atuin/main/install.sh)
+    bash <(curl -fsSL https://raw.githubusercontent.com/atuinsh/atuin/main/install.sh)
     zinit self-update
     zinit update --parallel
     brew update
     brew upgrade
 
     # 更新 nvim 插件
-    $HOME/dotfiles/zsh/shell/update-nvim-plugins
+    "$HOME/dotfiles/zsh/shell/update-nvim-plugins"
 
-    cd $tmp
+    cd "$tmp"
 }
 
 # http proxy
@@ -128,10 +129,7 @@ function gt() {
 }
 
 function difffile() {
-    sort "$1" >a.file.tmp
-    sort "$2" >b.file.tmp
-    comm -12 a.file.tmp b.file.tmp >diff.txt
-    rm -rf a.file.tmp b.file.tmp
+    comm -12 <(sort "$1") <(sort "$2") >diff.txt
 }
 
 function _history_substring_search_config() {
@@ -228,7 +226,7 @@ gw() {
         --bind '/:enable-search' \
         --bind 'esc:abort' \
         --bind 'q:abort' \
-        --preview 'git diff -- {} | DELTA_FEATURES=+ delta --width=$FZF_PREVIEW_COLUMNS' \
+        --preview 'if git ls-files --error-unmatch -- {} >/dev/null 2>&1; then git diff -- {}; else git diff --no-index -- /dev/null {}; fi | DELTA_FEATURES=+ delta --width=$FZF_PREVIEW_COLUMNS' \
         --preview-window=left:87%)"})
     [[ ${#selected} -eq 0 ]] && return
     nvim "${selected[@]}"

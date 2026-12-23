@@ -19,7 +19,6 @@
 
 eval "$(~/.local/bin/mise activate zsh)"
 
-. "$HOME/.atuin/bin/env"
 eval "$(atuin init zsh)"
 
 # [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh

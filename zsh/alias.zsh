@@ -12,6 +12,7 @@ alias claer=clear
 alias cle=clear
 alias clewa=clear
 alias clera=clear
+alias cear=clear
 alias ear=clear
 alias pdw=pwd
 alias lear=clear

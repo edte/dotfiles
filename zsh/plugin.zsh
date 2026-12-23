@@ -30,7 +30,7 @@ zi ice wait lucid atload'_zsh_autosuggest_start'
 zinit light zsh-users/zsh-autosuggestions
 
 # 语法高亮
-zi light zdharma/fast-syntax-highlighting
+zi light zdharma-continuum/fast-syntax-highlighting
 
 # 一个简单的 zsh 插件，用包含日期/时间的 fzf 驱动选择替换 Ctrl+R
 # zinit ice lucid wait'0'

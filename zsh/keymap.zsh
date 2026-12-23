@@ -1,6 +1,7 @@
 #!/bin/zsh
 
 # ----------------- keymap ------------------------------------------------------------------------------------------------------------
+bindkey -e
 # bindkey "jj" clear-screen
 # bindkey "jk" clear-screen
 # bindkey -M viins jk vi-cmd-mode
@@ -55,7 +56,6 @@ bindkey '^x^e' edit-command-line
 
 # EDITOR=vim
 # export EDITOR
-bindkey -e
 
 # 禁止空命令行按 Ctrl+D 直接退出 shell（防止连按误关 tmux pane/window）
 setopt IGNORE_EOF
