@@ -13,6 +13,10 @@ mkdir -p "$state_dir"
 now=$(date +%s)
 
 printf "%s\t%s\n" "$target" "$now" >>"$events_file"
+if [ "$(wc -l <"$events_file")" -gt 2000 ]; then
+    events_tmp="$events_file.tmp.$$"
+    tail -n 1000 "$events_file" >"$events_tmp" && mv "$events_tmp" "$events_file"
+fi
 
 if [ ! -f "$stats_file" ]; then
     printf "%s\t%s\t1\n" "$target" "$now" >"$stats_file"

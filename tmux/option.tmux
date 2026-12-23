@@ -1,7 +1,5 @@
 #!/bin/bash
 
-set-environment -g PATH "/opt/homebrew/bin:/usr/local/bin:/bin:/usr/bin"
-
 #http://louiszhai.github.io/2017/09/30/tmux/#%E7%81%B5%E6%B4%BB%E7%9A%84%E9%85%8D%E7%BD%AE%E6%80%A7
 
 # tell Tmux that outside terminal supports true color
@@ -34,8 +32,6 @@ set -g status-interval 15
 
 # set -g status off
 
-bind C-p set-option status
-
 set -g status-style fg=default,bg=default
 # set -g status-justify centre
 set-option -g status-bg default
@@ -52,7 +48,7 @@ set -g status-left '#[fg=colour232,bg=colour154] #S #[fg=colour154,bg=colour238,
 setw -g window-status-format ''
 
 # 仅显示当前窗口的名称，不显示窗口索引
-setw -g window-status-current-format '#[fg=color222,bg=colour238] #W #[fg=colour238,bg=colour235]'
+setw -g window-status-current-format '#[fg=colour222,bg=colour238] #W #[fg=colour238,bg=colour235]'
 
 set -g status-right '#[fg=colour238,bg=colour235,nobold,nounderscore,noitalics]#[fg=colour222,bg=colour238] %Y-%m-%d %H:%M #[fg=colour154,bg=colour238,nobold,nounderscore,noitalics]'
 
@@ -65,7 +61,7 @@ setw -g allow-rename off
 
 set -g history-limit 100000
 set-option -g mouse on
-set-option -g prefix2 ^ # 设置一个不常用的`键作为指令前缀，按键更快些
+set-option -g prefix2 ^ # 设置一个不常用的 ^ 键作为第二前缀，按键更快些
 
 # https://github.com/3rd/image.nvim
 set -gq allow-passthrough on

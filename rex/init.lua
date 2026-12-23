@@ -1,8 +1,39 @@
 -- Rex configuration migrated from tmux, zellij, Ghostty, and kitty
 
--- User preference: bind ctrl+l to Go to Anything (cross-session search), ctrl+h to Navigate Back
+-- User preference:
+--   ctrl+l -> Go to Anything (cross-session search, matching tmux-fzf switch_window.sh)
+--   ctrl+h -> Toggle between current and previous pane/window across sessions (matching tmux-fzf last_window.sh)
+local last_nav = { dir = nil, back_from = nil }
+
+local function ctx_key(ctx)
+  if not ctx then
+    return ""
+  end
+  return table.concat({
+    tostring(ctx.session_id or ""),
+    tostring(ctx.window_id or ""),
+    tostring(ctx.block_id or ""),
+  }, ":")
+end
+
+rex.action{
+  name  = "toggle_last_window",
+  title = "Toggle Between Current and Previous Pane",
+  run   = function(ctx)
+    local here = ctx_key(ctx)
+    if last_nav.dir == "back" and here ~= "" and here ~= last_nav.back_from then
+      last_nav.dir = "forward"
+      rex.client.queue("client.navigate.forward")
+    else
+      last_nav.dir = "back"
+      last_nav.back_from = here
+      rex.client.queue("client.navigate.back")
+    end
+  end,
+}
+
 rex.bind("ctrl+l", "pane.go_to")
-rex.bind("ctrl+h", "client.navigate.back")
+rex.bind("ctrl+h", "toggle_last_window")
 
 -- Helper action for zellij bindings that run an action and return to normal mode
 rex.action{
@@ -16,15 +47,106 @@ rex.action{
 }
 
 -- ============================================================================
+-- kitty
+-- ============================================================================
+local function collect_git_branches(text, seen, list)
+  if type(text) ~= "string" then
+    return
+  end
+  local found = {}
+  for branch in text:gmatch("feature/%d%d%d%d%d%d+/%d%d%d%d%d%d+[-_a-zA-Z0-9]+") do
+    found[#found + 1] = branch
+  end
+  -- Reverse so matches closest to the bottom/cursor appear first
+  for i = #found, 1, -1 do
+    local branch = found[i]
+    if not seen[branch] then
+      seen[branch] = true
+      list[#list + 1] = branch
+    end
+  end
+end
+
+rex.action{
+  name  = "pick_git_branch",
+  title = "Pick Git Branch (Copy to Clipboard)",
+  run   = function(ctx)
+    if not ctx or not ctx.session_id or not ctx.block_id then
+      rex.log("pick_git_branch: missing session_id or block_id")
+      return
+    end
+
+    local seen = {}
+    local branches = {}
+
+    local active, err = rex.call("com.superlogical.terminal.format", {
+      session_id = ctx.session_id,
+      block_id   = ctx.block_id,
+      format     = "plain",
+      unwrap     = true,
+      area       = { from = { tag = "active", x = 0, y = 0 } },
+    })
+    if err then
+      rex.log("pick_git_branch: active format failed: " .. tostring(err))
+    elseif active then
+      collect_git_branches(active.content, seen, branches)
+    end
+
+    if #branches == 0 then
+      local all, err2 = rex.call("com.superlogical.terminal.format", {
+        session_id = ctx.session_id,
+        block_id   = ctx.block_id,
+        format     = "plain",
+        unwrap     = true,
+        max_bytes  = 65536,
+      })
+      if err2 then
+        rex.log("pick_git_branch: scrollback format failed: " .. tostring(err2))
+      elseif all then
+        collect_git_branches(all.content, seen, branches)
+      end
+    end
+
+    if #branches == 0 then
+      rex.log("pick_git_branch: no matching feature branch found")
+      return
+    end
+
+    local chosen = rex.ui.pick{
+      title       = "Select Git Branch to Copy",
+      placeholder = "Filter feature/<id>/<id>-...",
+      items       = branches,
+    }
+    if not chosen or chosen == "" then
+      return
+    end
+
+    local res = rex.exec({ "pbcopy" }, { stdin = chosen })
+    if not res or not res.ok then
+      rex.log("pick_git_branch: pbcopy failed: " .. tostring(res and res.stderr or "unknown error"))
+    end
+  end,
+}
+
+rex.bind("ctrl+g", "pick_git_branch")
+
+-- ============================================================================
 -- tmux (prefix: ctrl+b)
 -- ============================================================================
 rex.bind("ctrl+b>ctrl+b", "pane.send_key", { key = "ctrl+b" })
 rex.bind("ctrl+b>r", "client.config.reload")
+rex.bind("ctrl+b>ctrl+t", "session.new")
 rex.bind("ctrl+b>s", "session.switch")
 rex.bind("ctrl+b>shift+4", "session.rename")
 rex.bind("ctrl+b>t", "client.tab.new")
+rex.bind("ctrl+b>i", "client.tab.move.backward")
+rex.bind("ctrl+b>o", "client.tab.move.forward")
+rex.bind("ctrl+b>w", "pane.go_to")
 rex.bind("ctrl+b>v", "pane.split", { direction = "right" })
+rex.bind("ctrl+b>c", "pane.close")
 rex.bind("ctrl+b>m", "pane.zoom")
+rex.bind("ctrl+b>enter", "pane.copy_mode.enter")
+rex.bind("ctrl+y", "pane.copy_mode.enter")
 
 rex.mode("repeat", { exclusive = true })
 rex.bind("ctrl+b>ctrl+r", "client.mode.enter", { name = "repeat" })

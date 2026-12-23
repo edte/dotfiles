@@ -9,7 +9,16 @@ current_window_index=$(tmux display-message -p '#{window_index}')
 current_window_id=$(tmux display-message -p '#{window_id}')
 current_window_name=$(tmux display-message -p '#{window_name}')
 
-TMUX_FZF_BIN="$(which fzf-tmux)"
+TMUX_FZF_BIN="$(command -v fzf-tmux || true)"
+if [ -z "$TMUX_FZF_BIN" ]; then
+    for candidate in /opt/homebrew/bin/fzf-tmux /usr/local/bin/fzf-tmux; do
+        if [ -x "$candidate" ]; then
+            TMUX_FZF_BIN="$candidate"
+            break
+        fi
+    done
+fi
+[ -n "$TMUX_FZF_BIN" ] || exit 1
 
 current_window=$(tmux display-message -p '#S:#I:')
 
@@ -22,7 +31,7 @@ agy_windows=$(tmux list-panes -a -F "#{session_name}:#{window_index} #{pane_curr
 windows=$(
     tmux list-windows -a -F "#{session_name}:#{window_index}: #{window_name}	#{@agent_state}	#{@is_companion}" |
         awk -F '\t' '$3 != "1" { print $1 "\t" $2 }' |
-        grep -v "^$current_window" |
+        awk -v cur="$current_window" 'index($0, cur) != 1' |
         AGY_LIST="$agy_windows" awk -F '\t' '
             BEGIN {
                 n = split(ENVIRON["AGY_LIST"], arr, "\n")
@@ -62,6 +71,8 @@ if [ -n "$stale_windows" ]; then
     printf "%s\n" "$stale_windows" | xargs -I{} tmux set-option -wu -t {} @agent_state 2>/dev/null || true
 fi
 
+[ -n "$windows" ] || exit 0
+
 # $TMUX_FZF_BIN 是 fzf 可执行文件的路径，$TMUX_FZF_OPTIONS 和 $TMUX_FZF_PREVIEW_OPTIONS 是传递给 fzf 的选项。
 # fzf 是一个命令行模糊查找器，用于在列表中选择一个项目。最后，用户选择的项目（窗口）存储在 target_origin 变量中。
 select_window=$(
@@ -90,7 +101,7 @@ select_window=$(
             }
             printf "%s\t%s %s\n", target, icon, label
         }' |
-        "$TMUX_FZF_BIN" -p -w 90% -h 90% -m --ansi --exact --no-sort \
+        "$TMUX_FZF_BIN" -p -w 90% -h 90% --ansi --exact --no-sort \
             --delimiter='\t' --with-nth=2.. \
             --color "preview-bg:#222436,gutter:#222436,preview-border:#565f89,separator:#565f89,scrollbar:#7aa2f7,hl:#FF4500,hl+:#FF4500,fg+:#FF9E64,bg+:#292e42,pointer:#FF9E64" \
             --preview "bash $PREVIEW_SCRIPT {1}" \
@@ -102,13 +113,10 @@ select_window=$(
 [[ -z "$select_window" ]] && exit
 
 target=$(printf '%s\n' "$select_window" | cut -f1)
+[ -n "$target" ] || exit 0
 
-# 这行代码首先使用 sed 命令删除 target 中的 : 之后的所有内容（如果存在）。
-# 然后，它使用 xargs 命令将处理后的 target 传递给 tmux switch-client -t 命令，从而切换到目标窗口所在的会话。
-echo "$target" | sed 's/:.*//g' | xargs -I{} tmux switch-client -t {}
-
-# 这行代码使用 xargs 命令将 target 变量传递给 tmux select-window -t 命令，从而激活并切换到目标窗口。
-echo "$target" | xargs -I{} tmux select-window -t {}
+tmux switch-client -t "${target%%:*}"
+tmux select-window -t "$target"
 
 # 切进该 window 后，如果是 done/error，清回 idle
 target_state=$(tmux display-message -p -t "$target" '#{@agent_state}' 2>/dev/null || true)
@@ -120,7 +128,7 @@ new_session=$(tmux display-message -p '#{session_name}')
 new_window=$(tmux display-message -p '#{window_index}')
 
 if [ "$current_session" = "$new_session" ] && [ "$current_window_index" = "$new_window" ]; then
-    return
+    exit 0
 fi
 
 bash "$UPDATE_HISTORY_SCRIPT" "$target"

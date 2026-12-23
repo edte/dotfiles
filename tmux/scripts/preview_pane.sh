@@ -23,12 +23,7 @@ printf "%s\n" "$content" |
                 exit
             }
 
-            start = 1
-            if (start < 1) {
-                start = 1
-            }
-
-            for (i = start; i <= last_non_empty; i++) {
+            for (i = 1; i <= last_non_empty; i++) {
                 print lines[i]
             }
         }

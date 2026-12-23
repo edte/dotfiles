@@ -2,7 +2,7 @@
 #@/db_name	moran_fixed_simp
 #@/db_type	tabledb
 #@/rime_version	1.17.0
-#@/tick	7728
+#@/tick	7771
 】	;b	5
 （	;e	1
 ”	;g	1
@@ -26,7 +26,7 @@
 安装	anvd	3
 安卓	anvo	5
 不是	b	19
-吧	b	174
+吧	b	175
 吧	ba	21
 把	ba	37
 不必	bb	1
@@ -135,7 +135,7 @@
 不合	buhe	2
 不好	buhk	4
 不会	buhv	28
-不就	bujq	3
+不就	bujq	5
 不可	buke	1
 不了	bulc	15
 不冷	bulg	1
@@ -164,7 +164,7 @@
 不想	buxd	4
 不许	buxu	7
 不写	buxx	2
-不行	buxy	14
+不行	buxy	15
 不也	buye	2
 不宜	buyi	3
 不要	buyk	7
@@ -202,7 +202,7 @@
 此	ci	4
 词典	cidm	4
 词库	ciku	9
-词频	cipn	5
+词频	cipn	6
 瓷瓶	cipy	3
 次数	ciuu	2
 词	ciy	14
@@ -231,8 +231,8 @@
 测试环境	cuhj	1
 催	cv	1
 大	d	15
-的	d	768
-打	da	52
+的	d	769
+打	da	53
 大笔	dabi	1
 大步	dabu	2
 打断	dadr	2
@@ -251,8 +251,8 @@
 大政	davg	1
 大小	daxc	1
 打字	dazi	4
-都	db	80
-兜底	dbdi	22
+都	db	81
+兜底	dbdi	23
 都改	dbgl	3
 都会	dbhv	3
 都可	dbke	2
@@ -287,7 +287,7 @@
 底	dig	1
 低平	dipy	1
 第七	diqi	1
-的确	diqt	11
+的确	diqt	12
 地址	divi	1
 第一	diyi	3
 单	dj	3
@@ -465,7 +465,7 @@
 榧	fzm	1
 废物	fzwu	3
 飞行	fzxy	3
-个	g	82
+个	g	84
 感觉	g	47
 钩爪	gbvk	4
 够用	gbys	1
@@ -519,7 +519,7 @@
 高中	gkvs	2
 高位	gkwz	1
 搞笑	gkxc	1
-改	gl	107
+改	gl	108
 改动	glds	22
 改过	glgo	3
 改回	glhv	1
@@ -575,7 +575,7 @@
 个性化	gxh	8
 怪	gy	8
 怪怪	gygy	4
-给	gz	21
+给	gz	22
 工作队	gzd	1
 给个	gzge	1
 给你	gzni	4
@@ -646,7 +646,7 @@
 还是	hlui	42
 互联网	hlw	1
 还行	hlxy	2
-还有	hlyb	38
+还有	hlyb	39
 还要	hlyk	2
 还用	hlys	1
 孩子	hlzi	1
@@ -863,7 +863,7 @@
 九	jqp	1
 就是	jqui	21
 就说	jquo	1
-就行	jqxy	23
+就行	jqxy	24
 就有	jqyb	1
 就要	jqyk	2
 救灾	jqzl	1
@@ -920,16 +920,16 @@
 坑	kg	2
 抗	kh	1
 客户端	khd	5
-看	kj	27
+看	kj	28
 砍	kj	4
 看错	kjco	1
 看到	kjdk	1
 快捷键	kjj	3
 看看	kjk	4
-看看	kjkj	81
+看看	kjkj	84
 看上	kjuh	3
 靠	kk	2
-考考	kkkk	30
+考考	kkkk	33
 考虑	kklv	2
 开	kl	20
 开发	klfa	6
@@ -956,7 +956,7 @@
 快速	kysu	1
 快书	kyuu	1
 快意	kyyi	1
-了	l	454
+了	l	456
 拉	la	30
 垃圾	laji	3
 拉胯	lakw	1
@@ -970,7 +970,7 @@
 两次	ldci	1
 灵动岛	ldd	1
 亮光	ldgd	1
-两个	ldge	29
+两个	ldge	30
 两家	ldjw	1
 两类	ldlz	1
 亮屏	ldpy	6
@@ -1044,7 +1044,7 @@
 类型	lzxy	31
 么	m	25
 没	m	51
-吗	ma	163
+吗	ma	164
 码表	mabc	1
 麻烦	mafj	6
 麻	mag	1
@@ -1056,7 +1056,7 @@
 麻石	maui	1
 某	mbg	1
 某个	mbge	2
-么	me	123
+么	me	124
 马尔萨斯	mess	3
 们	mf	1
 门槛	mfkj	2
@@ -1134,7 +1134,7 @@
 能够	nggb	1
 能力	ngli	1
 能用	ngys	1
-你	ni	71
+你	ni	74
 泥巴	niba	1
 你猜	nicl	1
 你好	nihk	2
@@ -1298,7 +1298,7 @@
 三	s	15
 搜	sb	8
 搜不到	sbd	1
-算不算	sbs	3
+算不算	sbs	4
 搜索	sbso	2
 3D	sd	1
 速度	sd	5
@@ -1312,7 +1312,7 @@
 时间	sj	7
 扫描	skmc	1
 所有	soyb	17
-所以	soyi	38
+所以	soyi	39
 算	sr	9
 送到	ssdk	1
 随便	svbm	2
@@ -1401,7 +1401,7 @@
 听说	tyuo	1
 停止	tyvi	1
 啥	u	24
-是	u	451
+是	u	453
 啥	ua	120
 沙坝	uaba	3
 傻逼	uabi	10
@@ -1421,7 +1421,7 @@
 手	ubp	1
 绶	ubs	2
 时不时	ubu	3
-是不是	ubu	26
+是不是	ubu	27
 收受	ubub	6
 首先	ubxm	4
 首页	ubye	1
@@ -1455,7 +1455,7 @@
 上来	uhll	9
 上面	uhmm	3
 商铺	uhpu	1
-上屏	uhpy	24
+上屏	uhpy	25
 上去	uhqu	7
 上周	uhvb	2
 上线	uhxm	1
@@ -1538,7 +1538,7 @@
 着	ve	7
 这次	veci	7
 这个	veg	10
-这个	vege	248
+这个	vege	250
 这里	vel	1
 这两	veld	8
 这里	veli	15
@@ -1584,7 +1584,7 @@
 章节	vhjx	1
 只	vi	40
 制	vid	1
-知道	vidk	48
+知道	vidk	49
 纸袋	vidl	3
 制度	vidu	2
 只对	vidv	1
@@ -1601,10 +1601,11 @@
 支持	viii	31
 帜	vij	1
 知己	viji	1
-直接	vijx	56
+直接	vijx	57
 致敬	vijy	1
 只看	vikj	1
 制冷	vilg	1
+直连	vilm	1
 滞留	vilq	1
 只能	ving	8
 之前	viqm	18
@@ -1667,11 +1668,11 @@
 追逐	vvvu	1
 只有	vy	2
 这样	vy	2
-我	w	130
+我	w	131
 问题	w	10
 未	we	2
 问	wf	19
-文案	wfan	32
+文案	wfan	33
 文本	wfbf	12
 文	wfdd	6
 文档	wfdh	10
@@ -1708,7 +1709,7 @@
 外面	wm	1
 我们	wm	6
 我们的	wmd	3
-我	wo	213
+我	wo	215
 卧槽	wock	1
 我还	wohl	5
 我看	wokj	19
@@ -1793,17 +1794,18 @@
 细说	xiuo	1
 小程序	xix	7
 下面	xm	7
-先	xm	24
+先	xm	25
+掀	xmf	1
 现成	xmig	1
 线程	xmig	1
 羡慕	xmmu	3
-线	xms	5
+线	xms	6
 显示	xmui	1
 限制	xmvi	11
 现网	xmwh	1
 现有	xmyb	5
 仙子	xmzi	1
-现在	xmzl	117
+现在	xmzl	118
 信	xn	17
 新	xn	11
 心	xnd	1
@@ -1813,7 +1815,7 @@
 信令	xnly	24
 心累	xnlz	2
 像你那样	xnny	1
-信任	xnrf	6
+信任	xnrf	7
 新人	xnrf	2
 心思	xnsi	1
 心跳	xntc	22
@@ -1939,7 +1941,7 @@
 一起	yiqi	3
 以前	yiqm	23
 以	yird	3
-意思	yisi	14
+意思	yisi	15
 埸	yit	1
 一条	yitc	13
 一台	yitl	1
@@ -2011,6 +2013,7 @@
 用着	ysve	3
 月	yt	8
 越	yt	3
+月月	ytyt	1
 越狱	ytyu	1
 遇到	yudk	4
 有时候	yuh	2
@@ -2040,7 +2043,7 @@
 咋了	zal	1
 咋弄	zans	2
 咋说	zauo	4
-走	zb	42
+走	zb	43
 自动	zd	2
 自定义	zdy	1
 则	ze	1
@@ -2069,7 +2072,7 @@
 暂时	zjui	2
 暂用	zjys	1
 早	zk	3
-再	zl	38
+再	zl	39
 在案	zlan	1
 再等	zldg	1
 再好	zlhk	1

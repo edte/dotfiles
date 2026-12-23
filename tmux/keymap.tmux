@@ -3,7 +3,7 @@
 # -- system keymap ---------------------------------------------------------------------------------------------------------
 bind r source-file ~/.tmux.conf \; display-message "Config reloaded.." # 重载配置
 
-bind-key -n "c-q" confirm-before -p "kill-server? (y/n)" "kill-server"
+bind-key q confirm-before -p "kill-server? (y/n)" "kill-server"
 
 # Ctrl+b	?	显示快捷键帮助文档
 # Ctrl+b	:	进入命令行模式，此时可直接输入 ls 等命令
@@ -55,12 +55,10 @@ bind-key -n "c-h" run-shell -b "~/dotfiles/tmux/scripts/last_window.sh"
 bind-key -n "c-g" run-shell -b "~/dotfiles/tmux/scripts/toggle_shell.sh"
 # bind > swap-pane -D                          # 向前置换当前面板
 # bind < swap-pane -U                          # 向前置换当前面板
-bind -r h select-pane -L # move left
-bind -r j select-pane -D # move down
-bind -r k select-pane -U # move up
-bind -r l select-pane -R # move right
-
-set -g repeat-time 10
+bind h select-pane -L # move left
+bind j select-pane -D # move down
+bind k select-pane -U # move up
+bind l select-pane -R # move right
 
 # -- copy mode keymap ---------------------------------------------------------------------------------------------------------
 bind Enter copy-mode # enter copy mode

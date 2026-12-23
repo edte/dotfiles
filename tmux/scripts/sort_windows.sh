@@ -12,7 +12,7 @@ fi
 
 awk -F '\t' -v OFS='\t' -v stats_file="$stats_file" -v events_file="$events_file" -v now="$now" '
     BEGIN {
-        if ((getline < events_file) >= 0) {
+        if ((getline < events_file) > 0) {
             close(events_file)
             while ((getline < events_file) > 0) {
                 target = $1
