@@ -37,7 +37,7 @@ bind t new-window # 新建窗口
 bind i swap-window -t -1
 bind o swap-window -t +1
 
-bind-key w choose-tree -Nwf "#{==:#{session_name},#{client_session}}"
+bind-key w run-shell 'tmux choose-tree -Nwf"##{==:##{session_name},#{session_name}}"'
 
 # -- pane keymap ---------------------------------------------------------------------------------------------------------
 # Ctrl+b	;	切换到最后一次使用的面板
