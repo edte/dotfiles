@@ -1,7 +1,7 @@
 #!/bin/bash
 
-target_line="$1"
-target="${target_line%%: *}"
+target="$1"
+[ -n "$target" ] || exit 0
 
 pane=$(
     tmux list-panes -t "$target" -F "#{pane_id} #{pane_active}" 2>/dev/null |

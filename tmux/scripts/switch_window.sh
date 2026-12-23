@@ -20,18 +20,17 @@ if [ -z "$TMUX_FZF_BIN" ]; then
 fi
 [ -n "$TMUX_FZF_BIN" ] || exit 1
 
-current_window=$(tmux display-message -p '#S:#I:')
-
 PREVIEW_SCRIPT="$CURRENT_DIR/preview_pane.sh"
 SORT_SCRIPT="$CURRENT_DIR/sort_windows.sh"
 UPDATE_HISTORY_SCRIPT="$CURRENT_DIR/update_history.sh"
 
 agy_windows=$(tmux list-panes -a -F "#{session_name}:#{window_index}	#{pane_current_command}" | awk -F '\t' '$2 == "agy" { print $1 }' | sort -u)
+all_windows=$(tmux list-windows -a -F "#{window_id}	#{session_name}:#{window_index}: #{window_name}	#{@agent_state}	#{@is_companion}	#{session_name}	#{window_name}")
+wid_map=$(printf "%s\n" "$all_windows" | awk -F '\t' '{ print $1 "\t" $2 }')
 
 windows=$(
-    tmux list-windows -a -F "#{session_name}:#{window_index}: #{window_name}	#{@agent_state}	#{@is_companion}	#{session_name}	#{window_name}" |
-        awk -F '\t' '$3 != "1" && $5 != ($4 "-shell") { print $1 "\t" $2 }' |
-        awk -v cur="$current_window" 'index($0, cur) != 1' |
+    printf "%s\n" "$all_windows" |
+        awk -F '\t' -v cur_wid="$current_window_id" '$1 != cur_wid && $4 != "1" && $6 != ($5 "-shell") { print $2 "\t" $3 }' |
         AGY_LIST="$agy_windows" awk -F '\t' '
             BEGIN {
                 n = split(ENVIRON["AGY_LIST"], arr, "\n")
@@ -81,33 +80,47 @@ fi
 select_window=$(
     printf "%s\n" "$windows" |
         bash "$SORT_SCRIPT" |
-        awk -F '\t' '{
-            line = $1
-            state = $2
-            target = line
-            sub(/: .*/, "", target)
-            sess = target
-            sub(/:.*/, "", sess)
-            wname = line
-            sub(/^[^:]*:[^:]*: /, "", wname)
-            label = (sess == wname) ? sess : sess ": " wname
-            if (state == "done") {
-                icon = "✅"
-            } else if (state == "error") {
-                icon = "❌"
-            } else if (state == "running") {
-                icon = "⏳"
-            } else if (state == "idle") {
-                icon = "🤖"
-            } else {
-                icon = "  "
+        WID_MAP="$wid_map" awk -F '\t' '
+            BEGIN {
+                n = split(ENVIRON["WID_MAP"], arr, "\n")
+                for (i = 1; i <= n; i++) {
+                    idx = index(arr[i], "\t")
+                    if (idx > 0) {
+                        id = substr(arr[i], 1, idx - 1)
+                        disp = substr(arr[i], idx + 1)
+                        wid_by_disp[disp] = id
+                    }
+                }
             }
-            printf "%s\t%s %s\n", target, icon, label
-        }' |
+            {
+                line = $1
+                state = $2
+                wid = wid_by_disp[line]
+                if (wid == "") next
+                target = line
+                sub(/: .*/, "", target)
+                sess = target
+                sub(/:.*/, "", sess)
+                wname = line
+                sub(/^[^:]*:[^:]*: /, "", wname)
+                label = (sess == wname) ? sess : sess ": " wname
+                if (state == "done") {
+                    icon = "✅"
+                } else if (state == "error") {
+                    icon = "❌"
+                } else if (state == "running") {
+                    icon = "⏳"
+                } else if (state == "idle") {
+                    icon = "🤖"
+                } else {
+                    icon = "  "
+                }
+                printf "%s\t%s\t%s %s\n", wid, target, icon, label
+            }' |
         "$TMUX_FZF_BIN" -p -w 90% -h 90% --ansi --exact --no-sort \
-            --delimiter='\t' --with-nth=2.. \
+            --delimiter='\t' --with-nth=3.. \
             --color "preview-bg:#222436,gutter:#222436,preview-border:#565f89,separator:#565f89,scrollbar:#7aa2f7,hl:#FF4500,hl+:#FF4500,fg+:#FF9E64,bg+:#292e42,pointer:#FF9E64" \
-            --preview "bash $PREVIEW_SCRIPT {1}" \
+            --preview "bash '$PREVIEW_SCRIPT' {1}" \
             --preview-window=:follow
 )
 
@@ -115,22 +128,21 @@ select_window=$(
 
 [[ -z "$select_window" ]] && exit
 
-target=$(printf '%s\n' "$select_window" | cut -f1)
-[ -n "$target" ] || exit 0
+target_wid=$(printf '%s\n' "$select_window" | cut -f1)
+target=$(printf '%s\n' "$select_window" | cut -f2)
+[ -n "$target_wid" ] || exit 0
 
-tmux switch-client -t "${target%%:*}"
-tmux select-window -t "$target"
+tmux switch-client -t "$target_wid"
 
 # 切进该 window 后，如果是 done/error，清回 idle
-target_state=$(tmux display-message -p -t "$target" '#{@agent_state}' 2>/dev/null || true)
+target_state=$(tmux display-message -p -t "$target_wid" '#{@agent_state}' 2>/dev/null || true)
 if [ "$target_state" = "done" ] || [ "$target_state" = "error" ]; then
-    tmux set-option -w -t "$target" @agent_state idle 2>/dev/null || true
+    tmux set-option -w -t "$target_wid" @agent_state idle 2>/dev/null || true
 fi
 
-new_session=$(tmux display-message -p '#{session_name}')
-new_window=$(tmux display-message -p '#{window_index}')
+new_window_id=$(tmux display-message -p '#{window_id}')
 
-if [ "$current_session" = "$new_session" ] && [ "$current_window_index" = "$new_window" ]; then
+if [ "$current_window_id" = "$new_window_id" ]; then
     exit 0
 fi
 

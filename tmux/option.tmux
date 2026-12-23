@@ -10,7 +10,7 @@
 # set -g default-terminal "screen-256color"
 
 set -g default-terminal "tmux-256color"
-set-option -ga terminal-overrides ",xterm-256color:Tc"
+set -as terminal-features ",*:RGB"
 
 setw -g mode-keys vi
 set -sg escape-time 10
