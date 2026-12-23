@@ -153,6 +153,7 @@ function github_config {
     git config user.email zzzzip6@gmail.com
 }
 
+unalias ls 2>/dev/null
 function ls() {
     [[ -t 1 && $# -eq 0 ]] && command clear
     command lsd "$@"
