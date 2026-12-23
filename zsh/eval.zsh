@@ -17,9 +17,27 @@
 #
 # nvm use v23.6.0
 
-eval "$(~/.local/bin/mise activate zsh)"
+_zsh_cache_eval() {
+    local name="$1" bin="$2"
+    shift 2
+    local cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
+    local cache_file="$cache_dir/${name}.zsh"
+    [[ -d "$cache_dir" ]] || mkdir -p "$cache_dir"
+    if [[ ! -s "$cache_file" || "$bin" -nt "$cache_file" ]]; then
+        local tmp="${cache_file}.tmp.$$"
+        if "$bin" "$@" >| "$tmp" && [[ -s "$tmp" ]]; then
+            command mv -f "$tmp" "$cache_file"
+        else
+            command rm -f "$tmp"
+            return 1
+        fi
+    fi
+    source "$cache_file"
+}
 
-eval "$(atuin init zsh)"
+[[ -x "$HOME/.local/bin/mise" ]] && _zsh_cache_eval mise "$HOME/.local/bin/mise" activate zsh
+(( $+commands[atuin] )) && _zsh_cache_eval atuin "$commands[atuin]" init zsh
+unfunction _zsh_cache_eval
 
 # [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 

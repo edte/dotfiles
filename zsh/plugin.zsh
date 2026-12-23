@@ -29,7 +29,8 @@ source ~/zsh-autocomplete/zsh-autocomplete.plugin.zsh
 zi ice wait lucid atload'_zsh_autosuggest_start'
 zinit light zsh-users/zsh-autosuggestions
 
-# 语法高亮
+# 语法高亮（延迟加载以加快启动）
+zi ice wait lucid
 zi light zdharma-continuum/fast-syntax-highlighting
 
 # 一个简单的 zsh 插件，用包含日期/时间的 fzf 驱动选择替换 Ctrl+R
