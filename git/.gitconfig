@@ -48,6 +48,23 @@
 
     # `git diff` with difftastic.
     dft = -c diff.external=difft diff
+	lo = log
+	lgo = log
+	lg = log
+	psuh = push
+	pus = push
+	pushl = push
+	pul = pull
+	pulll = pull
+	a = add
+	al = add
+	ad = add
+	hsow = show
+	sho = show
+	coommit = commit
+	comit = commit
+	statsh = stash
+	branchs = branch
 [init]
 	defaultBranch = master
 [push]

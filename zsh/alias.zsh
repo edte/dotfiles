@@ -15,9 +15,24 @@ alias clera=clear
 alias cear=clear
 alias ear=clear
 alias pdw=pwd
+alias pwdc=pwd
 alias lear=clear
 alias clar=clear
 alias cler=clear
+alias slc=clear
+alias lsc=clear
+alias ler=clear
+alias earl=clear
+alias lcear=clear
+alias cleear=clear
+alias clearg=clear
+alias cloear=clear
+alias cls=clear
+alias clc=clear
+alias cclear=clear
+alias pd=pwd
+alias pw=pwd
+alias wd=pwd
 alias l=lsd
 alias ls=lsd
 alias ll="ls -l"
@@ -37,6 +52,10 @@ alias rg="rg -i -z"
 alias grep="rg"
 alias tf='tail -f '
 alias cloc='scc'
+alias clo=cloc
+alias clco=cloc
+alias lcoc=cloc
+alias lco=cloc
 # 以下工具当前环境未安装，按需恢复
 # alias log='tspin'
 # alias du=dust
@@ -171,6 +190,20 @@ gd() {
     return "$render_status"
 }
 alias gpl="git pull"
+alias sg=gs
+alias dg=gd
+alias gsgd='gs && gd'
+alias sgd='gs && gd'
+alias gpom='git pull origin master'
+alias gdc='git diff --check'
+alias gcom='git checkout master'
+alias gaa='git add .'
+alias ..='cd ..'
+alias gta='go test ./...'
+alias gvet='go vet ./...'
+alias gbld='go build ./...'
+alias gtr='go test -race ./...'
+alias gjce='go get -u git.code.oa.com/tme_wns/jce2go'
 alias gps="git push"
 alias merge='git mergetool'
 
@@ -198,6 +231,8 @@ alias p="printenv | fzf --multi | pbcopy"
 alias quit='exit'
 
 alias codex="codex --dangerously-bypass-approvals-and-sandbox --no-alt-screen"
+alias codx=codex
+alias cxr="codex resume"
 alias codex-internal="codex-internal --dangerously-bypass-approvals-and-sandbox"
 alias agy="agy --dangerously-skip-permissions"
 

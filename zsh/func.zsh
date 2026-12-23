@@ -208,6 +208,20 @@ gm() {
     git push
 }
 
+gi() {
+    if (( $# == 0 )); then
+        git
+        return
+    fi
+    local sub="${1#t}"
+    shift
+    git "$sub" "$@"
+}
+
+gti() {
+    git "$@"
+}
+
 gw() {
     local files=()
     local entry path_entry
