@@ -1,6 +1,6 @@
 #!/bin/zsh
 
-# 开启 ZSH 自带的自动补全：
+# 切换目录时自动压入目录栈（配合 dirs / cd - 使用）：
 setopt AUTO_PUSHD
 
 # export DYLD_LIBRARY_PATH="$(brew --prefix)/lib:$DYLD_LIBRARY_PATH"

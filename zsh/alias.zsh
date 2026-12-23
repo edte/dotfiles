@@ -231,7 +231,14 @@ alias tailf="tail -f"
 # brew install --HEAD universal-ctags
 alias ctags="/opt/homebrew/bin/ctags --recurse=yes"
 
-alias cs='cd $(git rev-parse --show-toplevel)'
+cs() {
+    local root
+    root=$(git rev-parse --show-toplevel 2>/dev/null) || {
+        echo "Not a git repo"
+        return 1
+    }
+    cd "$root"
+}
 # alias pip=pipx
 
 # benchmark

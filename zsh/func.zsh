@@ -55,18 +55,18 @@ function update_squirrel() {
         sudo installer -pkg "${tmpdir}/Squirrel.pkg" -target /
     else
         echo "update_squirrel: 下载或解压 ${artifact_name} 失败"
-        rm -rf "${tmpdir}"
+        trash "${tmpdir}"
         return 1
     fi
 
-    rm -rf "${tmpdir}"
+    trash "${tmpdir}"
 }
 
 function update() {
     local tmp
     tmp=$(pwd)
     cd ~ || return 1
-    mv gongfeng-copilot-vim-latest.tar.gz gongfeng-copilot-vim-latest.tar.gz.bk
+    [[ -f gongfeng-copilot-vim-latest.tar.gz ]] && mv gongfeng-copilot-vim-latest.tar.gz gongfeng-copilot-vim-latest.tar.gz.bk
     wget https://mirrors.tencent.com/repository/generic/gongfeng-copilot/vim/gongfeng-copilot-vim-latest.tar.gz || { cd "$tmp"; return 1; }
     tar -xzvf gongfeng-copilot-vim-latest.tar.gz || { cd "$tmp"; return 1; }
     cp -r vim/ copilot || { cd "$tmp"; return 1; }
@@ -80,7 +80,7 @@ function update() {
     tar xzf nvim-macos-arm64.tar.gz || { cd "$tmp"; return 1; }
 
     update_squirrel
-    bash <(curl -fsSL https://raw.githubusercontent.com/atuinsh/atuin/main/install.sh)
+    bash <(curl -fsSL https://raw.githubusercontent.com/atuinsh/atuin/main/install.sh) || { cd "$tmp"; return 1; }
     zinit self-update
     zinit update --parallel
     brew update
@@ -135,6 +135,8 @@ function difffile() {
 function _history_substring_search_config() {
     bindkey '^[[A' history-substring-search-up
     bindkey '^[[B' history-substring-search-down
+    [[ -n "${terminfo[kcuu1]-}" ]] && bindkey "$terminfo[kcuu1]" history-substring-search-up
+    [[ -n "${terminfo[kcud1]-}" ]] && bindkey "$terminfo[kcud1]" history-substring-search-down
 }
 
 # 光标改为线格式
@@ -195,7 +197,8 @@ line() {
 }
 
 zlog() {
-    rm -rf ~/test/tmp.log
+    mkdir -p ~/test
+    [[ -e ~/test/tmp.log ]] && trash ~/test/tmp.log
     unzip -p "$1" >~/test/tmp.log && nvim ~/test/tmp.log
 }
 
