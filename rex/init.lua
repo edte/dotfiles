@@ -295,3 +295,11 @@ rex.bind("search/d", "client.scroll.pages", { count = 0.5 })
 rex.bind("search/u", "client.scroll.pages", { count = -0.5 })
 rex.bind("search/n", "client.find.next")
 rex.bind("search/p", "client.find.previous")
+
+-- ============================================================================
+-- Custom Lua block plugin demo (Rex 1.1.0-preview)
+-- ============================================================================
+rex.plugin{
+  name   = "demo",
+  module = "demo_block",
+}

@@ -2,7 +2,7 @@
 #@/db_name	moran_fixed_simp
 #@/db_type	tabledb
 #@/rime_version	1.17.0
-#@/tick	9437
+#@/tick	9493
 】	;b	5
 （	;e	1
 ”	;g	1
@@ -29,7 +29,7 @@
 不是	b	22
 吧	b	212
 吧	ba	22
-把	ba	49
+把	ba	50
 爸	baf	1
 不必	bb	1
 表	bc	1
@@ -95,7 +95,7 @@
 变更	bmgg	1
 变高	bmgk	1
 变化	bmhw	2
-变成	bmig	10
+变成	bmig	11
 边界	bmjx	2
 变量	bmld	1
 遍历	bmli	1
@@ -109,12 +109,13 @@
 遍	bmz	1
 波点	bodm	8
 波动	bods	1
+博客	boke	1
 博士	boui	1
 并且	bq	6
 不是	bs	42
 不是办法	bsbf	1
 不三不四	bsbs	1
-不	bu	48
+不	bu	49
 补	bu	16
 不安	buan	2
 不错	buco	1
@@ -160,7 +161,7 @@
 部署	buuu	26
 步	buv	1
 补妆	buvd	1
-不只	buvi	18
+不只	buvi	19
 布置	buvi	3
 捕捉	buvo	1
 不准	buvp	1
@@ -241,9 +242,9 @@
 测试环境	cuhj	1
 催	cv	1
 大	d	16
-的	d	924
-打	da	56
-大	daa	1
+的	d	927
+打	da	57
+大	daa	2
 大笔	dabi	1
 大步	dabu	2
 打点	dadm	1
@@ -264,7 +265,7 @@
 大图	datu	1
 大政	davg	1
 大小	daxc	1
-打字	dazi	4
+打字	dazi	5
 都	db	97
 兜底	dbdi	25
 都改	dbgl	4
@@ -280,7 +281,7 @@
 都要	dbyk	3
 抖音	dbyn	1
 都用	dbys	1
-都在	dbzl	2
+都在	dbzl	3
 掉	dc	3
 调	dc	7
 掉	dcf	1
@@ -321,7 +322,7 @@
 单子	djz	2
 单子	djzi	4
 单字	djzi	6
-到	dk	30
+到	dk	31
 倒闭	dkbi	1
 导	dkc	1
 到点	dkdm	1
@@ -374,7 +375,7 @@
 动	dsl	1
 懂了	dsle	2
 动态	dstl	1
-东西	dsxi	3
+东西	dsxi	4
 但是	du	10
 读	du	9
 度	dug	1
@@ -387,7 +388,7 @@
 对齐	dvqi	1
 对下	dvxw	1
 对弈	dvyi	1
-对应	dvyy	1
+对应	dvyy	2
 东西	dx	1
 迭代	dxdl	1
 定	dy	3
@@ -451,7 +452,7 @@
 放松	fhss	1
 方式	fhui	8
 访问	fhwf	1
-方向	fhxd	1
+方向	fhxd	2
 放在	fhzl	5
 非常	fi	1
 翻倍	fjbz	2
@@ -539,7 +540,7 @@
 干嘛	gjma	4
 干啥	gjua	9
 肝肾	gjuf	1
-搞	gk	8
+搞	gk	10
 高	gk	2
 高峰	gkfg	1
 高科技	gkj	1
@@ -580,14 +581,14 @@
 管理	grli	4
 管	grv	1
 管制	grvi	1
-关心	grxn	2
+关心	grxn	3
 公	gs	2
 公共	gsgs	1
 工行	gshh	1
 工具	gsju	1
 公里	gsli	1
 告诉你	gsn	1
-功能	gsng	23
+功能	gsng	24
 公司	gssi	12
 公众	gsvs	1
 共享	gsxd	4
@@ -637,7 +638,7 @@
 合适	heui	1
 合作	hezo	1
 很	hf	14
-很多	hfdo	25
+很多	hfdo	26
 很高	hfgk	1
 很怪	hfgy	4
 很好	hfhk	3
@@ -679,7 +680,7 @@
 还会	hlhv	2
 海军	hljp	1
 还没	hlmz	10
-还能	hlng	2
+还能	hlng	3
 还是	hlui	52
 互联网	hlw	1
 还行	hlxy	3
@@ -687,7 +688,7 @@
 还要	hlyk	2
 还用	hlys	1
 孩子	hlzi	1
-还在	hlzl	7
+还在	hlzl	8
 号码包	hmb	1
 活	ho	1
 活动	hods	1
@@ -749,7 +750,7 @@
 插	iaf	1
 插件	iajm	8
 差距	iaju	1
-插入	iaru	2
+插入	iaru	3
 抽	ib	7
 丑	iba	2
 床	id	2
@@ -810,7 +811,7 @@
 冲茶	isia	2
 重建	isjm	1
 重码	isma	15
-重启	isqi	2
+重启	isqi	3
 重塑	issu	2
 冲突	istu	5
 重置	isvi	1
@@ -876,6 +877,7 @@
 见	jme	2
 简化	jmhw	1
 检查	jmia	2
+坚持	jmii	1
 键	jmj	8
 建立	jmli	2
 简码	jmma	7
@@ -957,7 +959,7 @@
 竞逐	jyvu	2
 加一下	jyx	1
 可以	k	61
-看	k	94
+看	k	96
 卡	ka	2
 卡住	kavu	1
 口	kb	1
@@ -1016,7 +1018,7 @@
 块	kyt	1
 快书	kyuu	1
 快意	kyyi	1
-了	l	532
+了	l	539
 拉	la	36
 垃圾	laji	3
 拉胯	lakw	1
@@ -1054,8 +1056,8 @@
 拦截	ljjx	6
 栏	ljm	5
 懒人	ljrf	14
-老	lk	25
-老板	lkbj	9
+老	lk	26
+老板	lkbj	11
 老登	lkdg	1
 捞	lkf	5
 老气	lkqi	1
@@ -1160,7 +1162,7 @@
 明显	myxm	5
 名字	myzi	10
 每	mz	21
-没	mz	84
+没	mz	85
 没变	mzbm	1
 每次	mzci	11
 没到	mzdk	1
@@ -1281,7 +1283,7 @@
 频控	pnks	13
 频率	pnlv	3
 品题	pnti	1
-拼音	pnyn	1
+拼音	pnyn	3
 普通	pt	1
 普通	puts	39
 屏	py	2
@@ -1294,7 +1296,7 @@
 平时	pyui	5
 配	pz	2
 配置	pzvi	71
-去	q	13
+去	q	15
 悄悄	qcqc	1
 强	qd	44
 强调	qddc	1
@@ -1353,9 +1355,9 @@
 去重	quis	6
 区	quk	4
 取舍	quue	1
-取消	quxc	3
+取消	quxc	4
 切	qx	51
-切换	qxhr	14
+切换	qxhr	15
 切回	qxhv	4
 惬怀	qxhy	2
 请	qy	1
@@ -1383,7 +1385,7 @@
 让你	rhni	3
 日	ri	1
 日志	rivi	32
-然后	rjhb	91
+然后	rjhb	93
 软链接	rlj	1
 弱智	rovi	2
 仍然	rr	1
@@ -1446,7 +1448,7 @@
 替	tio	1
 体	tir	2
 提升	tiug	1
-提示	tiui	7
+提示	tiui	9
 体系	tixi	2
 体验	tiyj	3
 弹	tj	2
@@ -1483,7 +1485,7 @@
 通话	tshw	1
 统计	tsji	5
 痛苦	tsku	1
-同事	tsui	9
+同事	tsui	10
 同时	tsui	8
 通知	tsvi	1
 通用	tsys	4
@@ -1502,13 +1504,13 @@
 挺多	tydo	1
 统一大业	tydy	1
 听歌	tyge	1
-挺好	tyhk	1
+挺好	tyhk	2
 停	tyr	1
 听说	tyuo	1
-停止	tyvi	1
+停止	tyvi	2
 啥	u	24
 是	u	512
-啥	ua	144
+啥	ua	145
 沙坝	uaba	3
 傻逼	uabi	10
 沙	uad	1
@@ -1575,7 +1577,7 @@
 上下	uhxw	10
 上游	uhyb	4
 商业	uhye	1
-事	ui	12
+事	ui	13
 时常	ui	6
 试	ui	1
 是吧	uiba	4
@@ -1585,7 +1587,7 @@
 拾	uif	1
 是否	uifb	6
 试过	uigo	1
-时候	uihb	31
+时候	uihb	32
 适合	uihe	3
 实话	uihw	5
 时长	uiih	2
@@ -1609,9 +1611,9 @@
 删	uj	26
 山	uj	4
 神经病	ujb	1
-删掉	ujdc	11
+删掉	ujdc	13
 删除	ujiu	6
-少	uk	9
+少	uk	10
 劭	ukl	1
 说	uo	36
 说错	uoco	2
@@ -1644,7 +1646,7 @@
 刷	uw	2
 刷新	uwxn	1
 上下文	uxw	3
-这	v	41
+这	v	42
 这个	v	65
 周末	vbmo	1
 知道	vd	19
@@ -1652,10 +1654,10 @@
 找到了	vdl	1
 知道了	vdl	3
 状态	vdtl	8
-着	ve	10
+着	ve	11
 这次	veci	7
 这个	veg	10
-这个	vege	285
+这个	vege	286
 这里	vel	1
 这两	veld	12
 这里	veli	15
@@ -1667,7 +1669,7 @@
 这啥	veua	2
 这是	veui	3
 这种	vevs	32
-这些	vexx	32
+这些	vexx	33
 这样	veyh	33
 真	vf	5
 针对	vfdv	2
@@ -1703,7 +1705,7 @@
 章节	vhjx	1
 只	vi	40
 制	vid	1
-知道	vidk	55
+知道	vidk	56
 纸袋	vidl	3
 制度	vidu	2
 只对	vidv	1
@@ -1746,7 +1748,7 @@
 直接	vj	14
 站	vj	3
 粘贴	vjtx	1
-展示	vjui	9
+展示	vjui	10
 战争	vjvg	1
 占用	vjys	1
 找	vk	5
@@ -1785,7 +1787,7 @@
 猪	vuq	2
 主题	vuti	2
 注释	vuui	1
-主要	vuyk	18
+主要	vuyk	19
 主宰	vuzl	1
 这种程度	vvid	1
 众志成城	vvii	1
@@ -1794,7 +1796,7 @@
 追逐	vvvu	1
 只有	vy	2
 这样	vy	2
-我	w	150
+我	w	151
 问题	w	18
 未	we	2
 问	wf	19
@@ -1837,14 +1839,14 @@
 外面	wm	1
 我们	wm	6
 我们的	wmd	3
-我	wo	297
+我	wo	300
 卧槽	wock	1
 我都	wodb	1
 我还	wohl	6
 我就	wojq	1
 我看	wokj	19
 我来	woll	1
-我们	wom	8
+我们	wom	9
 我们	womf	7
 我没	womz	1
 我是	woui	1
@@ -1878,7 +1880,7 @@
 味道	wzdk	1
 为辅	wzfu	2
 违规	wzgv	1
-维护	wzhu	6
+维护	wzhu	7
 伪	wzr	1
 葳蕤	wzrv	2
 为啥	wzua	22
@@ -1907,12 +1909,12 @@
 肖	xcx	10
 小小	xcxc	1
 消息	xcxi	50
-想	xd	28
+想	xd	29
 相比	xdbi	1
 想到	xddk	2
 香港	xdgh	1
 相关	xdgr	3
-项目	xdmu	5
+项目	xdmu	6
 想起	xdqi	1
 像	xdr	6
 相似	xdsi	2
@@ -1944,9 +1946,9 @@
 现有	xmyb	7
 先用	xmys	2
 仙子	xmzi	1
-现在	xmzl	150
+现在	xmzl	152
 信	xn	17
-新	xn	18
+新	xn	20
 心	xnd	1
 信号	xnhk	8
 新出	xniu	1
@@ -1978,7 +1980,7 @@
 续传	xuir	1
 虚拟	xuni	2
 显示器	xuq	2
-需求	xuqq	7
+需求	xuqq	8
 行驶证	xuv	1
 需要	xuyk	54
 下	xw	28
@@ -2013,7 +2015,7 @@
 醒	xyy	2
 现在	xz	6
 应该	y	24
-有	y	164
+有	y	165
 亚	ya	1
 一般	yb	4
 又	yb	30
@@ -2101,7 +2103,7 @@
 一些	yixx	9
 已有	yiyb	2
 一样	yiyh	20
-意义	yiyi	2
+意义	yiyi	3
 一眼	yiyj	1
 眼	yj	1
 验	yj	1
@@ -2199,7 +2201,7 @@
 自动	zd	2
 自定义	zdy	1
 则	ze	1
-怎么	zfme	106
+怎么	zfme	107
 怎样	zfyh	8
 增大	zgda	2
 增多	zgdo	1
@@ -2236,7 +2238,7 @@
 怎么	zm	34
 子目录	zml	1
 怎么做	zmz	1
-做	zo	5
+做	zo	6
 左边	zobm	4
 坐垫	zodm	1
 做成	zoig	1
