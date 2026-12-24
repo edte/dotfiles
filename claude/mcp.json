@@ -17,6 +17,13 @@
                 "ALLOW_SHELL_COMMANDS": "true",
                 "NVIM_SOCKET_PATH": "/tmp/nvim"
             }
+        },
+        "cra": {
+            "command": "/Applications/Cra.app/Contents/MacOS/Cra",
+            "args": [
+                "--mcp",
+                "/Users/edte/Library/Application Support/Cra/mcp.sock"
+            ]
         }
     }
 }

@@ -413,3 +413,7 @@ global = "terminal"
 
 [shell_environment_policy.set]
 NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "091a81603ff202a16ed56557709bf42d97caf8f0dd2e07ae9e26d7c014d71035"
+
+[mcp_servers.cra]
+command = "/Applications/Cra.app/Contents/MacOS/Cra"
+args = ["--mcp", "/Users/edte/Library/Application Support/Cra/mcp.sock"]
