@@ -82,6 +82,18 @@ sync-rime: userdb
 		git add -- .; \
 		git commit -m "chore(rime): sync $$(date '+%Y-%m-%d %H:%M')" -- .; \
 	fi; \
+	if ! git rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1; then \
+		exit 0; \
+	fi; \
+	git fetch --quiet; \
+	behind="$$(git rev-list --count 'HEAD..@{u}')"; \
+	if [ "$$behind" -gt 0 ]; then \
+		if ! git rebase '@{u}'; then \
+			git rebase --abort >/dev/null 2>&1 || true; \
+			echo "sync-rime failed: could not rebase onto upstream" >&2; \
+			exit 1; \
+		fi; \
+	fi; \
 	ahead="$$(git rev-list --count '@{u}..HEAD')"; \
 	if [ "$$ahead" -gt 0 ]; then \
 		git push; \

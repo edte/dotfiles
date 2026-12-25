@@ -116,12 +116,13 @@ def analyze(events, code_to_words, word_to_codes):
     clears = [e for e in events if e.get("e") == "clear"]
     bs_events = [e for e in events if e.get("e") == "bs"]
     raw_switches = [e for e in events if e.get("e") == "switch"]
-    # Filter legacy app_options init sync switches (by=other, dur<=50ms).
-    switches = [
-        e for e in raw_switches
-        if not (e.get("by") == "other" and e.get("dur", 0) <= INIT_SWITCH_MAX_MS)
-    ]
-    ignored_init_switches = len(raw_switches) - len(switches)
+    # Separate system/app_options sync switches (by=other) from active key switches.
+    switches = [e for e in raw_switches if e.get("by", "other") != "other"]
+    ignored_init_switches = sum(
+        1 for e in raw_switches
+        if e.get("by", "other") == "other" and e.get("dur", 0) <= INIT_SWITCH_MAX_MS
+    )
+    ignored_mid_switches = len(raw_switches) - len(switches) - ignored_init_switches
 
     total_commits = len(commits)
     total_chars = sum(len(e.get("text", "")) for e in commits)
@@ -197,12 +198,38 @@ def analyze(events, code_to_words, word_to_codes):
             if prev_text:
                 regret_words[(prev_text, prev_code)] += 1
 
-    # Mode switching
-    sw_to_en = [e for e in switches if e.get("to") == "en"]
-    sw_to_zh = [e for e in switches if e.get("to") == "zh"]
+    # Mode switching (active key switches only; track recoveries from by=other separately)
+    last_raw_en_by_sid = {}
+    sw_to_en = []
+    sw_to_zh = []
+    empty_en = []
+    en_durs = []
+    sync_recover_to_zh = 0
+    for e in raw_switches:
+        sid = e.get("sid")
+        to = e.get("to")
+        by = e.get("by", "other")
+        if by == "other":
+            if to == "en":
+                last_raw_en_by_sid[sid] = "other"
+            elif to == "zh":
+                last_raw_en_by_sid.pop(sid, None)
+            continue
+        if to == "en":
+            last_raw_en_by_sid[sid] = by
+            sw_to_en.append(e)
+        elif to == "zh":
+            prev_en_by = last_raw_en_by_sid.get(sid)
+            last_raw_en_by_sid.pop(sid, None)
+            if prev_en_by == "other":
+                sync_recover_to_zh += 1
+                continue
+            sw_to_zh.append(e)
+            if e.get("en_keys", 0) == 0:
+                empty_en.append(e)
+            if e.get("dur", 0) >= 0:
+                en_durs.append(e.get("dur", 0))
     sw_by = collections.Counter(e.get("by", "other") for e in switches)
-    empty_en = [e for e in sw_to_zh if e.get("en_keys", 0) == 0]
-    en_durs = [e.get("dur", 0) for e in sw_to_zh if e.get("dur", 0) >= 0]
     avg_en_s = (sum(en_durs) / len(en_durs) / 1000.0) if en_durs else 0.0
     sw_cleared = sum(1 for e in switches if e.get("cleared"))
 
@@ -329,6 +356,8 @@ def analyze(events, code_to_words, word_to_codes):
         "regret_words": regret_words.most_common(10),
         "sw_total": len(switches),
         "ignored_init_switches": ignored_init_switches,
+        "ignored_mid_switches": ignored_mid_switches,
+        "sync_recover_to_zh": sync_recover_to_zh,
         "sw_to_en": len(sw_to_en),
         "sw_to_zh": len(sw_to_zh),
         "sw_by": sw_by,
@@ -383,8 +412,14 @@ def render_report(stats, label):
     lines.append("")
     lines.append("【3. 中英文切换】")
     empty_rate = (stats["empty_en"] / stats["sw_to_zh"] * 100) if stats["sw_to_zh"] else 0.0
-    init_note = f", 已过滤初始化同步 {stats['ignored_init_switches']} 次" if stats["ignored_init_switches"] else ""
-    lines.append(f"  总切换: {stats['sw_total']} 次 (中→英 {stats['sw_to_en']} / 英→中 {stats['sw_to_zh']}{init_note})")
+    note_parts = []
+    if stats["ignored_init_switches"]:
+        note_parts.append(f"初始化 {stats['ignored_init_switches']}")
+    if stats["ignored_mid_switches"]:
+        note_parts.append(f"状态同步 {stats['ignored_mid_switches']}")
+    extra = f", 已过滤: {' / '.join(note_parts)}" if note_parts else ""
+    recover = f" / 同步后手切回 {stats['sync_recover_to_zh']}" if stats["sync_recover_to_zh"] else ""
+    lines.append(f"  主动切换: {stats['sw_total']} 次 (中→英 {stats['sw_to_en']} / 英→中 {stats['sw_to_zh']}{recover}{extra})")
     lines.append(f"  触发键: {dict(stats['sw_by'])}")
     lines.append(f"  空切(进英文没敲键就回中文): {stats['empty_en']} 次 ({empty_rate:.1f}%)")
     lines.append(f"  英文段平均停留: {stats['avg_en_s']:.1f} 秒 | 3s内连续抖动切换: {stats['flaps']} 次 | 切换时清框: {stats['sw_cleared']} 次")
