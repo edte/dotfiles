@@ -271,7 +271,7 @@ def analyze(events, code_to_words, word_to_codes):
         last_sw_by_sid[session_key] = e
 
     # Missed shorter codes (from live commits)
-    missed = collections.defaultdict(lambda: [0, 0])  # (w, used_c, best_c) -> [cnt, saved]
+    missed = collections.defaultdict(lambda: [0, 0])  # (w, used_c, best_label) -> [cnt, saved]
     total_saved = 0
     for e in commits:
         w = e.get("text", "")
@@ -281,14 +281,16 @@ def analyze(events, code_to_words, word_to_codes):
         cur_ak, _, _ = actual_keys_for_entry(w, c, code_to_words)
         best_ak = cur_ak
         best_c = c
+        best_r = 1
         for sc in word_to_codes.get(w, []):
             if sc.startswith(";"):
                 continue
-            sk, _, _ = actual_keys_for_entry(w, sc, code_to_words)
+            sk, sr, _ = actual_keys_for_entry(w, sc, code_to_words)
             if sk < best_ak or (sk == best_ak and len(sc) < len(best_c)):
-                best_ak, best_c = sk, sc
+                best_ak, best_c, best_r = sk, sc, sr
         if best_ak < cur_ak:
-            key = (w, c, best_c)
+            best_label = best_c if best_r <= 1 else f"{best_c}{best_r}"
+            key = (w, c, best_label)
             missed[key][0] += 1
             missed[key][1] += cur_ak - best_ak
             total_saved += cur_ak - best_ak

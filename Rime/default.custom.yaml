@@ -17,7 +17,7 @@ patch:
   ascii_composer:
     good_old_caps_lock: true
     switch_key:
-      Shift_L: clear
+      Shift_L: noop
       Shift_R: noop
       Control_L: noop
       Control_R: noop

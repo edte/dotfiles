@@ -431,6 +431,12 @@ function M.init(env)
             return
         end
         local sel = env.last_select_key or "auto"
+        local idx = env.last_sel_idx or 0
+        if sel == ";" then
+            idx = (env.last_page or 0) * (env.page_size or 8) + 1
+        elseif sel:match("^[1-9]$") then
+            idx = (env.last_page or 0) * (env.page_size or 8) + (tonumber(sel) - 1)
+        end
         local dur = env.compose_start_ms and (t - env.compose_start_ms) or 0
         local code = env.last_code or ""
         push_event(env, {
@@ -441,7 +447,7 @@ function M.init(env)
             bs = env.compose_bs,
             dur = dur,
             sel = sel,
-            idx = env.last_sel_idx,
+            idx = idx,
             pages = env.page_turns,
         })
         -- Only word/char commits (with alphabetic code) participate in regret tracking.
@@ -557,7 +563,7 @@ function M.func(key, env)
 
     if code == KEY_ESCAPE then
         bump_func_key(is_ascii, "esc")
-        if not is_ascii then
+        if not is_ascii and ctx:get_option("vim_mode") then
             set_pending_switch(env, "esc", composing)
         end
         if composing then

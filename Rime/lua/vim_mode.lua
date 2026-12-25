@@ -7,10 +7,9 @@ local function vim_mode(key, env)
 
     local context = env.engine.context
 
-    -- Esc keycode = 65307
+    -- Esc keycode = 65307 (only switch to ASCII in vim_mode apps such as terminals)
     if key.keycode == 65307 then
-        local is_ascii = context:get_option("ascii_mode")
-        if not is_ascii then
+        if context:get_option("vim_mode") and not context:get_option("ascii_mode") then
             context:set_option("ascii_mode", true)
         end
         return 2
