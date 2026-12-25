@@ -12,9 +12,6 @@ service_tier = "default"
 [projects."/Users/edte/go/src/push/push-manage-console"]
 trust_level = "trusted"
 
-[projects."/Users/edte/.local/share/nvim/lazy/git-messenger.vim"]
-trust_level = "trusted"
-
 [projects."/Users/edte/.local/share/nvim/lazy/git-blame.nvim"]
 trust_level = "trusted"
 
@@ -39,9 +36,6 @@ trust_level = "trusted"
 [projects."/Users/edte/go/src/push/push-dispatch-service"]
 trust_level = "trusted"
 
-[projects."/Users/edte/go/src/push/record/push-record-service"]
-trust_level = "trusted"
-
 [projects."/Users/edte/go/src/test/claudekit-skills"]
 trust_level = "trusted"
 
@@ -57,16 +51,10 @@ trust_level = "trusted"
 [projects."/Users/edte/Desktop"]
 trust_level = "trusted"
 
-[projects."/Users/edte/go/src/push/dashboard/push-dashboard-sync"]
-trust_level = "trusted"
-
 [projects."/Users/edte/go/src/push/push-huawei-recommend"]
 trust_level = "trusted"
 
 [projects."/Users/edte/go/src/wns_project"]
-trust_level = "trusted"
-
-[projects."/Users/edte/go/src/push/flow/push-feedback"]
 trust_level = "trusted"
 
 [projects."/Users/edte/code/jce-lsp"]
@@ -87,52 +75,16 @@ trust_level = "trusted"
 [projects."/Users/edte/go/src/push/push-engine-service"]
 trust_level = "trusted"
 
-[projects."/Users/edte/Desktop/workspace"]
-trust_level = "trusted"
-
-[projects."/Users/edte/go/src/push/ratelimit/push-ratelimit-service"]
-trust_level = "trusted"
-
-[projects."/Users/edte/go/src/push/device/push-device"]
-trust_level = "trusted"
-
 [projects."/Users/edte/go/src/wns_project/jce/push"]
 trust_level = "trusted"
 
 [projects."/Users/edte/go/src/push/push-gateway"]
 trust_level = "trusted"
 
-[projects."/Users/edte/go/src/push/logic/push-logic"]
-trust_level = "trusted"
-
-[projects."/Users/edte/go/src/push/offline/push-apns"]
-trust_level = "trusted"
-
-[projects."/Users/edte/go/src/push/push-dynamic-island-dispatch"]
-trust_level = "trusted"
-
-[projects."/Users/edte/go/src/push/push-dynamic-island-gateway"]
-trust_level = "trusted"
-
 [projects."/Users/edte/go/src/push/push-island-device"]
 trust_level = "trusted"
 
-[projects."/Users/edte/go/src/push/tpush/tpush-server"]
-trust_level = "trusted"
-
-[projects."/Users/edte/go/src/push/device/push-online"]
-trust_level = "trusted"
-
-[projects."/Users/edte/go/src/push/offline/push-harmony"]
-trust_level = "trusted"
-
-[projects."/Users/edte/go/src/push/bill/push-bill-consumer"]
-trust_level = "trusted"
-
 [projects."/Users/edte/.codex"]
-trust_level = "trusted"
-
-[projects."/Users/edte/go/src/push/offline/push-and"]
 trust_level = "trusted"
 
 [projects."/Users/edte/go/src/push/push-cmd-service"]
@@ -145,12 +97,6 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/Users/edte/go/src/push/push-strategy-service"]
-trust_level = "trusted"
-
-[projects."/Users/edte/go/src/push/bill/push-bill-producer"]
-trust_level = "trusted"
-
-[projects."/Users/edte/go/src/push/flow/push-monitor"]
 trust_level = "trusted"
 
 [projects."/Users/edte/go/src/push/push-island-gateway"]
@@ -175,9 +121,6 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/Users/edte/go/src/push/push-prefetch-service"]
-trust_level = "trusted"
-
-[projects."/Users/edte/go/src/push/task/push-task-scheduler"]
 trust_level = "trusted"
 
 [projects."/Users/edte/go/src/push/test/git.tet"]
@@ -213,9 +156,6 @@ trust_level = "trusted"
 [projects."/Users/edte/go/src/jce/kg_jce"]
 trust_level = "trusted"
 
-[projects."/Users/edte/go/src/push/flow/push-status"]
-trust_level = "trusted"
-
 [projects."/Users/edte/go/src/push/push-logic"]
 trust_level = "trusted"
 
@@ -223,9 +163,6 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/Users/edte/go/src/push/push-harmony"]
-trust_level = "trusted"
-
-[projects."/Users/edte/go/src/push/push-scene-service"]
 trust_level = "trusted"
 
 [projects."/Users/edte/go/src/push/push-operation-callback"]
@@ -263,6 +200,7 @@ trust_level = "trusted"
 
 [projects."/Users/edte/.local/share/nvim/site/pack/core/opt/nvim-treesitter-textobjects"]
 trust_level = "trusted"
+
 [projects."/Users/edte/go/src/push/push-task-scheduler"]
 trust_level = "trusted"
 
