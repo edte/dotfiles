@@ -8,17 +8,21 @@ LAUNCH_AGENT_LABEL := com.edte.rime-userdb-backup
 LAUNCH_AGENT_SRC := launchd/$(LAUNCH_AGENT_LABEL).plist
 LAUNCH_AGENT_DST := $(HOME)/Library/LaunchAgents/$(LAUNCH_AGENT_LABEL).plist
 INPUT_ANALYZE_DIR := $(HOME)/code/input-analyze
+INPUT_ANALYZE_REPO := https://github.com/edte/input-analyze.git
 INPUT_ANALYZE_LABEL := com.edte.input-analyze-sync
 INPUT_ANALYZE_SRC := launchd/$(INPUT_ANALYZE_LABEL).plist
 INPUT_ANALYZE_DST := $(HOME)/Library/LaunchAgents/$(INPUT_ANALYZE_LABEL).plist
 
-.PHONY: all bootstrap userdb restore-userdb install-userdb-timer uninstall-userdb-timer sync sync-rime sync-input-analyze install-input-analyze-timer uninstall-input-analyze-timer
+.PHONY: all bootstrap userdb restore-userdb install-userdb-timer uninstall-userdb-timer sync sync-rime sync-input-analyze setup-input-analyze install-input-analyze-timer uninstall-input-analyze-timer
 
 bootstrap: all restore-userdb
 
 all:
-	mkdir -p $(RIME_HOME)
-	stow . -t $(RIME_HOME)
+	mkdir -p "$(RIME_HOME)"
+	stow . -t "$(RIME_HOME)"
+	$(MAKE) setup-input-analyze
+	$(MAKE) install-input-analyze-timer
+	@if [ -x "$(SQUIRREL)" ]; then "$(SQUIRREL)" --reload || true; fi
 
 
 userdb:
@@ -102,9 +106,21 @@ sync-rime: userdb
 sync-input-analyze:
 	sh "$(INPUT_ANALYZE_DIR)/sync.sh"
 
+setup-input-analyze:
+	@set -e; \
+	if [ -d "$(INPUT_ANALYZE_DIR)/.git" ]; then \
+		echo "input-analyze already exists at $(INPUT_ANALYZE_DIR), skipping clone"; \
+	elif [ -e "$(INPUT_ANALYZE_DIR)" ]; then \
+		echo "error: $(INPUT_ANALYZE_DIR) exists but is not a git repository" >&2; \
+		exit 1; \
+	else \
+		mkdir -p "$(dir $(INPUT_ANALYZE_DIR))"; \
+		git clone "$(INPUT_ANALYZE_REPO)" "$(INPUT_ANALYZE_DIR)"; \
+	fi
+
 install-input-analyze-timer:
 	@set -e; \
-	mkdir -p "$(HOME)/Library/LaunchAgents"; \
+	mkdir -p "$(HOME)/Library/LaunchAgents" "$(HOME)/Library/Logs"; \
 	tmp_plist="$$(mktemp)"; \
 	trap 'rm -f "$$tmp_plist"' EXIT; \
 	sed "s|/Users/edte|$(HOME)|g" "$(INPUT_ANALYZE_SRC)" > "$$tmp_plist"; \
