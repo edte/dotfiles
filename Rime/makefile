@@ -1,4 +1,4 @@
-RIME_HOME := /Users/edte/Library/Rime
+RIME_HOME := $(HOME)/Library/Rime
 REPO_DIR := $(CURDIR)
 SQUIRREL := /Library/Input Methods/Squirrel.app/Contents/MacOS/Squirrel
 RIME_DICT_MANAGER := /Library/Input Methods/Squirrel.app/Contents/MacOS/rime_dict_manager
@@ -7,7 +7,7 @@ FIXED_USER_DICT := moran_fixed_simp.txt
 LAUNCH_AGENT_LABEL := com.edte.rime-userdb-backup
 LAUNCH_AGENT_SRC := launchd/$(LAUNCH_AGENT_LABEL).plist
 LAUNCH_AGENT_DST := $(HOME)/Library/LaunchAgents/$(LAUNCH_AGENT_LABEL).plist
-INPUT_ANALYZE_DIR := /Users/edte/code/input-analyze
+INPUT_ANALYZE_DIR := $(HOME)/code/input-analyze
 INPUT_ANALYZE_LABEL := com.edte.input-analyze-sync
 INPUT_ANALYZE_SRC := launchd/$(INPUT_ANALYZE_LABEL).plist
 INPUT_ANALYZE_DST := $(HOME)/Library/LaunchAgents/$(INPUT_ANALYZE_LABEL).plist
@@ -105,10 +105,13 @@ sync-input-analyze:
 install-input-analyze-timer:
 	@set -e; \
 	mkdir -p "$(HOME)/Library/LaunchAgents"; \
-	plutil -lint "$(INPUT_ANALYZE_SRC)" >/dev/null; \
+	tmp_plist="$$(mktemp)"; \
+	trap 'rm -f "$$tmp_plist"' EXIT; \
+	sed "s|/Users/edte|$(HOME)|g" "$(INPUT_ANALYZE_SRC)" > "$$tmp_plist"; \
+	plutil -lint "$$tmp_plist" >/dev/null; \
 	launchctl bootout "gui/$$(id -u)/$(INPUT_ANALYZE_LABEL)" 2>/dev/null || true; \
 	launchctl bootout "gui/$$(id -u)" "$(INPUT_ANALYZE_DST)" 2>/dev/null || true; \
-	install -m 644 "$(INPUT_ANALYZE_SRC)" "$(INPUT_ANALYZE_DST)"; \
+	install -m 644 "$$tmp_plist" "$(INPUT_ANALYZE_DST)"; \
 	launchctl bootstrap "gui/$$(id -u)" "$(INPUT_ANALYZE_DST)"; \
 	launchctl enable "gui/$$(id -u)/$(INPUT_ANALYZE_LABEL)"; \
 	echo "installed $(INPUT_ANALYZE_LABEL)"

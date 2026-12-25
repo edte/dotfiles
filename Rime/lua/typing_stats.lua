@@ -3,7 +3,7 @@
 -- Privacy design:
 --   - Chinese composing/commits record code & committed text for shortcut/mistake tuning.
 --   - ASCII (English) mode NEVER records typed plaintext; only counts & switch/backspace events.
---   - Logs are written to the private repo: ~/code/input-analyze/data/YYYY-MM-DD.jsonl
+--   - Logs are written to the private repo: ~/code/input-analyze/data/<host>/YYYY-MM-DD.jsonl
 --
 -- Always returns kNoop (2) so normal input handling is never altered.
 
@@ -126,6 +126,31 @@ local shared_keys_en = {}
 local shared_keys_last_flush_ms = 0
 local dir_ready = false
 local next_sid = 0
+local cached_host = nil
+
+local function get_host_id()
+    if cached_host then
+        return cached_host
+    end
+    local name = nil
+    for _, cmd in ipairs({ "scutil --get LocalHostName 2>/dev/null", "hostname -s 2>/dev/null" }) do
+        local p = io.popen(cmd)
+        if p then
+            local out = p:read("*l")
+            p:close()
+            if out and #out > 0 then
+                name = out
+                break
+            end
+        end
+    end
+    name = (name or "unknown"):lower():gsub("[^%w%-_]+", "-"):gsub("^-+", ""):gsub("-+$", "")
+    if #name == 0 then
+        name = "unknown"
+    end
+    cached_host = name
+    return cached_host
+end
 
 local function get_time_ms()
     if rime_api and rime_api.get_time_ms then
@@ -310,7 +335,7 @@ local M = {}
 
 function M.init(env)
     local home = os.getenv("HOME") or ""
-    env.log_dir = home .. "/code/input-analyze/data"
+    env.log_dir = home .. "/code/input-analyze/data/" .. get_host_id()
     if not dir_ready then
         os.execute('mkdir -p "' .. env.log_dir .. '"')
         dir_ready = true

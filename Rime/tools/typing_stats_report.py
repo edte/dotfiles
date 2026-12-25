@@ -80,25 +80,46 @@ def actual_keys_for_entry(w, c, code_to_words):
     return len(c) + 1, 0, len(ws)
 
 
-def load_events(log_dir, dates):
+def _load_jsonl_runs(path, host, day):
+    day_events = []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            s = line.strip()
+            if not s:
+                continue
+            try:
+                ev = json.loads(s)
+            except json.JSONDecodeError:
+                continue
+            ev["_host"] = host
+            ev["_day"] = day
+            day_events.append(ev)
+    return sort_monotonic_runs(day_events)
+
+
+def load_events(log_dir, dates, host_filter=None):
     events = []
     if not os.path.isdir(log_dir):
         return events
-    for d in dates:
-        path = os.path.join(log_dir, f"{d}.jsonl")
-        if not os.path.exists(path):
+
+    # Collect per-host directories plus legacy flat files (data/YYYY-MM-DD.jsonl).
+    host_dirs = []
+    for entry in sorted(os.listdir(log_dir)):
+        if entry.startswith("."):
             continue
-        day_events = []
-        with open(path, encoding="utf-8") as f:
-            for line in f:
-                s = line.strip()
-                if not s:
-                    continue
-                try:
-                    day_events.append(json.loads(s))
-                except json.JSONDecodeError:
-                    continue
-        events.extend(sort_monotonic_runs(day_events))
+        p = os.path.join(log_dir, entry)
+        if os.path.isdir(p):
+            host_dirs.append((entry, p))
+
+    sources = [("legacy", log_dir)] + host_dirs
+    for host, base_dir in sources:
+        if host_filter and host != host_filter:
+            continue
+        for d in dates:
+            path = os.path.join(base_dir, f"{d}.jsonl")
+            if not os.path.exists(path):
+                continue
+            events.extend(_load_jsonl_runs(path, host, d))
     return events
 
 
@@ -139,17 +160,20 @@ def analyze(events, code_to_words, word_to_codes):
         extra = 0 if sel == "auto" else 1
         total_keys_with_sel += clen + extra + e.get("bs", 0) + e.get("pages", 0)
 
-    # Active typing speed (exclude idle gaps > 10s and monotonic counter resets)
+    # Active typing speed (exclude idle gaps > 10s, cross-host/day boundaries, and clock resets)
     active_ms = 0
     prev_t = None
+    prev_group = None
     for e in commits:
         t = e.get("t", 0)
         dur = max(0, e.get("dur", 0))
-        if prev_t is None or t < prev_t or (t - prev_t) > IDLE_GAP_MS:
+        group = (e.get("_host"), e.get("_day"))
+        if prev_t is None or group != prev_group or t < prev_t or (t - prev_t) > IDLE_GAP_MS:
             active_ms += dur
         else:
             active_ms += (t - prev_t)
         prev_t = t
+        prev_group = group
     cpm = (total_chars / (active_ms / 60000.0)) if active_ms > 0 else 0.0
 
     # Selection distribution
@@ -188,11 +212,12 @@ def analyze(events, code_to_words, word_to_codes):
         if not is_word_code(prev_code):
             continue
         regret_keys += 1
+        host = e.get("_host")
         if "prev_t" in e:
-            dedup_key = (e.get("sid"), e["prev_t"])
+            dedup_key = (host, e.get("sid"), e["prev_t"])
         else:
             approx_commit_t = round((e.get("t", 0) - e["after_ms"]) / 50.0)
-            dedup_key = (e.get("sid"), approx_commit_t, prev_text, prev_code)
+            dedup_key = (host, e.get("sid"), approx_commit_t, prev_text, prev_code)
         if dedup_key not in seen_regrets:
             seen_regrets.add(dedup_key)
             if prev_text:
@@ -206,21 +231,21 @@ def analyze(events, code_to_words, word_to_codes):
     en_durs = []
     sync_recover_to_zh = 0
     for e in raw_switches:
-        sid = e.get("sid")
+        session_key = (e.get("_host"), e.get("sid"))
         to = e.get("to")
         by = e.get("by", "other")
         if by == "other":
             if to == "en":
-                last_raw_en_by_sid[sid] = "other"
+                last_raw_en_by_sid[session_key] = "other"
             elif to == "zh":
-                last_raw_en_by_sid.pop(sid, None)
+                last_raw_en_by_sid.pop(session_key, None)
             continue
         if to == "en":
-            last_raw_en_by_sid[sid] = by
+            last_raw_en_by_sid[session_key] = by
             sw_to_en.append(e)
         elif to == "zh":
-            prev_en_by = last_raw_en_by_sid.get(sid)
-            last_raw_en_by_sid.pop(sid, None)
+            prev_en_by = last_raw_en_by_sid.get(session_key)
+            last_raw_en_by_sid.pop(session_key, None)
             if prev_en_by == "other":
                 sync_recover_to_zh += 1
                 continue
@@ -233,17 +258,17 @@ def analyze(events, code_to_words, word_to_codes):
     avg_en_s = (sum(en_durs) / len(en_durs) / 1000.0) if en_durs else 0.0
     sw_cleared = sum(1 for e in switches if e.get("cleared"))
 
-    # Flap detection: same session (when sid exists) and alternating direction within 3s.
+    # Flap detection: same host & session and alternating direction within 3s.
     flaps = 0
     last_sw_by_sid = {}
     for e in switches:
-        sid = e.get("sid")
-        prev = last_sw_by_sid.get(sid)
+        session_key = (e.get("_host"), e.get("sid"))
+        prev = last_sw_by_sid.get(session_key)
         if prev is not None:
             dt = e.get("t", 0) - prev.get("t", 0)
             if 0 <= dt <= FLAP_WINDOW_MS and e.get("to") != prev.get("to"):
                 flaps += 1
-        last_sw_by_sid[sid] = e
+        last_sw_by_sid[session_key] = e
 
     # Missed shorter codes (from live commits)
     missed = collections.defaultdict(lambda: [0, 0])  # (w, used_c, best_c) -> [cnt, saved]
@@ -332,7 +357,10 @@ def analyze(events, code_to_words, word_to_codes):
         reverse=True,
     )
 
+    hosts = sorted({e["_host"] for e in events if e.get("_host")})
+
     return {
+        "hosts": hosts,
         "total_commits": total_commits,
         "punct_commits": punct_commits,
         "total_chars": total_chars,
@@ -386,6 +414,8 @@ def render_report(stats, label):
         return "\n".join(lines)
 
     lines.append("【1. 总览】")
+    if stats.get("hosts"):
+        lines.append(f"  数据来源: {', '.join(stats['hosts'])}")
     lines.append(f"  中文上屏: {stats['total_commits']} 次 / {stats['total_chars']} 字 (另含标点 {stats['punct_commits']} 次)")
     lines.append(f"  活跃打字时长: {stats['active_sec']:.1f} 秒 | 实时速度: {stats['cpm']:.1f} 字/分钟")
     lines.append(f"  纯码长: {stats['avg_code_len']:.3f} 码/字 | 实际键/字(含选重/退格/翻页): {stats['kspc']:.3f}")
@@ -451,13 +481,16 @@ def main():
     parser.add_argument("--dict", default=DEFAULT_DICT_PATH)
     parser.add_argument("--days", type=int, default=1, help="Look back N days (default: 1 = today)")
     parser.add_argument("--date", default=None, help="Exact date YYYY-MM-DD")
+    parser.add_argument("--host", default=None, help="Filter by host directory name (or 'legacy')")
     args = parser.parse_args()
 
     dates = select_dates(args.log_dir, args.days, args.date)
-    events = load_events(args.log_dir, dates)
+    events = load_events(args.log_dir, dates, host_filter=args.host)
     c2w, w2c = load_dict(args.dict)
     stats = analyze(events, c2w, w2c)
     label = dates[0] if len(dates) == 1 else f"{dates[0]} ~ {dates[-1]}"
+    if args.host:
+        label = f"{label} / {args.host}"
     print(render_report(stats, label))
 
 
