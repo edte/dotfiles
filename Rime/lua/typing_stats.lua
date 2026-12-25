@@ -128,26 +128,42 @@ local dir_ready = false
 local next_sid = 0
 local cached_host = nil
 
+local function read_cmd_line(cmd)
+    local p = io.popen(cmd)
+    if not p then
+        return nil
+    end
+    local out = p:read("*a")
+    p:close()
+    if not out or #out == 0 then
+        return nil
+    end
+    return out
+end
+
 local function get_host_id()
     if cached_host then
         return cached_host
     end
-    local name = nil
-    for _, cmd in ipairs({ "scutil --get LocalHostName 2>/dev/null", "hostname -s 2>/dev/null" }) do
-        local p = io.popen(cmd)
-        if p then
-            local out = p:read("*l")
-            p:close()
-            if out and #out > 0 then
-                name = out
-                break
-            end
-        end
-    end
-    name = (name or "unknown"):lower():gsub("[^%w%-_]+", "-"):gsub("^-+", ""):gsub("-+$", "")
+    local name = read_cmd_line("scutil --get LocalHostName 2>/dev/null")
+        or read_cmd_line("hostname -s 2>/dev/null")
+        or "unknown"
+    name = name:match("^%s*(.-)%s*$") or "unknown"
+    name = name:lower():gsub("[^%w%-_]+", "-"):gsub("^-+", ""):gsub("-+$", "")
     if #name == 0 then
         name = "unknown"
     end
+
+    -- Append a short hardware UUID suffix so two Macs with the same hostname never collide.
+    local ioreg = read_cmd_line("/usr/sbin/ioreg -rd1 -c IOPlatformExpertDevice 2>/dev/null")
+    local uuid = ioreg and ioreg:match('"IOPlatformUUID"%s*=%s*"([%x%-]+)"')
+    if uuid then
+        local short = uuid:gsub("%-", ""):sub(1, 8):lower()
+        if #short > 0 then
+            name = name .. "-" .. short
+        end
+    end
+
     cached_host = name
     return cached_host
 end
