@@ -16,6 +16,34 @@ DEFAULT_DICT_PATH = os.path.join(
 REGRET_WINDOW_MS = 2000
 IDLE_GAP_MS = 10000
 FLAP_WINDOW_MS = 3000
+INIT_SWITCH_MAX_MS = 50
+CLOCK_RESET_DROP_MS = 600000
+
+
+def is_word_code(code):
+    return bool(code) and not code.startswith(";") and any(ch.isalpha() for ch in code)
+
+
+def sort_monotonic_runs(day_events):
+    """Sort minor multi-session out-of-order timestamps while preserving clock resets."""
+    runs = []
+    cur = []
+    max_t = -1
+    for ev in day_events:
+        t = ev.get("t", 0)
+        if cur and max_t - t > CLOCK_RESET_DROP_MS:
+            cur.sort(key=lambda e: e.get("t", 0))
+            runs.extend(cur)
+            cur = [ev]
+            max_t = t
+        else:
+            cur.append(ev)
+            if t > max_t:
+                max_t = t
+    if cur:
+        cur.sort(key=lambda e: e.get("t", 0))
+        runs.extend(cur)
+    return runs
 
 
 def load_dict(dict_path):
@@ -60,15 +88,17 @@ def load_events(log_dir, dates):
         path = os.path.join(log_dir, f"{d}.jsonl")
         if not os.path.exists(path):
             continue
+        day_events = []
         with open(path, encoding="utf-8") as f:
             for line in f:
                 s = line.strip()
                 if not s:
                     continue
                 try:
-                    events.append(json.loads(s))
+                    day_events.append(json.loads(s))
                 except json.JSONDecodeError:
                     continue
+        events.extend(sort_monotonic_runs(day_events))
     return events
 
 
@@ -80,10 +110,18 @@ def select_dates(log_dir, days, exact_date):
 
 
 def analyze(events, code_to_words, word_to_codes):
-    commits = [e for e in events if e.get("e") == "commit"]
+    all_commits = [e for e in events if e.get("e") == "commit"]
+    commits = [e for e in all_commits if is_word_code(e.get("code", ""))]
+    punct_commits = len(all_commits) - len(commits)
     clears = [e for e in events if e.get("e") == "clear"]
     bs_events = [e for e in events if e.get("e") == "bs"]
-    switches = [e for e in events if e.get("e") == "switch"]
+    raw_switches = [e for e in events if e.get("e") == "switch"]
+    # Filter legacy app_options init sync switches (by=other, dur<=50ms).
+    switches = [
+        e for e in raw_switches
+        if not (e.get("by") == "other" and e.get("dur", 0) <= INIT_SWITCH_MAX_MS)
+    ]
+    ignored_init_switches = len(raw_switches) - len(switches)
 
     total_commits = len(commits)
     total_chars = sum(len(e.get("text", "")) for e in commits)
@@ -135,18 +173,29 @@ def analyze(events, code_to_words, word_to_codes):
     # Clears by reason
     clear_reasons = collections.Counter(e.get("reason", "other") for e in clears)
 
-    # Post-commit backspace (regret)
+    # Post-commit backspace (regret) - deduplicate by committed word (prev_t or fallback approx)
     zh_bs = [e for e in bs_events if e.get("mode") == "zh"]
     en_bs = [e for e in bs_events if e.get("mode") == "en"]
-    regrets = [
-        e for e in bs_events
-        if "after_ms" in e and 0 <= e["after_ms"] <= REGRET_WINDOW_MS
-    ]
-    regret_words = collections.Counter(
-        (e.get("prev_text", ""), e.get("prev_code", ""))
-        for e in regrets
-        if e.get("prev_text")
-    )
+    regret_keys = 0
+    seen_regrets = set()
+    regret_words = collections.Counter()
+    for e in bs_events:
+        if "after_ms" not in e or not (0 <= e["after_ms"] <= REGRET_WINDOW_MS):
+            continue
+        prev_text = e.get("prev_text", "")
+        prev_code = e.get("prev_code", "")
+        if not is_word_code(prev_code):
+            continue
+        regret_keys += 1
+        if "prev_t" in e:
+            dedup_key = (e.get("sid"), e["prev_t"])
+        else:
+            approx_commit_t = round((e.get("t", 0) - e["after_ms"]) / 50.0)
+            dedup_key = (e.get("sid"), approx_commit_t, prev_text, prev_code)
+        if dedup_key not in seen_regrets:
+            seen_regrets.add(dedup_key)
+            if prev_text:
+                regret_words[(prev_text, prev_code)] += 1
 
     # Mode switching
     sw_to_en = [e for e in switches if e.get("to") == "en"]
@@ -157,11 +206,17 @@ def analyze(events, code_to_words, word_to_codes):
     avg_en_s = (sum(en_durs) / len(en_durs) / 1000.0) if en_durs else 0.0
     sw_cleared = sum(1 for e in switches if e.get("cleared"))
 
+    # Flap detection: same session (when sid exists) and alternating direction within 3s.
     flaps = 0
-    for i in range(1, len(switches)):
-        dt = switches[i].get("t", 0) - switches[i - 1].get("t", 0)
-        if 0 <= dt <= FLAP_WINDOW_MS:
-            flaps += 1
+    last_sw_by_sid = {}
+    for e in switches:
+        sid = e.get("sid")
+        prev = last_sw_by_sid.get(sid)
+        if prev is not None:
+            dt = e.get("t", 0) - prev.get("t", 0)
+            if 0 <= dt <= FLAP_WINDOW_MS and e.get("to") != prev.get("to"):
+                flaps += 1
+        last_sw_by_sid[sid] = e
 
     # Missed shorter codes (from live commits)
     missed = collections.defaultdict(lambda: [0, 0])  # (w, used_c, best_c) -> [cnt, saved]
@@ -236,6 +291,7 @@ def analyze(events, code_to_words, word_to_codes):
 
     return {
         "total_commits": total_commits,
+        "punct_commits": punct_commits,
         "total_chars": total_chars,
         "total_code_keys": total_code_keys,
         "total_keys_with_sel": total_keys_with_sel,
@@ -252,9 +308,11 @@ def analyze(events, code_to_words, word_to_codes):
         "clear_reasons": clear_reasons,
         "zh_bs_count": len(zh_bs),
         "en_bs_count": len(en_bs),
-        "regret_count": len(regrets),
+        "regret_count": len(seen_regrets),
+        "regret_keys": regret_keys,
         "regret_words": regret_words.most_common(10),
         "sw_total": len(switches),
+        "ignored_init_switches": ignored_init_switches,
         "sw_to_en": len(sw_to_en),
         "sw_to_zh": len(sw_to_zh),
         "sw_by": sw_by,
@@ -276,7 +334,7 @@ def render_report(stats, label):
         return "\n".join(lines)
 
     lines.append("【1. 总览】")
-    lines.append(f"  中文上屏: {stats['total_commits']} 次 / {stats['total_chars']} 字")
+    lines.append(f"  中文上屏: {stats['total_commits']} 次 / {stats['total_chars']} 字 (另含标点 {stats['punct_commits']} 次)")
     lines.append(f"  活跃打字时长: {stats['active_sec']:.1f} 秒 | 实时速度: {stats['cpm']:.1f} 字/分钟")
     lines.append(f"  纯码长: {stats['avg_code_len']:.3f} 码/字 | 实际键/字(含选重/退格/翻页): {stats['kspc']:.3f}")
     if stats["total_commits"] > 0:
@@ -291,7 +349,7 @@ def render_report(stats, label):
     lines.append(f"  编码中退格: {stats['total_compose_bs']} 次 (涉及 {stats['commits_with_bs']} 次上屏, 改码率 {bs_rate:.1f}%)")
     lines.append(f"  清空候选框: {stats['clears_total']} 次 {dict(stats['clear_reasons'])}")
     lines.append(f"  非编码退格/Ctrl+W: 中文态 {stats['zh_bs_count']} 次 | 西文态 {stats['en_bs_count']} 次")
-    lines.append(f"  上屏后 2s 内反悔: {stats['regret_count']} 次 (反悔率 {reg_rate:.1f}%)")
+    lines.append(f"  上屏后 2s 内反悔: {stats['regret_count']} 词 (反悔率 {reg_rate:.1f}%, 共按 {stats['regret_keys']} 次退格)")
     if stats["regret_words"]:
         rw = ", ".join(f"{w}({c}):{n}" for (w, c), n in stats["regret_words"])
         lines.append(f"  常反悔词: {rw}")
@@ -302,7 +360,8 @@ def render_report(stats, label):
     lines.append("")
     lines.append("【3. 中英文切换】")
     empty_rate = (stats["empty_en"] / stats["sw_to_zh"] * 100) if stats["sw_to_zh"] else 0.0
-    lines.append(f"  总切换: {stats['sw_total']} 次 (中→英 {stats['sw_to_en']} / 英→中 {stats['sw_to_zh']})")
+    init_note = f", 已过滤初始化同步 {stats['ignored_init_switches']} 次" if stats["ignored_init_switches"] else ""
+    lines.append(f"  总切换: {stats['sw_total']} 次 (中→英 {stats['sw_to_en']} / 英→中 {stats['sw_to_zh']}{init_note})")
     lines.append(f"  触发键: {dict(stats['sw_by'])}")
     lines.append(f"  空切(进英文没敲键就回中文): {stats['empty_en']} 次 ({empty_rate:.1f}%)")
     lines.append(f"  英文段平均停留: {stats['avg_en_s']:.1f} 秒 | 3s内连续抖动切换: {stats['flaps']} 次 | 切换时清框: {stats['sw_cleared']} 次")

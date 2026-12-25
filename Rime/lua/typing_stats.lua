@@ -89,6 +89,13 @@ local FLUSH_BATCH_SIZE = 30
 local FLUSH_INTERVAL_MS = 5000
 local SWITCH_REASON_TTL_MS = 1500
 local REGRET_WINDOW_MS = 5000
+local INIT_SYNC_WINDOW_MS = 100
+
+-- Process-wide shared buffer so multi-app sessions flush in strict chronological order.
+local shared_buf = {}
+local shared_last_flush_ms = 0
+local dir_ready = false
+local next_sid = 0
 
 local function get_time_ms()
     if rime_api and rime_api.get_time_ms then
@@ -141,25 +148,28 @@ end
 
 local function flush_buffer(env, force)
     local now = get_time_ms()
-    local n = #env.buf
+    local n = #shared_buf
     if n == 0 then
         return
     end
-    if not force and n < FLUSH_BATCH_SIZE and (now - env.last_flush_ms) < FLUSH_INTERVAL_MS then
+    if not force and n < FLUSH_BATCH_SIZE and (now - shared_last_flush_ms) < FLUSH_INTERVAL_MS then
         return
     end
     local path = env.log_dir .. "/" .. os.date("%Y-%m-%d") .. ".jsonl"
     local f = io.open(path, "a")
     if f then
-        f:write(table.concat(env.buf, "\n"), "\n")
+        f:write(table.concat(shared_buf, "\n"), "\n")
         f:close()
     end
-    env.buf = {}
-    env.last_flush_ms = now
+    shared_buf = {}
+    shared_last_flush_ms = now
 end
 
 local function push_event(env, obj, force)
-    env.buf[#env.buf + 1] = encode_json(obj)
+    if env.sid then
+        obj.sid = env.sid
+    end
+    shared_buf[#shared_buf + 1] = encode_json(obj)
     flush_buffer(env, force)
 end
 
@@ -235,14 +245,21 @@ local M = {}
 function M.init(env)
     local home = os.getenv("HOME") or ""
     env.log_dir = home .. "/code/input-analyze/data"
-    os.execute('mkdir -p "' .. env.log_dir .. '"')
+    if not dir_ready then
+        os.execute('mkdir -p "' .. env.log_dir .. '"')
+        dir_ready = true
+    end
 
     local cfg = env.engine.schema.config
     env.page_size = (cfg and cfg:get_int("menu/page_size")) or 8
 
     local now = get_time_ms()
-    env.buf = {}
-    env.last_flush_ms = now
+    next_sid = next_sid + 1
+    env.sid = next_sid
+    env.init_ms = now
+    if shared_last_flush_ms == 0 then
+        shared_last_flush_ms = now
+    end
 
     local ctx = env.engine.context
     env.last_ascii = ctx:get_option("ascii_mode") and true or false
@@ -320,9 +337,12 @@ function M.init(env)
             idx = env.last_sel_idx,
             pages = env.page_turns,
         })
-        env.last_commit_ms = t
-        env.last_commit_text = text
-        env.last_commit_code = code
+        -- Only word/char commits (with alphabetic code) participate in regret tracking.
+        if code:find("%a") then
+            env.last_commit_ms = t
+            env.last_commit_text = text
+            env.last_commit_code = code
+        end
         env.commit_just_happened = true
     end)
 
@@ -332,6 +352,12 @@ function M.init(env)
             local cur = c:get_option("ascii_mode") and true or false
             if cur ~= env.last_ascii then
                 local reason, cleared = consume_switch_reason(env, t)
+                -- Ignore initial app_options sync right after session init (e.g. kitty/Raycast default ascii_mode).
+                if reason == "other" and (t - (env.init_ms or 0)) <= INIT_SYNC_WINDOW_MS then
+                    env.last_ascii = cur
+                    env.mode_start_ms = t
+                    return
+                end
                 local dur = t - (env.mode_start_ms or t)
                 local ev = {
                     e = "switch",
@@ -465,6 +491,7 @@ function M.func(key, env)
             local after = now - (env.last_commit_ms or 0)
             if env.last_commit_ms > 0 and after >= 0 and after <= REGRET_WINDOW_MS then
                 ev.after_ms = after
+                ev.prev_t = env.last_commit_ms
                 ev.prev_text = env.last_commit_text
                 ev.prev_code = env.last_commit_code
             end
@@ -490,6 +517,7 @@ function M.func(key, env)
             local after = now - (env.last_commit_ms or 0)
             if env.last_commit_ms > 0 and after >= 0 and after <= REGRET_WINDOW_MS then
                 ev.after_ms = after
+                ev.prev_t = env.last_commit_ms
                 ev.prev_text = env.last_commit_text
                 ev.prev_code = env.last_commit_code
             end
