@@ -207,6 +207,8 @@ gti() {
 }
 
 gw() {
+    local root
+    root="$(git rev-parse --show-toplevel)" || return
     local files=()
     local entry path_entry
     while IFS= read -r -d '' entry; do
@@ -218,7 +220,7 @@ gw() {
         [[ -n "$path_entry" ]] && files+=("$path_entry")
     done < <(git status --porcelain=v1 -z)
     [[ ${#files} -eq 0 ]] && return
-    local selected=(${(f)"$(printf '%s\n' "${files[@]}" | fzf -m --cycle \
+    local selected=(${(f)"$(printf '%s\n' "${files[@]}" | GW_ROOT="$root" fzf -m --cycle \
         --layout=reverse \
         --bind 'start:disable-search' \
         --bind 'j:down,k:up' \
@@ -227,8 +229,13 @@ gw() {
         --bind '/:enable-search' \
         --bind 'esc:abort' \
         --bind 'q:abort' \
-        --preview 'if git ls-files --error-unmatch -- {} >/dev/null 2>&1; then git diff -- {}; else git diff --no-index -- /dev/null {}; fi | DELTA_FEATURES=+ delta --width=$FZF_PREVIEW_COLUMNS' \
+        --preview 'cd "$GW_ROOT" || exit; if git ls-files --error-unmatch -- {} >/dev/null 2>&1; then git diff -- {}; else git diff --no-index -- /dev/null {}; fi | DELTA_FEATURES=+ delta --width=$FZF_PREVIEW_COLUMNS' \
         --preview-window=left:87%)"})
     [[ ${#selected} -eq 0 ]] && return
-    nvim "${selected[@]}"
+    local targets=()
+    local file
+    for file in "${selected[@]}"; do
+        targets+=("$root/$file")
+    done
+    nvim "${targets[@]}"
 }
