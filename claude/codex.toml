@@ -286,10 +286,6 @@ enabled = false
 path = "/Users/edte/.codex/skills/.system/skill-installer/SKILL.md"
 enabled = false
 
-[mcp_servers.sequential-thinking]
-command = "npx"
-args = ["-y", "@modelcontextprotocol/server-sequential-thinking"]
-
 [mcp_servers.node_repl]
 args = []
 command = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"
