@@ -289,6 +289,22 @@ def analyze(events, code_to_words, word_to_codes):
         reverse=True,
     )[:15]
 
+    # Functional & navigation key buckets (enter, shift+enter, tab, esc, del, arrows, etc.)
+    func_stats = collections.defaultdict(lambda: [0, 0, 0])  # total, zh, en
+    for e in events:
+        if e.get("e") != "keys":
+            continue
+        for k, cnt in (e.get("zh") or {}).items():
+            func_stats[k][0] += cnt
+            func_stats[k][1] += cnt
+        for k, cnt in (e.get("en") or {}).items():
+            func_stats[k][0] += cnt
+            func_stats[k][2] += cnt
+    func_top = sorted(
+        [(tot, k, zh, en) for k, (tot, zh, en) in func_stats.items()],
+        reverse=True,
+    )
+
     return {
         "total_commits": total_commits,
         "punct_commits": punct_commits,
@@ -324,12 +340,19 @@ def analyze(events, code_to_words, word_to_codes):
         "missed_top": missed_top,
         "bs_codes_top": bs_codes.most_common(10),
         "hotkey_top": hotkey_top,
+        "func_top": func_top,
     }
 
 
 def render_report(stats, label):
     lines = [f"=== Rime 打字习惯报告 ({label}) ===", ""]
-    if stats["total_commits"] == 0 and stats["sw_total"] == 0 and stats["zh_bs_count"] == 0 and stats["en_bs_count"] == 0:
+    if (
+        stats["total_commits"] == 0
+        and stats["sw_total"] == 0
+        and stats["zh_bs_count"] == 0
+        and stats["en_bs_count"] == 0
+        and not stats["func_top"]
+    ):
         lines.append("暂无统计数据。继续打字一会儿（事件攒批或空闲 5 秒后落盘），再来运行本脚本。")
         return "\n".join(lines)
 
@@ -376,6 +399,12 @@ def render_report(stats, label):
         lines.append("")
         lines.append("【5. 组合键 Top 15 (直达 Rime)】")
         for tot, k, zh, en in stats["hotkey_top"]:
+            lines.append(f"  {k:16s} {tot:4d} 次 (中文:{zh} / 西文:{en})")
+
+    if stats["func_top"]:
+        lines.append("")
+        lines.append("【6. 功能键与导航键】")
+        for tot, k, zh, en in stats["func_top"]:
             lines.append(f"  {k:16s} {tot:4d} 次 (中文:{zh} / 西文:{en})")
 
     return "\n".join(lines)

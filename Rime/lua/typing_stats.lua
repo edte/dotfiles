@@ -10,6 +10,8 @@
 local kNoop = 2
 
 local KEY_BACKSPACE = 0xff08
+local KEY_TAB = 0xff09
+local KEY_ISO_LEFT_TAB = 0xfe20
 local KEY_RETURN = 0xff0d
 local KEY_KP_ENTER = 0xff8d
 local KEY_ESCAPE = 0xff1b
@@ -24,10 +26,34 @@ local KEY_MINUS = 0x2d
 local KEY_EQUAL = 0x3d
 local KEY_COMMA = 0x2c
 local KEY_PERIOD = 0x2e
+local KEY_DELETE = 0xffff
+local KEY_HOME = 0xff50
+local KEY_LEFT = 0xff51
+local KEY_UP = 0xff52
+local KEY_RIGHT = 0xff53
+local KEY_DOWN = 0xff54
 local KEY_PAGE_UP = 0xff55
 local KEY_PAGE_DOWN = 0xff56
+local KEY_END = 0xff57
 local KEY_BRACKET_LEFT = 0x5b
 local KEY_BRACKET_RIGHT = 0x5d
+
+local TRACKED_FUNC_KEYS = {
+    [KEY_RETURN] = "enter",
+    [KEY_KP_ENTER] = "enter",
+    [KEY_TAB] = "tab",
+    [KEY_ISO_LEFT_TAB] = "shift+tab",
+    [KEY_ESCAPE] = "esc",
+    [KEY_DELETE] = "del",
+    [KEY_HOME] = "home",
+    [KEY_LEFT] = "left",
+    [KEY_UP] = "up",
+    [KEY_RIGHT] = "right",
+    [KEY_DOWN] = "down",
+    [KEY_PAGE_UP] = "pgup",
+    [KEY_PAGE_DOWN] = "pgdn",
+    [KEY_END] = "end",
+}
 
 local MODIFIER_KEYS = {
     [0xffe1] = true, [0xffe2] = true, -- Shift L/R
@@ -87,6 +113,7 @@ end
 
 local FLUSH_BATCH_SIZE = 30
 local FLUSH_INTERVAL_MS = 5000
+local KEYS_FLUSH_INTERVAL_MS = 60000
 local SWITCH_REASON_TTL_MS = 1500
 local REGRET_WINDOW_MS = 5000
 local INIT_SYNC_WINDOW_MS = 100
@@ -94,6 +121,9 @@ local INIT_SYNC_WINDOW_MS = 100
 -- Process-wide shared buffer so multi-app sessions flush in strict chronological order.
 local shared_buf = {}
 local shared_last_flush_ms = 0
+local shared_keys_zh = {}
+local shared_keys_en = {}
+local shared_keys_last_flush_ms = 0
 local dir_ready = false
 local next_sid = 0
 
@@ -120,6 +150,8 @@ local function json_escape(s)
     return s
 end
 
+local encode_json
+
 local function json_val(v)
     local tv = type(v)
     if tv == "string" then
@@ -131,11 +163,13 @@ local function json_val(v)
         return tostring(math.floor(v) == v and math.floor(v) or v)
     elseif tv == "boolean" then
         return v and "true" or "false"
+    elseif tv == "table" then
+        return encode_json(v)
     end
     return "null"
 end
 
-local function encode_json(obj)
+encode_json = function(obj)
     local parts = {}
     for k, v in pairs(obj) do
         if v ~= nil then
@@ -146,7 +180,39 @@ local function encode_json(obj)
     return "{" .. table.concat(parts, ",") .. "}"
 end
 
+local function flush_keys_bucket(env, force)
+    local now = get_time_ms()
+    if shared_keys_last_flush_ms == 0 then
+        shared_keys_last_flush_ms = now
+    end
+    if not force and (now - shared_keys_last_flush_ms) < KEYS_FLUSH_INTERVAL_MS then
+        return
+    end
+    local has_zh = next(shared_keys_zh) ~= nil
+    local has_en = next(shared_keys_en) ~= nil
+    if not has_zh and not has_en then
+        shared_keys_last_flush_ms = now
+        return
+    end
+    local ev = {
+        e = "keys",
+        t = now,
+    }
+    if has_zh then ev.zh = shared_keys_zh end
+    if has_en then ev.en = shared_keys_en end
+    shared_buf[#shared_buf + 1] = encode_json(ev)
+    shared_keys_zh = {}
+    shared_keys_en = {}
+    shared_keys_last_flush_ms = now
+end
+
+local function bump_func_key(is_ascii, name)
+    local bucket = is_ascii and shared_keys_en or shared_keys_zh
+    bucket[name] = (bucket[name] or 0) + 1
+end
+
 local function flush_buffer(env, force)
+    flush_keys_bucket(env, force)
     local now = get_time_ms()
     local n = #shared_buf
     if n == 0 then
@@ -449,12 +515,14 @@ function M.func(key, env)
     end
 
     if code == KEY_ESCAPE then
+        bump_func_key(is_ascii, "esc")
         if not is_ascii then
             set_pending_switch(env, "esc", composing)
         end
         if composing then
             env.pending_clear_reason = "esc"
         end
+        flush_buffer(env, false)
         return kNoop
     end
 
@@ -537,6 +605,17 @@ function M.func(key, env)
             comp = composing or nil,
         })
         return kNoop
+    end
+
+    -- Track non-modifier functional & navigation keys in an aggregate bucket (no spam per keypress).
+    if is_plain_mod then
+        local fname = TRACKED_FUNC_KEYS[code]
+        if fname then
+            if key:shift() and (fname == "enter" or fname == "tab") then
+                fname = "shift+" .. fname
+            end
+            bump_func_key(is_ascii, fname)
+        end
     end
 
     -- English mode: ONLY count plain keys, NEVER store characters.
