@@ -12,7 +12,7 @@ INPUT_ANALYZE_LABEL := com.edte.input-analyze-sync
 INPUT_ANALYZE_SRC := launchd/$(INPUT_ANALYZE_LABEL).plist
 INPUT_ANALYZE_DST := $(HOME)/Library/LaunchAgents/$(INPUT_ANALYZE_LABEL).plist
 
-.PHONY: all bootstrap userdb restore-userdb install-userdb-timer uninstall-userdb-timer sync-input-analyze install-input-analyze-timer uninstall-input-analyze-timer
+.PHONY: all bootstrap userdb restore-userdb install-userdb-timer uninstall-userdb-timer sync sync-rime sync-input-analyze install-input-analyze-timer uninstall-input-analyze-timer
 
 bootstrap: all restore-userdb
 
@@ -73,6 +73,19 @@ uninstall-userdb-timer:
 	launchctl bootout "gui/$$(id -u)" "$(LAUNCH_AGENT_DST)" 2>/dev/null || true; \
 	rm -f "$(LAUNCH_AGENT_DST)"; \
 	echo "uninstalled $(LAUNCH_AGENT_LABEL)"
+
+sync: sync-rime sync-input-analyze
+
+sync-rime: userdb
+	@set -e; \
+	if [ -n "$$(git status --porcelain -- .)" ]; then \
+		git add -- .; \
+		git commit -m "chore(rime): sync $$(date '+%Y-%m-%d %H:%M')" -- .; \
+	fi; \
+	ahead="$$(git rev-list --count '@{u}..HEAD')"; \
+	if [ "$$ahead" -gt 0 ]; then \
+		git push; \
+	fi
 
 sync-input-analyze:
 	sh "$(INPUT_ANALYZE_DIR)/sync.sh"
