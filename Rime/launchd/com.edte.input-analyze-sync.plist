@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.edte.input-analyze-sync</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>/Users/edte/code/input-analyze/sync.sh</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/edte/code/input-analyze</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>HOME</key>
+    <string>/Users/edte</string>
+  </dict>
+
+  <key>StartInterval</key>
+  <integer>1800</integer>
+
+  <key>StandardOutPath</key>
+  <string>/Users/edte/Library/Logs/input-analyze-sync.out.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/Users/edte/Library/Logs/input-analyze-sync.err.log</string>
+</dict>
+</plist>

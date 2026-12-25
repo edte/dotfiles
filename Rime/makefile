@@ -7,8 +7,12 @@ FIXED_USER_DICT := moran_fixed_simp.txt
 LAUNCH_AGENT_LABEL := com.edte.rime-userdb-backup
 LAUNCH_AGENT_SRC := launchd/$(LAUNCH_AGENT_LABEL).plist
 LAUNCH_AGENT_DST := $(HOME)/Library/LaunchAgents/$(LAUNCH_AGENT_LABEL).plist
+INPUT_ANALYZE_DIR := /Users/edte/code/input-analyze
+INPUT_ANALYZE_LABEL := com.edte.input-analyze-sync
+INPUT_ANALYZE_SRC := launchd/$(INPUT_ANALYZE_LABEL).plist
+INPUT_ANALYZE_DST := $(HOME)/Library/LaunchAgents/$(INPUT_ANALYZE_LABEL).plist
 
-.PHONY: all bootstrap userdb restore-userdb install-userdb-timer uninstall-userdb-timer
+.PHONY: all bootstrap userdb restore-userdb install-userdb-timer uninstall-userdb-timer sync-input-analyze install-input-analyze-timer uninstall-input-analyze-timer
 
 bootstrap: all restore-userdb
 
@@ -69,3 +73,24 @@ uninstall-userdb-timer:
 	launchctl bootout "gui/$$(id -u)" "$(LAUNCH_AGENT_DST)" 2>/dev/null || true; \
 	rm -f "$(LAUNCH_AGENT_DST)"; \
 	echo "uninstalled $(LAUNCH_AGENT_LABEL)"
+
+sync-input-analyze:
+	sh "$(INPUT_ANALYZE_DIR)/sync.sh"
+
+install-input-analyze-timer:
+	@set -e; \
+	mkdir -p "$(HOME)/Library/LaunchAgents"; \
+	plutil -lint "$(INPUT_ANALYZE_SRC)" >/dev/null; \
+	launchctl bootout "gui/$$(id -u)/$(INPUT_ANALYZE_LABEL)" 2>/dev/null || true; \
+	launchctl bootout "gui/$$(id -u)" "$(INPUT_ANALYZE_DST)" 2>/dev/null || true; \
+	install -m 644 "$(INPUT_ANALYZE_SRC)" "$(INPUT_ANALYZE_DST)"; \
+	launchctl bootstrap "gui/$$(id -u)" "$(INPUT_ANALYZE_DST)"; \
+	launchctl enable "gui/$$(id -u)/$(INPUT_ANALYZE_LABEL)"; \
+	echo "installed $(INPUT_ANALYZE_LABEL)"
+
+uninstall-input-analyze-timer:
+	@set -e; \
+	launchctl bootout "gui/$$(id -u)/$(INPUT_ANALYZE_LABEL)" 2>/dev/null || true; \
+	launchctl bootout "gui/$$(id -u)" "$(INPUT_ANALYZE_DST)" 2>/dev/null || true; \
+	rm -f "$(INPUT_ANALYZE_DST)"; \
+	echo "uninstalled $(INPUT_ANALYZE_LABEL)"

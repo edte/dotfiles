@@ -1,0 +1,553 @@
+-- Rime typing & switching telemetry for moran_fixed (read-only sidecar).
+--
+-- Privacy design:
+--   - Chinese composing/commits record code & committed text for shortcut/mistake tuning.
+--   - ASCII (English) mode NEVER records typed plaintext; only counts & switch/backspace events.
+--   - Logs are written to the private repo: ~/code/input-analyze/data/YYYY-MM-DD.jsonl
+--
+-- Always returns kNoop (2) so normal input handling is never altered.
+
+local kNoop = 2
+
+local KEY_BACKSPACE = 0xff08
+local KEY_RETURN = 0xff0d
+local KEY_KP_ENTER = 0xff8d
+local KEY_ESCAPE = 0xff1b
+local KEY_SPACE = 0x20
+local KEY_SEMICOLON = 0x3b
+local KEY_SHIFT_L = 0xffe1
+local KEY_SHIFT_R = 0xffe2
+local KEY_CAPS_LOCK = 0xffe5
+local KEY_EISU_TOGGLE = 0xff30
+local KEY_W = 0x77
+local KEY_MINUS = 0x2d
+local KEY_EQUAL = 0x3d
+local KEY_COMMA = 0x2c
+local KEY_PERIOD = 0x2e
+local KEY_PAGE_UP = 0xff55
+local KEY_PAGE_DOWN = 0xff56
+local KEY_BRACKET_LEFT = 0x5b
+local KEY_BRACKET_RIGHT = 0x5d
+
+local MODIFIER_KEYS = {
+    [0xffe1] = true, [0xffe2] = true, -- Shift L/R
+    [0xffe3] = true, [0xffe4] = true, -- Control L/R
+    [0xffe5] = true,                  -- Caps Lock
+    [0xffe7] = true, [0xffe8] = true, -- Meta L/R
+    [0xffe9] = true, [0xffea] = true, -- Alt L/R
+    [0xffeb] = true, [0xffec] = true, -- Super L/R
+    [0xffed] = true, [0xffee] = true, -- Hyper L/R
+}
+
+local SPECIAL_KEY_NAMES = {
+    [0x20] = "space",
+    [0xff08] = "bs",
+    [0xff09] = "tab",
+    [0xff0d] = "enter",
+    [0xff8d] = "kp_enter",
+    [0xff1b] = "esc",
+    [0xffff] = "del",
+    [0xff50] = "home",
+    [0xff51] = "left",
+    [0xff52] = "up",
+    [0xff53] = "right",
+    [0xff54] = "down",
+    [0xff55] = "pgup",
+    [0xff56] = "pgdn",
+    [0xff57] = "end",
+}
+
+local function format_hotkey(key)
+    local code = key.keycode
+    if MODIFIER_KEYS[code] then
+        return nil
+    end
+    local mods = {}
+    if key:ctrl() then mods[#mods + 1] = "ctrl" end
+    if key:alt() then mods[#mods + 1] = "alt" end
+    if key:super() then mods[#mods + 1] = "super" end
+    if #mods == 0 then
+        return nil
+    end
+    if key:shift() then mods[#mods + 1] = "shift" end
+
+    local name = SPECIAL_KEY_NAMES[code]
+    if not name then
+        if code >= 0x21 and code <= 0x7e then
+            name = string.char(code):lower()
+        elseif code >= 0xffbe and code <= 0xffc9 then
+            name = "f" .. tostring(code - 0xffbd)
+        else
+            name = string.format("0x%x", code)
+        end
+    end
+    mods[#mods + 1] = name
+    return table.concat(mods, "+")
+end
+
+local FLUSH_BATCH_SIZE = 30
+local FLUSH_INTERVAL_MS = 5000
+local SWITCH_REASON_TTL_MS = 1500
+local REGRET_WINDOW_MS = 5000
+
+local function get_time_ms()
+    if rime_api and rime_api.get_time_ms then
+        return rime_api.get_time_ms()
+    end
+    return os.time() * 1000
+end
+
+local function json_escape(s)
+    if s == nil then
+        return ""
+    end
+    s = tostring(s)
+    s = s:gsub("\\", "\\\\")
+    s = s:gsub('"', '\\"')
+    s = s:gsub("\n", "\\n")
+    s = s:gsub("\r", "\\r")
+    s = s:gsub("\t", "\\t")
+    s = s:gsub("[%z\1-\31]", function(c)
+        return string.format("\\u%04x", string.byte(c))
+    end)
+    return s
+end
+
+local function json_val(v)
+    local tv = type(v)
+    if tv == "string" then
+        return '"' .. json_escape(v) .. '"'
+    elseif tv == "number" then
+        if v ~= v or v == math.huge or v == -math.huge then
+            return "null"
+        end
+        return tostring(math.floor(v) == v and math.floor(v) or v)
+    elseif tv == "boolean" then
+        return v and "true" or "false"
+    end
+    return "null"
+end
+
+local function encode_json(obj)
+    local parts = {}
+    for k, v in pairs(obj) do
+        if v ~= nil then
+            parts[#parts + 1] = '"' .. json_escape(k) .. '":' .. json_val(v)
+        end
+    end
+    table.sort(parts)
+    return "{" .. table.concat(parts, ",") .. "}"
+end
+
+local function flush_buffer(env, force)
+    local now = get_time_ms()
+    local n = #env.buf
+    if n == 0 then
+        return
+    end
+    if not force and n < FLUSH_BATCH_SIZE and (now - env.last_flush_ms) < FLUSH_INTERVAL_MS then
+        return
+    end
+    local path = env.log_dir .. "/" .. os.date("%Y-%m-%d") .. ".jsonl"
+    local f = io.open(path, "a")
+    if f then
+        f:write(table.concat(env.buf, "\n"), "\n")
+        f:close()
+    end
+    env.buf = {}
+    env.last_flush_ms = now
+end
+
+local function push_event(env, obj, force)
+    env.buf[#env.buf + 1] = encode_json(obj)
+    flush_buffer(env, force)
+end
+
+local function reset_compose(env)
+    env.composing = false
+    env.compose_start_ms = nil
+    env.compose_bs = 0
+    env.last_code = ""
+    env.last_sel_idx = 0
+    env.last_page = 0
+    env.page_turns = 0
+    env.last_select_key = nil
+end
+
+local function is_plain_ascii_key(key)
+    local code = key.keycode
+    if code < 0x21 or code > 0x7e then
+        return false
+    end
+    return not key:ctrl() and not key:alt() and not key:super()
+end
+
+local function is_alpha_lower(code)
+    return code >= 0x61 and code <= 0x7a
+end
+
+local function is_digit_1_to_9(code)
+    return code >= 0x31 and code <= 0x39
+end
+
+local function set_pending_switch(env, reason, cleared)
+    env.pending_switch_reason = reason
+    env.pending_switch_ts = get_time_ms()
+    env.pending_switch_cleared = cleared and true or false
+end
+
+local function consume_switch_reason(env, now)
+    local reason = env.pending_switch_reason
+    local ts = env.pending_switch_ts
+    local cleared = env.pending_switch_cleared
+    env.pending_switch_reason = nil
+    env.pending_switch_ts = 0
+    env.pending_switch_cleared = false
+    if reason and (now - ts) <= SWITCH_REASON_TTL_MS then
+        return reason, cleared
+    end
+    return "other", false
+end
+
+local function snapshot_compose(env, context)
+    local inp = context.input or ""
+    if #inp > 0 then
+        env.last_code = inp
+    end
+    local comp = context.composition
+    if comp and not comp:empty() then
+        local seg = comp:back()
+        if seg then
+            local idx = seg.selected_index or 0
+            env.last_sel_idx = idx
+            local ps = env.page_size or 8
+            local cur_page = math.floor(idx / ps)
+            if cur_page ~= env.last_page then
+                env.page_turns = env.page_turns + 1
+                env.last_page = cur_page
+            end
+        end
+    end
+end
+
+local M = {}
+
+function M.init(env)
+    local home = os.getenv("HOME") or ""
+    env.log_dir = home .. "/code/input-analyze/data"
+    os.execute('mkdir -p "' .. env.log_dir .. '"')
+
+    local cfg = env.engine.schema.config
+    env.page_size = (cfg and cfg:get_int("menu/page_size")) or 8
+
+    local now = get_time_ms()
+    env.buf = {}
+    env.last_flush_ms = now
+
+    local ctx = env.engine.context
+    env.last_ascii = ctx:get_option("ascii_mode") and true or false
+    env.last_punct_ascii = ctx:get_option("ascii_punct") and true or false
+    env.mode_start_ms = now
+    env.en_keys = 0
+    env.en_bs = 0
+    env.en_ctrl_w = 0
+    env.shift_candidate = nil
+
+    env.last_commit_ms = 0
+    env.last_commit_text = nil
+    env.last_commit_code = nil
+    env.pending_clear_reason = nil
+    env.commit_just_happened = false
+
+    env.pending_switch_reason = nil
+    env.pending_switch_ts = 0
+    env.pending_switch_cleared = false
+
+    reset_compose(env)
+
+    env.update_conn = ctx.update_notifier:connect(function(c)
+        local t = get_time_ms()
+        if c:is_composing() then
+            if not env.composing then
+                env.composing = true
+                env.compose_start_ms = t
+                env.compose_bs = 0
+                env.page_turns = 0
+                env.last_page = 0
+            end
+            snapshot_compose(env, c)
+            env.commit_just_happened = false
+        else
+            if env.composing then
+                if not env.commit_just_happened and #env.last_code > 0 then
+                    local reason = env.pending_clear_reason or "other"
+                    if env.compose_bs > 0 and reason == "other" then
+                        reason = "bs_empty"
+                    end
+                    push_event(env, {
+                        e = "clear",
+                        t = t,
+                        code = env.last_code,
+                        bs = env.compose_bs,
+                        dur = env.compose_start_ms and (t - env.compose_start_ms) or 0,
+                        reason = reason,
+                    })
+                end
+                env.pending_clear_reason = nil
+                env.commit_just_happened = false
+                reset_compose(env)
+            end
+        end
+    end)
+
+    env.commit_conn = ctx.commit_notifier:connect(function(c)
+        local t = get_time_ms()
+        local text = c:get_commit_text() or ""
+        if #text == 0 then
+            return
+        end
+        local sel = env.last_select_key or "auto"
+        local dur = env.compose_start_ms and (t - env.compose_start_ms) or 0
+        local code = env.last_code or ""
+        push_event(env, {
+            e = "commit",
+            t = t,
+            text = text,
+            code = code,
+            bs = env.compose_bs,
+            dur = dur,
+            sel = sel,
+            idx = env.last_sel_idx,
+            pages = env.page_turns,
+        })
+        env.last_commit_ms = t
+        env.last_commit_text = text
+        env.last_commit_code = code
+        env.commit_just_happened = true
+    end)
+
+    env.option_conn = ctx.option_update_notifier:connect(function(c, name)
+        local t = get_time_ms()
+        if name == "ascii_mode" then
+            local cur = c:get_option("ascii_mode") and true or false
+            if cur ~= env.last_ascii then
+                local reason, cleared = consume_switch_reason(env, t)
+                local dur = t - (env.mode_start_ms or t)
+                local ev = {
+                    e = "switch",
+                    t = t,
+                    to = cur and "en" or "zh",
+                    by = reason,
+                    dur = dur,
+                    cleared = cleared or nil,
+                }
+                if not cur then
+                    -- Leaving English mode: attach aggregate counts (no plaintext).
+                    ev.en_keys = env.en_keys
+                    ev.en_bs = env.en_bs
+                    ev.en_ctrl_w = env.en_ctrl_w
+                    env.en_keys = 0
+                    env.en_bs = 0
+                    env.en_ctrl_w = 0
+                end
+                push_event(env, ev)
+                env.last_ascii = cur
+                env.mode_start_ms = t
+            end
+        elseif name == "ascii_punct" then
+            local cur = c:get_option("ascii_punct") and true or false
+            if cur ~= env.last_punct_ascii then
+                push_event(env, {
+                    e = "punct_switch",
+                    t = t,
+                    to = cur and "en" or "zh",
+                })
+                env.last_punct_ascii = cur
+            end
+        end
+    end)
+end
+
+function M.fini(env)
+    flush_buffer(env, true)
+    if env.update_conn then
+        env.update_conn:disconnect()
+    end
+    if env.commit_conn then
+        env.commit_conn:disconnect()
+    end
+    if env.option_conn then
+        env.option_conn:disconnect()
+    end
+end
+
+function M.func(key, env)
+    local ctx = env.engine.context
+    local code = key.keycode
+    local now = get_time_ms()
+    local is_ctrl = key:ctrl() and not key:alt() and not key:super() and not key:shift()
+    local is_plain_mod = not key:ctrl() and not key:alt() and not key:super()
+    local composing = ctx:is_composing()
+    local is_ascii = ctx:get_option("ascii_mode") and true or false
+
+    -- Track Shift_L / Shift_R tap candidates across press -> release.
+    if code == KEY_SHIFT_L or code == KEY_SHIFT_R then
+        if key:release() then
+            if env.shift_candidate == code then
+                local label = (code == KEY_SHIFT_L) and "shift_l" or "shift_r"
+                set_pending_switch(env, label, composing)
+            end
+            env.shift_candidate = nil
+        else
+            if is_plain_mod then
+                env.shift_candidate = code
+            end
+        end
+        return kNoop
+    end
+
+    if key:release() then
+        return kNoop
+    end
+
+    -- Any other keypress cancels a pending Shift tap.
+    env.shift_candidate = nil
+
+    -- Switch trigger keys (before vim_mode / ascii_composer act on them).
+    if code == KEY_SPACE and is_ctrl then
+        set_pending_switch(env, "ctrl_space", composing)
+        if composing then
+            env.pending_clear_reason = "ctrl_space"
+        end
+        return kNoop
+    end
+
+    if code == KEY_ESCAPE then
+        if not is_ascii then
+            set_pending_switch(env, "esc", composing)
+        end
+        if composing then
+            env.pending_clear_reason = "esc"
+        end
+        return kNoop
+    end
+
+    if code == KEY_CAPS_LOCK then
+        set_pending_switch(env, "caps", composing)
+        if composing then
+            env.pending_clear_reason = "caps"
+        end
+        return kNoop
+    end
+
+    if code == KEY_EISU_TOGGLE then
+        set_pending_switch(env, "eisu", composing)
+        if composing then
+            env.pending_clear_reason = "eisu"
+        end
+        return kNoop
+    end
+
+    -- Ctrl+W word delete.
+    if code == KEY_W and is_ctrl then
+        if composing then
+            env.pending_clear_reason = "ctrl_w"
+        else
+            if is_ascii then
+                env.en_ctrl_w = env.en_ctrl_w + 1
+            end
+            local ev = {
+                e = "bs",
+                t = now,
+                mode = is_ascii and "en" or "zh",
+                key = "ctrl_w",
+            }
+            local after = now - (env.last_commit_ms or 0)
+            if env.last_commit_ms > 0 and after >= 0 and after <= REGRET_WINDOW_MS then
+                ev.after_ms = after
+                ev.prev_text = env.last_commit_text
+                ev.prev_code = env.last_commit_code
+            end
+            push_event(env, ev)
+        end
+        return kNoop
+    end
+
+    -- BackSpace handling.
+    if code == KEY_BACKSPACE and is_plain_mod then
+        if composing then
+            env.compose_bs = env.compose_bs + 1
+        else
+            if is_ascii then
+                env.en_bs = env.en_bs + 1
+            end
+            local ev = {
+                e = "bs",
+                t = now,
+                mode = is_ascii and "en" or "zh",
+                key = "bs",
+            }
+            local after = now - (env.last_commit_ms or 0)
+            if env.last_commit_ms > 0 and after >= 0 and after <= REGRET_WINDOW_MS then
+                ev.after_ms = after
+                ev.prev_text = env.last_commit_text
+                ev.prev_code = env.last_commit_code
+            end
+            push_event(env, ev)
+        end
+        return kNoop
+    end
+
+    -- Any other ctrl/alt/super combo key (record key name only, never plain chars).
+    local combo = format_hotkey(key)
+    if combo then
+        push_event(env, {
+            e = "hotkey",
+            t = now,
+            k = combo,
+            mode = is_ascii and "en" or "zh",
+            comp = composing or nil,
+        })
+        return kNoop
+    end
+
+    -- English mode: ONLY count plain keys, NEVER store characters.
+    if is_ascii then
+        if is_plain_ascii_key(key) or code == KEY_SPACE then
+            env.en_keys = env.en_keys + 1
+        end
+        flush_buffer(env, false)
+        return kNoop
+    end
+
+    -- Chinese mode: tag likely commit/selection trigger key.
+    if is_plain_mod then
+        if composing then
+            if code == KEY_SPACE then
+                env.last_select_key = "space"
+            elseif code == KEY_SEMICOLON then
+                env.last_select_key = ";"
+            elseif code == KEY_RETURN or code == KEY_KP_ENTER then
+                env.last_select_key = "enter"
+            elseif is_digit_1_to_9(code) then
+                env.last_select_key = string.char(code)
+            elseif is_alpha_lower(code) then
+                -- If this key causes auto-select (4-code unique), sel stays "auto".
+                env.last_select_key = "auto"
+            elseif code == KEY_MINUS or code == KEY_EQUAL or code == KEY_COMMA
+                or code == KEY_PERIOD or code == KEY_PAGE_UP or code == KEY_PAGE_DOWN
+                or code == KEY_BRACKET_LEFT or code == KEY_BRACKET_RIGHT then
+                -- Paging keys do not finalize selection label.
+            else
+                env.last_select_key = "other"
+            end
+        elseif is_alpha_lower(code) then
+            env.last_select_key = "auto"
+        end
+    end
+
+    flush_buffer(env, false)
+    return kNoop
+end
+
+return M
