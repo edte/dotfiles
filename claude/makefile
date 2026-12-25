@@ -13,11 +13,11 @@ define link
 	ln -sf $(1) $(2)
 endef
 
-# Helper: deploy skills to target directory
+# Helper: deploy skills to target directory without deleting unmanaged dirs (e.g. ~/.codex/skills/.system)
 define deploy_skills
-	rm -rf $(1)/skills
 	mkdir -p $(1)/skills
-	stow skills -t $(1)/skills
+	find $(1)/skills -maxdepth 1 -type l ! -exec test -e {} \; -exec sh -c 'case "$$(readlink "$$1")" in *dotfiles/claude/skills/*) rm -f "$$1" ;; esac' _ {} \;
+	stow -R skills -t $(1)/skills
 endef
 
 .PHONY: all codebuddy claude claude-internal codex codex-internal agy agy-sync-trust clean
