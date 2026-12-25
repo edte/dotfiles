@@ -62,7 +62,9 @@ awk -F '\t' -v OFS='\t' -v stats_file="$stats_file" -v events_file="$events_file
         key = display
         sub(/: .*/, "", key)
 
-        if (state == "done" || state == "error") {
+        if (state == "waiting") {
+            prio = 4
+        } else if (state == "done" || state == "error") {
             prio = 3
         } else if (state == "running") {
             prio = 2

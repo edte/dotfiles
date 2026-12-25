@@ -30,7 +30,9 @@ fi
 if [ "$prev_state" = "done" ] || [ "$prev_state" = "error" ]; then
     tmux switch-client -t "$prev_wid" \
         \; set-option -w -t "$prev_wid" @agent_state idle \
-        \; set-option -g @last_window_id "$current_wid"
+        \; set-option -w -t "$prev_wid" @agent_state_ts "$(date +%s)" \
+        \; set-option -g @last_window_id "$current_wid" \
+        \; refresh-client -S 2>/dev/null || true
 else
     tmux switch-client -t "$prev_wid" \
         \; set-option -g @last_window_id "$current_wid"

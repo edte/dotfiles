@@ -47,7 +47,7 @@ setw -g window-status-format ''
 # 仅显示当前窗口的名称，不显示窗口索引
 setw -g window-status-current-format '#[fg=colour222,bg=colour238] #W #[fg=colour238,bg=colour235]'
 
-set -g status-right '#[fg=colour238,bg=colour235,nobold,nounderscore,noitalics]#[fg=colour222,bg=colour238] %Y-%m-%d %H:%M #[fg=colour154,bg=colour238,nobold,nounderscore,noitalics]'
+set -g status-right '#[fg=colour222,bg=default]#(~/dotfiles/tmux/scripts/agent_status.sh)#[fg=colour238,bg=colour235,nobold,nounderscore,noitalics]#[fg=colour222,bg=colour238] %Y-%m-%d %H:%M #[fg=colour154,bg=colour238,nobold,nounderscore,noitalics]'
 
 # set -g default-command "reattach-to-user-namespace -l $SHELL"
 

@@ -14,19 +14,34 @@
         "timeout": 5
       }
     ],
+    "PreToolUse": [
+      {
+        "matcher": "ask_question",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/dotfiles/tmux/scripts/agent_state.sh waiting",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "ask_question",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/dotfiles/tmux/scripts/agent_state.sh pre_invocation",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "type": "command",
         "command": "~/dotfiles/tmux/scripts/agent_state.sh stop",
-        "timeout": 5
-      }
-    ]
-  },
-  "rex": {
-    "SessionStart": [
-      {
-        "type": "command",
-        "command": "/bin/sh -c 'rex __internal session-start --agent agy --feature-session-naming=false 2>/dev/null || true'",
         "timeout": 5
       }
     ]

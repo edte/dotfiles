@@ -1,12 +1,12 @@
 #!/bin/bash
 
-# Update tmux window @agent_state from agy lifecycle hooks.
-# Usage: agent_state.sh <session_start|pre_invocation|stop|clear>
+# Update tmux window @agent_state (and @agent_state_ts) from agy lifecycle hooks.
+# Usage: agent_state.sh <session_start|pre_invocation|waiting|stop|clear>
 
 mode="${1:-}"
 
 emit_ok() {
-    if [ "$mode" = "stop" ]; then
+    if [ "$mode" = "stop" ] || [ "$mode" = "waiting" ]; then
         printf '{"decision":"allow"}\n'
     else
         printf '{}\n'
@@ -19,7 +19,17 @@ if [ -z "${TMUX_PANE:-}" ]; then
 fi
 
 set_state() {
-    tmux set-option -w -t "$TMUX_PANE" @agent_state "$1" 2>/dev/null || true
+    local new_state="$1"
+    local old_state old_ts sep=$'\x1f'
+    IFS="$sep" read -r old_state old_ts < <(
+        tmux display-message -p -t "$TMUX_PANE" "#{@agent_state}${sep}#{@agent_state_ts}" 2>/dev/null || true
+    )
+    if [ "$old_state" = "$new_state" ] && [ -n "$old_ts" ]; then
+        return 0
+    fi
+    tmux set-option -w -t "$TMUX_PANE" @agent_state "$new_state" \
+        \; set-option -w -t "$TMUX_PANE" @agent_state_ts "$(date +%s)" \
+        \; refresh-client -S 2>/dev/null || true
 }
 
 case "$mode" in
@@ -28,6 +38,9 @@ case "$mode" in
         ;;
     pre_invocation)
         set_state "running"
+        ;;
+    waiting)
+        set_state "waiting"
         ;;
     stop)
         payload=$(cat 2>/dev/null || true)
