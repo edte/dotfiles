@@ -136,6 +136,14 @@ def analyze(events, code_to_words, word_to_codes):
     punct_commits = len(all_commits) - len(commits)
     clears = [e for e in events if e.get("e") == "clear"]
     bs_events = [e for e in events if e.get("e") == "bs"]
+    ghost_spaces = [e for e in events if e.get("e") == "ghost_space"]
+    ghost_swallowed = [e for e in ghost_spaces if e.get("swallowed")]
+    ghost_passed = [e for e in ghost_spaces if not e.get("swallowed")]
+    ghost_words = collections.Counter(
+        (e.get("prev_text", ""), e.get("prev_code", ""))
+        for e in ghost_swallowed
+        if e.get("prev_text")
+    )
     raw_switches = [e for e in events if e.get("e") == "switch"]
     # Separate system/app_options sync switches (by=other) from active key switches.
     switches = [e for e in raw_switches if e.get("by", "other") != "other"]
@@ -384,6 +392,9 @@ def analyze(events, code_to_words, word_to_codes):
         "regret_count": len(seen_regrets),
         "regret_keys": regret_keys,
         "regret_words": regret_words.most_common(10),
+        "ghost_space_swallowed": len(ghost_swallowed),
+        "ghost_space_passed": len(ghost_passed),
+        "ghost_space_words": ghost_words.most_common(8),
         "sw_total": len(switches),
         "ignored_init_switches": ignored_init_switches,
         "ignored_mid_switches": ignored_mid_switches,
@@ -440,6 +451,14 @@ def render_report(stats, label):
     if stats["bs_codes_top"]:
         bc = ", ".join(f"{c}:{n}" for c, n in stats["bs_codes_top"])
         lines.append(f"  易错编码(编码中退格/删空): {bc}")
+    if stats["ghost_space_swallowed"] or stats["ghost_space_passed"]:
+        lines.append(
+            f"  自动上屏后多余空格: 已拦截 {stats['ghost_space_swallowed']} 次 (≤300ms)"
+            f" | 放行 {stats['ghost_space_passed']} 次 (300~1000ms)"
+        )
+        if stats["ghost_space_words"]:
+            gw = ", ".join(f"{w}({c}):{n}" for (w, c), n in stats["ghost_space_words"])
+            lines.append(f"  常多按空格词: {gw}")
 
     lines.append("")
     lines.append("【3. 中英文切换】")
