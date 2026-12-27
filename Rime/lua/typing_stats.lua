@@ -21,6 +21,8 @@ local KEY_SHIFT_L = 0xffe1
 local KEY_SHIFT_R = 0xffe2
 local KEY_CAPS_LOCK = 0xffe5
 local KEY_EISU_TOGGLE = 0xff30
+local KEY_F18 = 0xffcf
+local KEY_F19 = 0xffd0
 local KEY_W = 0x77
 local KEY_MINUS = 0x2d
 local KEY_EQUAL = 0x3d
@@ -585,6 +587,24 @@ function M.func(key, env)
         set_pending_switch(env, "eisu", composing)
         if composing then
             env.pending_clear_reason = "eisu"
+        end
+        return kNoop
+    end
+
+    -- Karabiner Left Command tap (F18 -> force EN) / Right Command tap (F19 -> force ZH).
+    if code == KEY_F18 and is_plain_mod and not key:shift() then
+        if not is_ascii then
+            set_pending_switch(env, "cmd_l", composing)
+        end
+        if composing then
+            env.pending_clear_reason = "cmd_l"
+        end
+        return kNoop
+    end
+
+    if code == KEY_F19 and is_plain_mod and not key:shift() then
+        if is_ascii then
+            set_pending_switch(env, "cmd_r", composing)
         end
         return kNoop
     end
