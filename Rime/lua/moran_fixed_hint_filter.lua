@@ -310,35 +310,37 @@ function M.func(translation, env)
         end
 
         local base_comment = cand.comment or ""
+        local qchint = get_quickcode_hint(all_codes, preedit, text_len, env)
 
-        -- 单字且开启拆字提示：按当前读音的真实编码校准辅助码提示
+        -- 单字且开启拆字提示：
+        -- 1 码（一简字）或已有更短简码时，隐藏拆字提示减少干扰；
+        -- 其余情况按当前读音的真实编码校准辅助码提示。
         if text_len == 1 and chaifen_on then
             local cf_entries, other_comment = extract_chaifen(base_comment)
-            local cur_codes = {}
-            if #preedit >= 2 then
+            if #preedit == 1 or qchint then
+                base_comment = other_comment
+            else
+                local cur_codes = {}
                 local py = preedit:sub(1, 2)
                 for _, code in ipairs(all_codes) do
                     if #code >= 2 and code:sub(1, 2) == py then
                         table.insert(cur_codes, code)
                     end
                 end
-            else
-                cur_codes = all_codes
-            end
 
-            if #cur_codes > 0 then
-                local accurate = build_accurate_chaifen(cur_codes, cf_entries)
-                if #other_comment > 0 and #accurate > 0 then
-                    base_comment = accurate .. " " .. other_comment
-                elseif #accurate > 0 then
-                    base_comment = accurate
-                else
-                    base_comment = other_comment
+                if #cur_codes > 0 then
+                    local accurate = build_accurate_chaifen(cur_codes, cf_entries)
+                    if #other_comment > 0 and #accurate > 0 then
+                        base_comment = accurate .. " " .. other_comment
+                    elseif #accurate > 0 then
+                        base_comment = accurate
+                    else
+                        base_comment = other_comment
+                    end
                 end
             end
         end
 
-        local qchint = get_quickcode_hint(all_codes, preedit, text_len, env)
         local final_comment = base_comment
         if qchint then
             local qc_str = env.indicator .. qchint
