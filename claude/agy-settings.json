@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/settings.json",
   "allowNonWorkspaceAccess": true,
   "enableTerminalSandbox": true,
-  "model": "Gemini Helium (High)",
+  "model": "Gemini Neon (High)",
   "pickerGrouping": "grouped",
   "showTips": false,
   "statusLine": {
@@ -95,7 +95,8 @@
     "/Users/edte/go/src/wns_project/application/push/push_provider",
     "/Users/edte/go/src/wns_project/application/push/wns_app_feedback",
     "/Users/edte/go/src/wns_project/jce",
-    "/Users/edte/go/src/wns_project/jce/push"
+    "/Users/edte/go/src/wns_project/jce/push",
+    "/Users/edte/dotfiles/keyboard"
   ],
   "verbosity": "high"
 }
