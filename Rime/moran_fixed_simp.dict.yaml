@@ -978,8 +978,8 @@ A站	avj
 波尔卡	bek
 伯尔尼	ben
 包二奶	ben
-补发	bf
 本	bf
+补发	bf
 并非	bf
 本	bfa
 本案	bfan
@@ -4081,6 +4081,7 @@ CD机	cdj
 苍蝇	chyy
 藏在	chzl
 藏踪	chzs
+词	ci
 次	ci	cidq
 此	ci
 慈爱	ciai
@@ -6913,6 +6914,7 @@ C语言	cyy
 但总	djzs
 但最	djzv
 到	dk
+岛	dk
 到案	dkan
 刀疤	dkba
 导标	dkbc
@@ -15243,6 +15245,7 @@ H股	hgu
 汉族	hjzu
 酣醉	hjzv
 好	hk
+号	hk
 好啊	hkaa
 毫安	hkan
 皓	hkb
@@ -16884,6 +16887,8 @@ H盘	hpj
 回嘴	hvzv
 悔罪	hvzv
 话	hw
+花	hw
+画	hw
 画	hwa
 红卫兵	hwb
 华表	hwbc
@@ -18757,8 +18762,8 @@ H盘	hpj
 禅宗	ijzs
 缠足	ijzu
 馋嘴	ijzv
-抄	ik
 超	ik
+抄	ik
 触控板	ikb
 超拔	ikba
 超标	ikbc
@@ -21117,6 +21122,7 @@ I盘	ipj
 纪律性	jlx
 教练员	jly
 举例子	jlz
+键	jm
 建	jm
 间	jm
 柬	jma
@@ -24898,8 +24904,8 @@ Keynote	knt
 口头上	ktu
 开拓型	ktx
 口头语	kty
-酷	ku
 库	ku
+酷	ku
 酷爱	kuai
 苦熬	kuao
 窟	kub
@@ -25631,8 +25637,8 @@ Keynote	knt
 料子	lczi
 撂在	lczl
 僚佐	lczo
-量	ld
 两	ld
+量	ld
 两	lda
 两岸	ldan
 两把	ldba
@@ -27368,8 +27374,8 @@ Keynote	knt
 轮子	lpzi
 轮作	lpzo
 论罪	lpzv
+留	lq
 流	lq
-力气	lq
 瘤	lqb
 老前辈	lqb
 刘邦	lqbh
@@ -28534,6 +28540,7 @@ Keynote	knt
 么	m	meps
 没	m	mzdu
 吗	ma
+码	ma
 马	maa
 马鞍	maan
 码表	mabc
@@ -33344,6 +33351,7 @@ PDF	pdf
 脾脏	pizh
 痞子	pizi
 坯子	pizi
+判	pj
 盘	pj
 爿	pja
 判案	pjan
@@ -34940,7 +34948,7 @@ PVP	pvp
 氰化物	qhw
 亲和性	qhx
 起	qi
-清楚	qi
+器	qi
 七	qia
 亟	qiaa
 丌	qiaa
@@ -35369,7 +35377,7 @@ PVP	pvp
 千里眼	qly
 清凉油	qly
 前	qm
-前面	qm
+钱	qm
 欠安	qman
 骞	qmb
 铅笔	qmbi
@@ -36672,6 +36680,8 @@ PVP	pvp
 茄子	qxzi
 窃贼	qxzz
 请	qy
+清	qy
+情	qy
 情爱	qyai
 请安	qyan
 顷	qyb
@@ -39838,8 +39848,8 @@ SD卡	sdk
 投资	tbzi
 头子	tbzi
 投足	tbzu
-调	tc
 条	tc
+调	tc
 条案	tcan
 窕	tcb
 跳板	tcbj
@@ -40475,8 +40485,8 @@ SD卡	sdk
 逖	tizd
 梯子	tizi
 提早	tizk
-弹	tj
 谈	tj
+弹	tj
 探案	tjan
 贪	tjb
 炭笔	tjbi
@@ -41943,8 +41953,8 @@ SD卡	sdk
 土造	tuzk
 屠宰	tuzl
 土族	tuzu
-推	tv
 退	tv
+推	tv
 团支部	tvb
 退避	tvbi
 颓败	tvbl
@@ -44945,8 +44955,8 @@ U盘	upj
 晒太阳	uty
 渗透压	uty
 收摊子	utz
-数	uu
 书	uu
+数	uu
 试试	uu
 束	uua
 丨	uuaa
@@ -45213,6 +45223,7 @@ U盘	upj
 数组	uuzu
 赎罪	uuzv
 谁	uv
+睡	uv
 水	uv
 水	uva
 时装表	uvb
@@ -46731,6 +46742,7 @@ U盘	upj
 长在	vhzl
 张嘴	vhzv
 只	vi
+指	vi
 治	vi
 止	via
 止	viaa
@@ -48838,7 +48850,7 @@ U盘	upj
 我已经	wej
 沃尔玛	wem
 问	wf
-无非	wf
+文	wf
 文案	wfan
 瘟	wfb
 无纺布	wfb
@@ -49223,6 +49235,7 @@ U盘	upj
 微程序	wix
 文昌鱼	wiy
 完	wj
+玩	wj
 万	wja
 晚安	wjan
 宛	wjb
@@ -50549,6 +50562,7 @@ Word	wrd
 西班牙	xby
 下辈子	xbz
 小	xc	xcad
+肖	xc
 笑	xc
 小爱	xcai
 销案	xcan
@@ -51620,6 +51634,7 @@ Word	wrd
 叙利亚	xly
 新路子	xlz
 先	xm
+线	xm
 下面	xm
 见	xma
 险隘	xmai
@@ -53469,8 +53484,8 @@ Word	wrd
 谢罪	xxzv
 躞	xxzx
 躞	xxzy
-星	xy
 行	xy
+星	xy
 行啊	xyaa
 性爱	xyai
 兴	xyb
