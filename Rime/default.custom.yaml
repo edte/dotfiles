@@ -29,5 +29,4 @@ patch:
       - key_bindings:/move_by_word_with_tab
       - key_bindings:/numbered_mode_switch
   "key_binder/bindings/+":
-    - { when: always, accept: Control+space, toggle: ascii_mode }
     - { when: always, accept: Control+period, toggle: ascii_punct }

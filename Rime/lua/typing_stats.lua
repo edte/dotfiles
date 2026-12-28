@@ -289,10 +289,12 @@ local function reset_compose(env)
     env.compose_start_ms = nil
     env.compose_bs = 0
     env.last_code = ""
+    env.peak_code = ""
     env.last_sel_idx = 0
     env.last_page = 0
     env.page_turns = 0
     env.last_select_key = nil
+    env.last_semicolon_ms = 0
 end
 
 local function is_plain_ascii_key(key)
@@ -334,6 +336,9 @@ local function snapshot_compose(env, context)
     local inp = context.input or ""
     if #inp > 0 then
         env.last_code = inp
+        if #inp >= #(env.peak_code or "") then
+            env.peak_code = inp
+        end
     end
     local comp = context.composition
     if comp and not comp:empty() then
@@ -413,10 +418,14 @@ function M.init(env)
                     if env.compose_bs > 0 and reason == "other" then
                         reason = "bs_empty"
                     end
+                    local cleared_code = env.last_code
+                    if reason == "bs_empty" and #(env.peak_code or "") > #cleared_code then
+                        cleared_code = env.peak_code
+                    end
                     push_event(env, {
                         e = "clear",
                         t = t,
-                        code = env.last_code,
+                        code = cleared_code,
                         bs = env.compose_bs,
                         dur = env.compose_start_ms and (t - env.compose_start_ms) or 0,
                         reason = reason,
@@ -583,14 +592,6 @@ function M.func(key, env)
     end
 
     -- Switch trigger keys (before vim_mode / ascii_composer act on them).
-    if code == KEY_SPACE and is_ctrl then
-        set_pending_switch(env, "ctrl_space", composing)
-        if composing then
-            env.pending_clear_reason = "ctrl_space"
-        end
-        return kNoop
-    end
-
     if code == KEY_ESCAPE then
         bump_func_key(is_ascii, "esc")
         if not is_ascii and ctx:get_option("vim_mode") then
@@ -727,24 +728,34 @@ function M.func(key, env)
         if composing then
             if code == KEY_SPACE then
                 env.last_select_key = "space"
+                env.last_semicolon_ms = 0
             elseif code == KEY_SEMICOLON then
                 env.last_select_key = ";"
+                env.last_semicolon_ms = now
             elseif code == KEY_RETURN or code == KEY_KP_ENTER then
                 env.last_select_key = "enter"
+                env.last_semicolon_ms = 0
             elseif is_digit_1_to_9(code) then
-                env.last_select_key = string.char(code)
+                -- Preserve ";" when key_binder re-dispatches "2" for semicolon-as-2nd.
+                if not (code == 0x32 and env.last_select_key == ";" and (now - (env.last_semicolon_ms or 0)) <= 50) then
+                    env.last_select_key = string.char(code)
+                    env.last_semicolon_ms = 0
+                end
             elseif is_alpha_lower(code) then
                 -- If this key causes auto-select (4-code unique), sel stays "auto".
                 env.last_select_key = "auto"
+                env.last_semicolon_ms = 0
             elseif code == KEY_MINUS or code == KEY_EQUAL or code == KEY_COMMA
                 or code == KEY_PERIOD or code == KEY_PAGE_UP or code == KEY_PAGE_DOWN
                 or code == KEY_BRACKET_LEFT or code == KEY_BRACKET_RIGHT then
                 -- Paging keys do not finalize selection label.
             else
                 env.last_select_key = "other"
+                env.last_semicolon_ms = 0
             end
         elseif is_alpha_lower(code) then
             env.last_select_key = "auto"
+            env.last_semicolon_ms = 0
         end
     end
 

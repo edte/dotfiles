@@ -130,15 +130,6 @@ function M.func(key, env)
         return kAccepted
     end
 
-    -- Ctrl+Space: clear composing box before toggling ascii_mode
-    if code == KEY_SPACE and key:ctrl() and not key:alt() and not key:super() and not key:shift() then
-        if context:is_composing() then
-            context:clear()
-        end
-        context:set_option("ascii_mode", not context:get_option("ascii_mode"))
-        return kAccepted
-    end
-
     -- Ctrl+W:
     --   composing -> clear box first
     --   terminal (vim_mode=true) -> passthrough Ctrl+W natively

@@ -69,7 +69,7 @@
                         ]
                     },
                     {
-                        "description": "Tap Left Command for English (F18), Right Command for Chinese (F19)",
+                        "description": "Tap Left Command for English (F18), Press Right Command for Chinese (F19)",
                         "manipulators": [
                             {
                                 "from": {
@@ -92,11 +92,7 @@
                                         "optional": ["caps_lock"]
                                     }
                                 },
-                                "parameters": {
-                                    "basic.to_if_alone_timeout_milliseconds": 500
-                                },
-                                "to": [{ "key_code": "right_command" }],
-                                "to_if_alone": [{ "key_code": "f19" }],
+                                "to": [{ "key_code": "f19", "repeat": false }],
                                 "type": "basic"
                             }
                         ]

@@ -190,10 +190,11 @@ def analyze(events, code_to_words, word_to_codes):
     for e in commits:
         sel = e.get("sel", "auto")
         idx = e.get("idx", 0)
-        if sel == ";":
-            idx = 1
-        elif sel.isdigit() and "1" <= sel <= "9":
-            idx = int(sel) - 1
+        if idx == 0:
+            if sel == ";":
+                idx = 1
+            elif sel.isdigit() and "1" <= sel <= "9":
+                idx = int(sel) - 1
         if idx == 0:
             idx_buckets["首选(1)"] += 1
         elif idx == 1:
@@ -315,7 +316,12 @@ def analyze(events, code_to_words, word_to_codes):
             bs_codes[e["code"]] += e["bs"]
     for e in clears:
         if e.get("reason") == "bs_empty" and e.get("code"):
-            bs_codes[e["code"]] += max(1, e.get("bs", 1))
+            code = e["code"]
+            bs_cnt = e.get("bs", 1)
+            # Skip legacy truncated bs_empty logs where multiple backspaces left only 1 char.
+            if len(code) == 1 and bs_cnt > 1:
+                continue
+            bs_codes[code] += max(1, bs_cnt)
 
     # Hotkey usage (merge explicit hotkey events + ctrl+space + ctrl+w without double counting)
     hotkey_stats = collections.defaultdict(lambda: [0, 0, 0])  # total, zh, en
