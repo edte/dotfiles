@@ -3,6 +3,8 @@
 # squirrel.custom.yaml 鼠须管 (Mac 版本) 设置哪些软件默认英文输入，输入法皮肤等
 
 patch:
+  show_notifications_when: never
+
   style:
     color_scheme: clean_light                 # 极简纯净白底（无高亮色块，靠系统蓝高亮首项文字）
     candidate_list_layout: stacked            # 垂直排列
@@ -67,5 +69,6 @@ patch:
     ascii_mode: true
   app_options/com.cmuxterm.app:
     ascii_mode: true
+    vim_mode: true
   app_options/com.apple.loginwindow:
     ascii_mode: true

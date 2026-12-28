@@ -21,6 +21,8 @@ local KEY_SHIFT_L = 0xffe1
 local KEY_SHIFT_R = 0xffe2
 local KEY_CAPS_LOCK = 0xffe5
 local KEY_EISU_TOGGLE = 0xff30
+local KEY_F18 = 0xffcf
+local KEY_F19 = 0xffd0
 local KEY_W = 0x77
 local KEY_MINUS = 0x2d
 local KEY_EQUAL = 0x3d
@@ -117,6 +119,8 @@ local KEYS_FLUSH_INTERVAL_MS = 60000
 local SWITCH_REASON_TTL_MS = 1500
 local REGRET_WINDOW_MS = 5000
 local INIT_SYNC_WINDOW_MS = 100
+local AUTO_SPACE_DEBOUNCE_MS = 300
+local AUTO_SPACE_OBSERVE_MS = 1000
 
 -- Process-wide shared buffer so multi-app sessions flush in strict chronological order.
 local shared_buf = {}
@@ -380,6 +384,7 @@ function M.init(env)
     env.last_commit_ms = 0
     env.last_commit_text = nil
     env.last_commit_code = nil
+    env.last_commit_auto = false
     env.pending_clear_reason = nil
     env.commit_just_happened = false
 
@@ -455,6 +460,9 @@ function M.init(env)
             env.last_commit_ms = t
             env.last_commit_text = text
             env.last_commit_code = code
+            env.last_commit_auto = (sel == "auto" and #code >= 4)
+        else
+            env.last_commit_auto = false
         end
         env.commit_just_happened = true
     end)
@@ -552,6 +560,28 @@ function M.func(key, env)
     -- Any other keypress cancels a pending Shift tap.
     env.shift_candidate = nil
 
+    -- Track accidental Space right after a 4-code auto-commit (matches vim_mode.lua debounce).
+    if code == KEY_SPACE and is_plain_mod and not key:shift() then
+        if not is_ascii and not composing and env.last_commit_auto then
+            local after = now - (env.last_commit_ms or 0)
+            env.last_commit_auto = false
+            if after >= 0 and after <= AUTO_SPACE_OBSERVE_MS then
+                push_event(env, {
+                    e = "ghost_space",
+                    t = now,
+                    after_ms = after,
+                    prev_text = env.last_commit_text,
+                    prev_code = env.last_commit_code,
+                    swallowed = (after <= AUTO_SPACE_DEBOUNCE_MS),
+                })
+            end
+            return kNoop
+        end
+        env.last_commit_auto = false
+    elseif not MODIFIER_KEYS[code] then
+        env.last_commit_auto = false
+    end
+
     -- Switch trigger keys (before vim_mode / ascii_composer act on them).
     if code == KEY_SPACE and is_ctrl then
         set_pending_switch(env, "ctrl_space", composing)
@@ -585,6 +615,24 @@ function M.func(key, env)
         set_pending_switch(env, "eisu", composing)
         if composing then
             env.pending_clear_reason = "eisu"
+        end
+        return kNoop
+    end
+
+    -- Karabiner Left Command tap (F18 -> force EN) / Right Command tap (F19 -> force ZH).
+    if code == KEY_F18 and is_plain_mod and not key:shift() then
+        if not is_ascii then
+            set_pending_switch(env, "cmd_l", composing)
+        end
+        if composing then
+            env.pending_clear_reason = "cmd_l"
+        end
+        return kNoop
+    end
+
+    if code == KEY_F19 and is_plain_mod and not key:shift() then
+        if is_ascii then
+            set_pending_switch(env, "cmd_r", composing)
         end
         return kNoop
     end
