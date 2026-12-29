@@ -1,5 +1,6 @@
 local SEND_OPT_BS = (os.getenv("HOME") or "") .. "/Library/Rime/tools/send_opt_bs"
 local TMUX_ROOT_ACTION = (os.getenv("HOME") or "") .. "/dotfiles/tmux/scripts/rime_tmux_action.sh"
+local SYNC_RIME_CTX = (os.getenv("HOME") or "") .. "/dotfiles/tmux/scripts/sync_rime_ctx.sh"
 local TERM_CTX_PREFIX = "/tmp/rime_term_ctx_"
 
 local TERM_APP_OPTIONS = {
@@ -11,6 +12,10 @@ local kNoop = 2
 
 local KEY_SPACE = 0x20
 local KEY_ESCAPE = 0xff1b
+local KEY_RETURN = 0xff0d
+local KEY_KP_ENTER = 0xff8d
+local KEY_C = 0x63
+local KEY_D = 0x64
 local KEY_W = 0x77
 local KEY_F18 = 0xffcf
 local KEY_F19 = 0xffd0
@@ -139,10 +144,8 @@ function M.init(env)
     end)
 
     env.option_conn = ctx.option_update_notifier:connect(function(c, name)
-        if name == "vim_mode" or name == "term_app_kitty" then
-            if c:get_option("vim_mode") and get_term_app(c) then
-                sync_term_ctx(env, c, true)
-            end
+        if name == "term_app_kitty" and get_term_app(c) then
+            sync_term_ctx(env, c, true)
         end
     end)
 end
@@ -167,13 +170,15 @@ function M.func(key, env)
     local context = env.engine.context
     local code = key.keycode
     local no_mods = not key:ctrl() and not key:alt() and not key:super() and not key:shift()
-    local is_vim_mode = context:get_option("vim_mode") and true or false
+    local is_ctrl_only = key:ctrl() and not key:alt() and not key:super() and not key:shift()
+    local term_app = get_term_app(context)
+    local is_terminal = (context:get_option("vim_mode") and true or false) or (term_app ~= nil)
 
     -- F18 (0xffcf, from Karabiner Left Command tap): force English (idempotent)
     if code == KEY_F18 and no_mods then
         env.auto_commit_ms = 0
         env.last_trigger = "other"
-        if is_vim_mode then
+        if term_app then
             sync_term_ctx(env, context, false)
         end
         if context:is_composing() then
@@ -189,7 +194,7 @@ function M.func(key, env)
     if code == KEY_F19 and no_mods then
         env.auto_commit_ms = 0
         env.last_trigger = "other"
-        if is_vim_mode then
+        if term_app then
             sync_term_ctx(env, context, false)
         end
         if context:get_option("ascii_mode") then
@@ -202,17 +207,49 @@ function M.func(key, env)
     if code == KEY_ESCAPE then
         env.auto_commit_ms = 0
         env.last_trigger = "other"
-        if is_vim_mode then
-            sync_term_ctx(env, context, false)
-            if not is_agent_ctx(env.last_term_ctx) and not context:get_option("ascii_mode") then
+        if term_app then
+            local ctx_str = read_term_ctx(term_app)
+            if not is_agent_ctx(ctx_str) then
+                if ctx_str then
+                    env.last_term_ctx = ctx_str
+                    env.term_ctx_inited = true
+                end
+                if not context:get_option("ascii_mode") then
+                    context:set_option("ascii_mode", true)
+                end
+            end
+        elseif is_terminal then
+            if not context:get_option("ascii_mode") then
                 context:set_option("ascii_mode", true)
             end
         end
         return kNoop
     end
 
+    -- Terminal tmux root shortcuts (Ctrl+G/H/L/Y): handle before sync_term_ctx to avoid en->zh->en bounce.
+    if is_ctrl_only and term_app then
+        local ctrl_char = TMUX_PASSTHROUGH_CTRL_KEYS[code]
+        if ctrl_char then
+            env.auto_commit_ms = 0
+            env.last_trigger = "other"
+            -- Ctrl+Y enters tmux copy-mode: snapshot ctx without switching to ZH, then force ASCII immediately.
+            if ctrl_char == "y" then
+                sync_term_ctx(env, context, false)
+                if not context:get_option("ascii_mode") then
+                    context:set_option("ascii_mode", true)
+                end
+            end
+            if context:is_composing() then
+                context:clear()
+                os.execute(TMUX_ROOT_ACTION .. " " .. term_app .. " " .. ctrl_char .. " >/dev/null 2>&1 &")
+                return kAccepted
+            end
+            return kNoop
+        end
+    end
+
     -- Sync terminal agent/shell/copy context before handling the first key in a new pane.
-    if is_vim_mode and not MODIFIER_KEYS[code] then
+    if term_app and not MODIFIER_KEYS[code] then
         sync_term_ctx(env, context, true)
     end
 
@@ -241,34 +278,24 @@ function M.func(key, env)
         end
     end
 
-    -- Ctrl+W / tmux root shortcuts (Ctrl+G/H/L/Y):
-    local is_ctrl_only = key:ctrl() and not key:alt() and not key:super() and not key:shift()
-    if is_ctrl_only and is_vim_mode then
-        local term_app = get_term_app(context)
-        local ctrl_char = term_app and TMUX_PASSTHROUGH_CTRL_KEYS[code]
-        if ctrl_char then
-            -- Ctrl+Y enters tmux copy-mode: switch to ASCII immediately so fast j/k scrolling never types Chinese.
-            if ctrl_char == "y" and not context:get_option("ascii_mode") then
-                context:set_option("ascii_mode", true)
-            end
-            if context:is_composing() then
-                context:clear()
-                os.execute(TMUX_ROOT_ACTION .. " " .. term_app .. " " .. ctrl_char .. " >/dev/null 2>&1 &")
-                return kAccepted
-            end
-            return kNoop
+    -- Probe in-pane command transitions (shell <-> agy/codex) even for long-lived shells without new zsh hooks.
+    if term_app then
+        local is_submit_enter = no_mods and (code == KEY_RETURN or code == KEY_KP_ENTER) and not context:is_composing()
+        local is_agent_exit = is_ctrl_only and (code == KEY_C or code == KEY_D) and is_agent_ctx(env.last_term_ctx)
+        if is_submit_enter or is_agent_exit then
+            os.execute(SYNC_RIME_CTX .. " --probe " .. term_app .. " >/dev/null 2>&1 &")
         end
     end
 
     -- Ctrl+W:
     --   composing -> clear box first
-    --   terminal (vim_mode=true) -> passthrough Ctrl+W natively
+    --   terminal (vim_mode/term_app) -> passthrough Ctrl+W natively
     --   GUI app (Chinese or English) -> send Option+BackSpace (native macOS word delete)
     if code == KEY_W and is_ctrl_only then
         if context:is_composing() then
             context:clear()
         end
-        if is_vim_mode then
+        if is_terminal then
             return kNoop
         end
         os.execute(SEND_OPT_BS .. " &")

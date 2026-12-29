@@ -2,16 +2,37 @@
 
 # Sync active tmux pane context to per-terminal /tmp/rime_term_ctx_<app> for Rime lua/vim_mode.lua.
 # Format: "<pane_id>:<mode>" where mode is "agent" | "copy" | "shell".
-# Per-terminal files prevent a tmux agent in kitty from polluting WeTERM/cmux.
+# Per-terminal files prevent a tmux agent in kitty from polluting WeTERM/Rex.
 # Usage:
-#   sync_rime_ctx.sh                     # sync active client(s) per terminal app
-#   sync_rime_ctx.sh --from-pane <id>    # only update terminal(s) whose active pane is <id>
+#   sync_rime_ctx.sh                                       # sync active client(s) per terminal app
+#   sync_rime_ctx.sh --from-pane <id> [--mode agent|shell] # only update terminal(s) whose active pane is <id>
+#   sync_rime_ctx.sh --probe <app>                         # debounced short poll for in-pane command transitions
 
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+
 from_pane=""
-if [ "${1:-}" = "--from-pane" ]; then
-    from_pane="${2:-}"
-fi
+force_mode=""
+probe_app=""
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --from-pane)
+            from_pane="${2:-}"
+            shift 2
+            ;;
+        --mode)
+            force_mode="${2:-}"
+            shift 2
+            ;;
+        --probe)
+            probe_app="${2:-}"
+            shift 2
+            ;;
+        *)
+            shift
+            ;;
+    esac
+done
 
 resolve_term_app() {
     local pid="$1" ppid comm lower depth=0
@@ -31,30 +52,46 @@ resolve_term_app() {
     return 1
 }
 
-write_pane_ctx() {
-    local app="$1" active_pane="$2"
-    local ctx_file="/tmp/rime_term_ctx_${app}"
-    local sep=$'\x1f'
-    local pane_info pane_cmd pane_in_mode pane_is_agent pane_pid mode ctx tmp
+LAST_PANE_CMD=""
 
+write_pane_ctx() {
+    local app="$1" active_pane="$2" override_mode="${3:-}"
+    local ctx_file="/tmp/rime_term_ctx_${app}"
+    local pane_info pane_cmd pane_in_mode pane_is_agent pane_agent_ts pane_pid mode ctx tmp now_ts
+
+    # Use printable '|' delimiter: tmux display-message replaces control chars (like \x1f or \t)
+    # with '_' under Squirrel's minimal C-locale environment. Keep pane_current_command last.
     pane_info=$(
         tmux display-message -p -t "$active_pane" \
-            "#{pane_current_command}${sep}#{pane_in_mode}${sep}#{@pane_is_agent}${sep}#{pane_pid}" 2>/dev/null || true
+            "#{pane_in_mode}|#{@pane_is_agent}|#{@pane_agent_ts}|#{pane_pid}|#{pane_current_command}" 2>/dev/null || true
     )
     [ -n "$pane_info" ] || return 0
 
-    IFS="$sep" read -r pane_cmd pane_in_mode pane_is_agent pane_pid <<< "$pane_info"
+    IFS='|' read -r pane_in_mode pane_is_agent pane_agent_ts pane_pid pane_cmd <<< "$pane_info"
+    LAST_PANE_CMD="$pane_cmd"
 
     mode="shell"
     if [ "$pane_in_mode" = "1" ]; then
         mode="copy"
+    elif [ "$override_mode" = "agent" ] || [ "$override_mode" = "shell" ]; then
+        mode="$override_mode"
     else
         case "$pane_cmd" in
             agy|codex|codex-*)
                 mode="agent"
                 ;;
             zsh|bash|sh|fish|vim|nvim)
-                mode="shell"
+                # Keep "agent" briefly right after zsh preexec launches agy/codex before exec updates pane_current_command.
+                now_ts=$(date +%s)
+                if [ "$pane_is_agent" = "1" ] && [[ "$pane_agent_ts" =~ ^[0-9]+$ ]] && [ $((now_ts - pane_agent_ts)) -ge 0 ] && [ $((now_ts - pane_agent_ts)) -le 2 ]; then
+                    mode="agent"
+                else
+                    mode="shell"
+                    if [ "$pane_is_agent" = "1" ]; then
+                        tmux set-option -pq -t "$active_pane" @pane_is_agent 0 2>/dev/null || true
+                        tmux set-option -pq -t "$active_pane" @pane_agent_ts 0 2>/dev/null || true
+                    fi
+                fi
                 ;;
             *)
                 if [ "$pane_is_agent" = "1" ]; then
@@ -77,20 +114,60 @@ write_pane_ctx() {
     printf '%s\n' "$ctx" > "$tmp" && mv -f "$tmp" "$ctx_file"
 }
 
-seen_apps=""
-while read -r _ client_pid active_pane; do
-    [ -n "$client_pid" ] && [ -n "$active_pane" ] || continue
-    app=$(resolve_term_app "$client_pid" || true)
-    [ -n "$app" ] || continue
-    case " $seen_apps " in
-        *" $app "*) continue ;;
-    esac
-    seen_apps="$seen_apps $app"
-    if [ -n "$from_pane" ] && [ "$active_pane" != "$from_pane" ]; then
-        continue
+sync_clients() {
+    local target_app="${1:-}" target_pane="${2:-}" override_mode="${3:-}"
+    local seen_apps="" app client_pid active_pane
+    LAST_PANE_CMD=""
+
+    while read -r _ client_pid active_pane; do
+        [ -n "$client_pid" ] && [ -n "$active_pane" ] || continue
+        app=$(resolve_term_app "$client_pid" || true)
+        [ -n "$app" ] || continue
+        if [ -n "$target_app" ] && [ "$app" != "$target_app" ]; then
+            continue
+        fi
+        case " $seen_apps " in
+            *" $app "*) continue ;;
+        esac
+        seen_apps="$seen_apps $app"
+        if [ -n "$target_pane" ] && [ "$active_pane" != "$target_pane" ]; then
+            continue
+        fi
+        write_pane_ctx "$app" "$active_pane" "$override_mode"
+        if [ -n "$target_app" ]; then
+            break
+        fi
+    done < <(
+        tmux list-clients -F "#{client_activity} #{client_pid} #{pane_id}" 2>/dev/null |
+            sort -rn -k1,1
+    )
+}
+
+if [ -n "$probe_app" ]; then
+    pid_file="/tmp/rime_term_probe_${probe_app}.pid"
+    if [ -f "$pid_file" ]; then
+        old_pid=$(cat "$pid_file" 2>/dev/null || true)
+        if [ -n "$old_pid" ] && [ "$old_pid" != "$$" ]; then
+            kill "$old_pid" 2>/dev/null || true
+        fi
     fi
-    write_pane_ctx "$app" "$active_pane"
-done < <(
-    tmux list-clients -F "#{client_activity} #{client_pid} #{pane_id}" 2>/dev/null |
-        sort -rn -k1,1
-)
+    printf '%s\n' "$$" > "$pid_file"
+    trap 'cur=$(cat "$pid_file" 2>/dev/null || true); [ "$cur" = "$$" ] && rm -f "$pid_file"' EXIT
+
+    ctx_file="/tmp/rime_term_ctx_${probe_app}"
+    before=$(cat "$ctx_file" 2>/dev/null || true)
+    for delay in 0.06 0.18 0.40 0.80; do
+        sleep "$delay"
+        sync_clients "$probe_app" "" ""
+        after=$(cat "$ctx_file" 2>/dev/null || true)
+        if [ "$after" != "$before" ]; then
+            exit 0
+        fi
+        if [ "$LAST_PANE_CMD" = "vim" ] || [ "$LAST_PANE_CMD" = "nvim" ]; then
+            exit 0
+        fi
+    done
+    exit 0
+fi
+
+sync_clients "" "$from_pane" "$force_mode"

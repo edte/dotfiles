@@ -594,7 +594,7 @@ function M.func(key, env)
     -- Switch trigger keys (before vim_mode / ascii_composer act on them).
     if code == KEY_ESCAPE then
         bump_func_key(is_ascii, "esc")
-        if not is_ascii and ctx:get_option("vim_mode") then
+        if not is_ascii and (ctx:get_option("vim_mode") or ctx:get_option("term_app_kitty")) then
             set_pending_switch(env, "esc", composing)
         end
         if composing then

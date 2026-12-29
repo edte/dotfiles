@@ -281,12 +281,12 @@ _rime_term_preexec() {
     if _rime_is_agent_cmd "$2" || _rime_is_agent_cmd "$1"; then
         _RIME_TERM_AGENT=1
         if [[ -n "${TMUX_PANE:-}" ]]; then
+            local now_ts=$(date +%s)
             {
                 tmux set-option -pq -t "$TMUX_PANE" @pane_is_agent 1 >/dev/null 2>&1
-                "$HOME/dotfiles/tmux/scripts/sync_rime_ctx.sh" --from-pane "$TMUX_PANE" >/dev/null 2>&1
+                tmux set-option -pq -t "$TMUX_PANE" @pane_agent_ts "$now_ts" >/dev/null 2>&1
+                "$HOME/dotfiles/tmux/scripts/sync_rime_ctx.sh" --from-pane "$TMUX_PANE" --mode agent >/dev/null 2>&1
             } &!
-            local app="$(_rime_detect_term_app)"
-            [[ -n "$app" ]] && _rime_write_term_ctx "$app" "${TMUX_PANE}:agent"
         else
             local app="$(_rime_detect_term_app)"
             [[ -n "$app" ]] && _rime_write_term_ctx "$app" "tty$$:agent"
@@ -300,7 +300,8 @@ _rime_term_precmd() {
         if [[ -n "${TMUX_PANE:-}" ]]; then
             {
                 tmux set-option -pq -t "$TMUX_PANE" @pane_is_agent 0 >/dev/null 2>&1
-                "$HOME/dotfiles/tmux/scripts/sync_rime_ctx.sh" --from-pane "$TMUX_PANE" >/dev/null 2>&1
+                tmux set-option -pq -t "$TMUX_PANE" @pane_agent_ts 0 >/dev/null 2>&1
+                "$HOME/dotfiles/tmux/scripts/sync_rime_ctx.sh" --from-pane "$TMUX_PANE" --mode shell >/dev/null 2>&1
             } &!
         else
             local app="$(_rime_detect_term_app)"
