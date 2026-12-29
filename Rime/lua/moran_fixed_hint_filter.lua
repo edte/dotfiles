@@ -1,5 +1,5 @@
 -- moran_fixed_hint_filter.lua
--- 基于真实码表（moran_fixed_simp）校准单字辅助码拆字提示，并修复单字简码提示被 chaifen 覆盖的问题。
+-- 基于真实码表（moran_fixed_simp）校准单字辅助码拆字提示（含反查模式），并修复单字简码提示被 chaifen 覆盖的问题。
 
 local M = {}
 
@@ -198,6 +198,118 @@ local function build_accurate_chaifen(cur_codes, cf_entries)
     return "〔" .. table.concat(out, "｜") .. "〕"
 end
 
+-- 过滤反查模式下可能残留的原始字母编码（避免与校准后的真实编码重复或冲突），保留拼音/Unicode 等非编码注释
+local function strip_raw_code_comment(comment)
+    if not comment or #comment == 0 then
+        return ""
+    end
+    local kept = {}
+    for token in comment:gmatch("%S+") do
+        local is_raw_code = token:match("^[a-z]+$")
+            or token:match("^[a-z]+;[a-z]+$")
+            or token:match("^[a-z]+%[[a-z]+%]$")
+        if not is_raw_code then
+            table.insert(kept, token)
+        end
+    end
+    return table.concat(kept, " ")
+end
+
+-- 按长度升序、同声韵母优先、字典序对编码去重排序
+local function sort_unique_codes(codes, py)
+    local out = {}
+    local seen = {}
+    for _, code in ipairs(codes) do
+        if not seen[code] then
+            seen[code] = true
+            table.insert(out, code)
+        end
+    end
+    table.sort(out, function(a, b)
+        if #a ~= #b then
+            return #a < #b
+        end
+        if py then
+            local a_same = (a:sub(1, 2) == py)
+            local b_same = (b:sub(1, 2) == py)
+            if a_same ~= b_same then
+                return a_same
+            end
+        end
+        return a < b
+    end)
+    return out
+end
+
+-- 格式化完整真实编码提示（如 "〔jo｜jop〕"），最多展示 limit 个最短编码
+local function format_full_codes(all_codes, py, limit)
+    local sorted = sort_unique_codes(all_codes, py)
+    local max_n = math.min(#sorted, limit or 3)
+    if max_n == 0 then
+        return ""
+    end
+    local out = {}
+    for i = 1, max_n do
+        table.insert(out, sorted[i])
+    end
+    return "〔" .. table.concat(out, "｜") .. "〕"
+end
+
+-- 构造反查模式（` 通配 / olf 两分）下的真实编码提示
+local function build_reverse_comment(base_comment, all_codes, py, env)
+    local cf_entries, raw_other = extract_chaifen(base_comment)
+    local other_comment = strip_raw_code_comment(raw_other)
+    local body = ""
+    local short_str = nil
+
+    if #all_codes == 0 then
+        body = "〔无码〕"
+    elseif py then
+        local cur_codes = {}
+        local short_codes = {}
+        for _, code in ipairs(all_codes) do
+            if #code >= 2 and code:sub(1, 2) == py then
+                table.insert(cur_codes, code)
+            end
+            if #code <= 2 then
+                table.insert(short_codes, code)
+            end
+        end
+
+        if #cur_codes > 0 then
+            body = build_accurate_chaifen(cur_codes, cf_entries)
+            if #short_codes > 0 then
+                short_str = table.concat(sort_unique_codes(short_codes, py), " ")
+            elseif #body == 0 then
+                body = format_full_codes(cur_codes, py, 3)
+            end
+        else
+            -- 当前读音下无码（如「几」在 moran_fixed_simp 中为 jo/jop），直接展示完整真实编码
+            body = format_full_codes(all_codes, nil, 3)
+        end
+    else
+        -- 无读音前缀的反查（如 ``py、olf 两分），直接展示完整真实编码
+        body = format_full_codes(all_codes, nil, 3)
+    end
+
+    if #other_comment > 0 then
+        body = (#body > 0) and (body .. " " .. other_comment) or other_comment
+    end
+
+    if short_str then
+        local qc_str = env.indicator .. short_str
+        if #body == 0 then
+            return qc_str
+        elseif body == env.indicator then
+            return body .. short_str
+        else
+            return body .. MAJOR_SEP .. qc_str
+        end
+    end
+
+    return body
+end
+
 -- 提取严格比当前输入更短的真实简码（<4 码且 <#preedit）
 local function get_quickcode_hint(all_codes, preedit, text_len, env)
     if not env.enable_quick_code_hint then
@@ -278,14 +390,15 @@ function M.func(translation, env)
     local context = env.engine.context
     local chaifen_on = context:get_option("chaifen")
     local raw_input = context.input or ""
-    -- 反查 / 造词 / 标点模式不做裁剪，保留原始反查注释
-    local is_special_mode = raw_input:sub(1, 3) == "olf"
-        or raw_input:find("`", 1, true) ~= nil
-        or raw_input:find("'", 1, true) ~= nil
+    -- 反查模式（` 通配 / olf 两分）按真实词库校准编码提示；造词 / 标点模式保持原样
+    local is_reverse_tick = raw_input:find("`", 1, true) ~= nil
+    local is_reverse_zrlf = raw_input:sub(1, 3) == "olf"
+    local is_reverse_mode = is_reverse_tick or is_reverse_zrlf
+    local is_skip_mode = raw_input:find("'", 1, true) ~= nil
         or raw_input:sub(1, 1) == "/"
 
     for cand in translation:iter() do
-        if cand.type == "punct" or is_special_mode then
+        if cand.type == "punct" or is_skip_mode then
             yield(cand)
             goto continue
         end
@@ -294,6 +407,24 @@ function M.func(translation, env)
         local text_len = utf8.len(text)
         if not text_len or text_len == 0 then
             yield(cand)
+            goto continue
+        end
+
+        if is_reverse_mode then
+            if text_len ~= 1 then
+                yield(cand)
+                goto continue
+            end
+            local py = is_reverse_tick and raw_input:match("^([a-z][a-z])") or nil
+            local all_codes = lookup_real_codes(env.reverse, text, py or "")
+            if #all_codes == 0 then
+                local gcand = cand:get_genuine()
+                if gcand and gcand.text and gcand.text ~= text then
+                    all_codes = lookup_real_codes(env.reverse, gcand.text, py or "")
+                end
+            end
+            local final_comment = build_reverse_comment(cand.comment or "", all_codes, py, env)
+            yield(with_comment(cand, final_comment))
             goto continue
         end
 
