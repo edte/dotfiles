@@ -4,8 +4,6 @@ local TERM_CTX_PREFIX = "/tmp/rime_term_ctx_"
 
 local TERM_APP_OPTIONS = {
     { opt = "term_app_kitty", name = "kitty" },
-    { opt = "term_app_cmux", name = "cmux" },
-    { opt = "term_app_weterm", name = "weterm" },
 }
 
 local kAccepted = 1
@@ -141,7 +139,7 @@ function M.init(env)
     end)
 
     env.option_conn = ctx.option_update_notifier:connect(function(c, name)
-        if name == "vim_mode" or name == "term_app_kitty" or name == "term_app_cmux" or name == "term_app_weterm" then
+        if name == "vim_mode" or name == "term_app_kitty" then
             if c:get_option("vim_mode") and get_term_app(c) then
                 sync_term_ctx(env, c, true)
             end
