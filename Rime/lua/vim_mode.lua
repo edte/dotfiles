@@ -11,6 +11,14 @@ local KEY_F18 = 0xffcf
 local KEY_F19 = 0xffd0
 local AUTO_SPACE_DEBOUNCE_MS = 300
 
+-- Terminal tmux root-table shortcuts (Ctrl+G/H/L/Y): clear composing box first so Rime does not swallow them.
+local TMUX_PASSTHROUGH_CTRL_KEYS = {
+    [0x67] = true, -- Ctrl+G (toggle companion shell)
+    [0x68] = true, -- Ctrl+H (last window)
+    [0x6c] = true, -- Ctrl+L (switch window)
+    [0x79] = true, -- Ctrl+Y (copy-mode)
+}
+
 local MODIFIER_KEYS = {
     [0xffe1] = true, [0xffe2] = true,
     [0xffe3] = true, [0xffe4] = true,
@@ -209,11 +217,20 @@ function M.func(key, env)
         end
     end
 
+    -- Ctrl+W / tmux root shortcuts (Ctrl+G/H/L/Y):
+    local is_ctrl_only = key:ctrl() and not key:alt() and not key:super() and not key:shift()
+    if is_ctrl_only and is_vim_mode and TMUX_PASSTHROUGH_CTRL_KEYS[code] then
+        if context:is_composing() then
+            context:clear()
+        end
+        return kNoop
+    end
+
     -- Ctrl+W:
     --   composing -> clear box first
     --   terminal (vim_mode=true) -> passthrough Ctrl+W natively
     --   GUI app (Chinese or English) -> send Option+BackSpace (native macOS word delete)
-    if code == KEY_W and key:ctrl() and not key:alt() and not key:super() and not key:shift() then
+    if code == KEY_W and is_ctrl_only then
         if context:is_composing() then
             context:clear()
         end
