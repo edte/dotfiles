@@ -1,4 +1,5 @@
 local SEND_OPT_BS = (os.getenv("HOME") or "") .. "/Library/Rime/tools/send_opt_bs"
+local SEND_CTRL_KEY = (os.getenv("HOME") or "") .. "/Library/Rime/tools/send_ctrl_key"
 local TERM_CTX_PATH = "/tmp/rime_term_ctx"
 
 local kAccepted = 1
@@ -11,12 +12,13 @@ local KEY_F18 = 0xffcf
 local KEY_F19 = 0xffd0
 local AUTO_SPACE_DEBOUNCE_MS = 300
 
--- Terminal tmux root-table shortcuts (Ctrl+G/H/L/Y): clear composing box first so Rime does not swallow them.
+-- Terminal tmux root-table shortcuts (Ctrl+G/H/L/Y):
+-- When composing, Squirrel consumes the key event that clears marked text, so re-dispatch after 20ms.
 local TMUX_PASSTHROUGH_CTRL_KEYS = {
-    [0x67] = true, -- Ctrl+G (toggle companion shell)
-    [0x68] = true, -- Ctrl+H (last window)
-    [0x6c] = true, -- Ctrl+L (switch window)
-    [0x79] = true, -- Ctrl+Y (copy-mode)
+    [0x67] = "g", -- Ctrl+G (toggle companion shell)
+    [0x68] = "h", -- Ctrl+H (last window)
+    [0x6c] = "l", -- Ctrl+L (switch window)
+    [0x79] = "y", -- Ctrl+Y (copy-mode)
 }
 
 local MODIFIER_KEYS = {
@@ -219,11 +221,20 @@ function M.func(key, env)
 
     -- Ctrl+W / tmux root shortcuts (Ctrl+G/H/L/Y):
     local is_ctrl_only = key:ctrl() and not key:alt() and not key:super() and not key:shift()
-    if is_ctrl_only and is_vim_mode and TMUX_PASSTHROUGH_CTRL_KEYS[code] then
-        if context:is_composing() then
-            context:clear()
+    if is_ctrl_only and is_vim_mode then
+        local ctrl_char = TMUX_PASSTHROUGH_CTRL_KEYS[code]
+        if ctrl_char then
+            -- Ctrl+Y enters tmux copy-mode: switch to ASCII immediately so fast j/k scrolling never types Chinese.
+            if ctrl_char == "y" and not context:get_option("ascii_mode") then
+                context:set_option("ascii_mode", true)
+            end
+            if context:is_composing() then
+                context:clear()
+                os.execute(SEND_CTRL_KEY .. " " .. ctrl_char .. " &")
+                return kAccepted
+            end
+            return kNoop
         end
-        return kNoop
     end
 
     -- Ctrl+W:
