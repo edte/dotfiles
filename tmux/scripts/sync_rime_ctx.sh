@@ -1,12 +1,12 @@
 #!/bin/bash
 
 # Sync active tmux pane context to per-terminal /tmp/rime_term_ctx_<app> for Rime lua/vim_mode.lua.
-# Format: "<pane_id>:<mode>" where mode is "agent" | "copy" | "shell".
+# Format: "<pane_id>:<mode>" where mode is "agent" | "copy" | "popup" | "shell".
 # Per-terminal files prevent a tmux agent in kitty from polluting WeTERM/Rex.
 # Usage:
-#   sync_rime_ctx.sh                                       # sync active client(s) per terminal app
-#   sync_rime_ctx.sh --from-pane <id> [--mode agent|shell] # only update terminal(s) whose active pane is <id>
-#   sync_rime_ctx.sh --probe <app>                         # debounced short poll for in-pane command transitions
+#   sync_rime_ctx.sh                                             # sync active client(s) per terminal app
+#   sync_rime_ctx.sh --from-pane <id> [--mode agent|shell|popup] # only update terminal(s) whose active pane is <id>
+#   sync_rime_ctx.sh --probe <app>                               # debounced short poll for in-pane command transitions
 
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 
@@ -71,7 +71,9 @@ write_pane_ctx() {
     LAST_PANE_CMD="$pane_cmd"
 
     mode="shell"
-    if [ "$pane_in_mode" = "1" ]; then
+    if [ "$override_mode" = "popup" ]; then
+        mode="popup"
+    elif [ "$pane_in_mode" = "1" ]; then
         mode="copy"
     elif [ "$override_mode" = "agent" ] || [ "$override_mode" = "shell" ]; then
         mode="$override_mode"
@@ -158,6 +160,9 @@ if [ -n "$probe_app" ]; then
     before=$(cat "$ctx_file" 2>/dev/null || true)
     for delay in 0.06 0.18 0.40 0.80; do
         sleep "$delay"
+        case "$(cat "$ctx_file" 2>/dev/null || true)" in
+            *:popup) exit 0 ;;
+        esac
         sync_clients "$probe_app" "" ""
         after=$(cat "$ctx_file" 2>/dev/null || true)
         if [ "$after" != "$before" ]; then

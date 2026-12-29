@@ -232,8 +232,8 @@ function M.func(key, env)
         if ctrl_char then
             env.auto_commit_ms = 0
             env.last_trigger = "other"
-            -- Ctrl+Y enters tmux copy-mode: snapshot ctx without switching to ZH, then force ASCII immediately.
-            if ctrl_char == "y" then
+            -- Ctrl+Y (copy-mode) / Ctrl+L (window switcher popup): snapshot ctx without switching to ZH, then force ASCII immediately.
+            if ctrl_char == "y" or ctrl_char == "l" then
                 sync_term_ctx(env, context, false)
                 if not context:get_option("ascii_mode") then
                     context:set_option("ascii_mode", true)

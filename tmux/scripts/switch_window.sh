@@ -8,6 +8,7 @@ current_session=$(tmux display-message -p '#{session_name}')
 current_window_index=$(tmux display-message -p '#{window_index}')
 current_window_id=$(tmux display-message -p '#{window_id}')
 current_window_name=$(tmux display-message -p '#{window_name}')
+current_pane_id=$(tmux display-message -p '#{pane_id}')
 
 TMUX_FZF_BIN="$(command -v fzf-tmux || true)"
 if [ -z "$TMUX_FZF_BIN" ]; then
@@ -23,6 +24,7 @@ fi
 PREVIEW_SCRIPT="$CURRENT_DIR/preview_pane.sh"
 SORT_SCRIPT="$CURRENT_DIR/sort_windows.sh"
 UPDATE_HISTORY_SCRIPT="$CURRENT_DIR/update_history.sh"
+SYNC_RIME_CTX_SCRIPT="$CURRENT_DIR/sync_rime_ctx.sh"
 
 agy_windows=$(tmux list-panes -a -F "#{session_name}:#{window_index}	#{pane_current_command}" | awk -F '\t' '$2 == "agy" { print $1 }' | sort -u)
 all_windows=$(tmux list-windows -a -F "#{window_id}	#{session_name}:#{window_index}: #{window_name}	#{@agent_state}	#{@is_companion}	#{session_name}	#{window_name}	#{@agent_state_ts}")
@@ -75,6 +77,11 @@ if [ -n "$stale_windows" ]; then
 fi
 
 [ -n "$windows" ] || exit 0
+
+if [ -x "$SYNC_RIME_CTX_SCRIPT" ]; then
+    "$SYNC_RIME_CTX_SCRIPT" --from-pane "$current_pane_id" --mode popup >/dev/null 2>&1 || true
+    trap '"$SYNC_RIME_CTX_SCRIPT" >/dev/null 2>&1 || true' EXIT
+fi
 
 # $TMUX_FZF_BIN 是 fzf 可执行文件的路径，$TMUX_FZF_OPTIONS 和 $TMUX_FZF_PREVIEW_OPTIONS 是传递给 fzf 的选项。
 # fzf 是一个命令行模糊查找器，用于在列表中选择一个项目。最后，用户选择的项目（窗口）存储在 target_origin 变量中。
