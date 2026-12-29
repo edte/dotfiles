@@ -1,5 +1,5 @@
 local SEND_OPT_BS = (os.getenv("HOME") or "") .. "/Library/Rime/tools/send_opt_bs"
-local SEND_CTRL_KEY = (os.getenv("HOME") or "") .. "/Library/Rime/tools/send_ctrl_key"
+local TMUX_ROOT_ACTION = (os.getenv("HOME") or "") .. "/dotfiles/tmux/scripts/rime_tmux_action.sh"
 local TERM_CTX_PATH = "/tmp/rime_term_ctx"
 
 local kAccepted = 1
@@ -13,7 +13,7 @@ local KEY_F19 = 0xffd0
 local AUTO_SPACE_DEBOUNCE_MS = 300
 
 -- Terminal tmux root-table shortcuts (Ctrl+G/H/L/Y):
--- When composing, Squirrel consumes the key event that clears marked text, so re-dispatch after 20ms.
+-- When composing, Squirrel consumes the key event that clears marked text, so invoke tmux directly.
 local TMUX_PASSTHROUGH_CTRL_KEYS = {
     [0x67] = "g", -- Ctrl+G (toggle companion shell)
     [0x68] = "h", -- Ctrl+H (last window)
@@ -230,7 +230,7 @@ function M.func(key, env)
             end
             if context:is_composing() then
                 context:clear()
-                os.execute(SEND_CTRL_KEY .. " " .. ctrl_char .. " &")
+                os.execute(TMUX_ROOT_ACTION .. " " .. ctrl_char .. " >/dev/null 2>&1 &")
                 return kAccepted
             end
             return kNoop

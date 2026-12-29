@@ -6,6 +6,7 @@
 #   sync_rime_ctx.sh                     # sync from most recently active tmux client
 #   sync_rime_ctx.sh --from-pane <id>    # only write if <id> is the active client's active pane
 
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 CTX_FILE="/tmp/rime_term_ctx"
 from_pane=""
 if [ "${1:-}" = "--from-pane" ]; then
