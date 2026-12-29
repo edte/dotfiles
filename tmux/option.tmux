@@ -76,6 +76,22 @@ set-hook -g window-pane-changed {
     }
 }
 
+# 同步当前活跃 pane 上下文（agent/copy/shell）给 Rime 自动切换中英文
+set-hook -ga pane-focus-in 'run-shell -b "~/dotfiles/tmux/scripts/sync_rime_ctx.sh"'
+set-hook -ga session-window-changed 'run-shell -b "~/dotfiles/tmux/scripts/sync_rime_ctx.sh"'
+set-hook -ga client-session-changed 'run-shell -b "~/dotfiles/tmux/scripts/sync_rime_ctx.sh"'
+set-hook -ga client-focus-in 'run-shell -b "~/dotfiles/tmux/scripts/sync_rime_ctx.sh"'
+set-hook -ga window-pane-changed {
+    if -F '#{&&:#{window_active},#{pane_active}}' {
+        run-shell -b '~/dotfiles/tmux/scripts/sync_rime_ctx.sh'
+    }
+}
+set-hook -ga pane-mode-changed {
+    if -F '#{&&:#{window_active},#{pane_active}}' {
+        run-shell -b '~/dotfiles/tmux/scripts/sync_rime_ctx.sh'
+    }
+}
+
 # set -g @resurrect-strategy-vim 'session'
 # set -g @resurrect-strategy-nvim 'session'
 

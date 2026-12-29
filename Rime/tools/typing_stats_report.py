@@ -267,17 +267,36 @@ def analyze(events, code_to_words, word_to_codes):
     avg_en_s = (sum(en_durs) / len(en_durs) / 1000.0) if en_durs else 0.0
     sw_cleared = sum(1 for e in switches if e.get("cleared"))
 
-    # Flap detection: same host & session and alternating direction within 3s.
+    # Flap detection: alternating active switches within 3s with no typing in between
+    # (normal short EN/ZH mixed typing within 3s is counted separately as short_mix).
     flaps = 0
+    short_mix = 0
     last_sw_by_sid = {}
-    for e in switches:
+    zh_typed_since_sw = {}
+    for e in events:
+        et = e.get("e")
         session_key = (e.get("_host"), e.get("sid"))
+        if et == "commit":
+            zh_typed_since_sw[session_key] = True
+            continue
+        if et != "switch" or e.get("by", "other") == "other":
+            continue
         prev = last_sw_by_sid.get(session_key)
         if prev is not None:
             dt = e.get("t", 0) - prev.get("t", 0)
             if 0 <= dt <= FLAP_WINDOW_MS and e.get("to") != prev.get("to"):
-                flaps += 1
+                if e.get("to") == "zh":
+                    if e.get("en_keys", 0) == 0:
+                        flaps += 1
+                    else:
+                        short_mix += 1
+                else:
+                    if not zh_typed_since_sw.get(session_key):
+                        flaps += 1
+                    else:
+                        short_mix += 1
         last_sw_by_sid[session_key] = e
+        zh_typed_since_sw[session_key] = False
 
     # Missed shorter codes (from live commits)
     missed = collections.defaultdict(lambda: [0, 0])  # (w, used_c, best_label) -> [cnt, saved]
@@ -412,6 +431,7 @@ def analyze(events, code_to_words, word_to_codes):
         "avg_en_s": avg_en_s,
         "sw_cleared": sw_cleared,
         "flaps": flaps,
+        "short_mix": short_mix,
         "total_saved": total_saved,
         "missed_top": missed_top,
         "bs_codes_top": bs_codes.most_common(10),
@@ -479,7 +499,12 @@ def render_report(stats, label):
     lines.append(f"  主动切换: {stats['sw_total']} 次 (中→英 {stats['sw_to_en']} / 英→中 {stats['sw_to_zh']}{recover}{extra})")
     lines.append(f"  触发键: {dict(stats['sw_by'])}")
     lines.append(f"  空切(进英文没敲键就回中文): {stats['empty_en']} 次 ({empty_rate:.1f}%)")
-    lines.append(f"  英文段平均停留: {stats['avg_en_s']:.1f} 秒 | 3s内连续抖动切换: {stats['flaps']} 次 | 切换时清框: {stats['sw_cleared']} 次")
+    lines.append(
+        f"  英文段平均停留: {stats['avg_en_s']:.1f} 秒"
+        f" | 3s内真抖动(空切/误切): {stats['flaps']} 次"
+        f" (短混输 {stats['short_mix']} 次)"
+        f" | 切换时清框: {stats['sw_cleared']} 次"
+    )
 
     if stats["missed_top"]:
         lines.append("")

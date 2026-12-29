@@ -56,19 +56,17 @@ patch:
     ascii_mode: false
   app_options/com.apple.Notes:
     ascii_mode: false
-  # 英文
+  # 终端：中英状态由 vim_mode.lua + tmux/zsh 按是否在 agy/codex 中自动切换
   app_options/net.kovidgoyal.kitty:
-    ascii_mode: true
     vim_mode: true
   app_options/com.tencent.weterm:
-    ascii_mode: true
     vim_mode: true
+  app_options/com.cmuxterm.app:
+    vim_mode: true
+  # 英文
   app_options/com.runningwithcrayons.Alfred:
     ascii_mode: true
   app_options/com.raycast.macos:
     ascii_mode: true
-  app_options/com.cmuxterm.app:
-    ascii_mode: true
-    vim_mode: true
   app_options/com.apple.loginwindow:
     ascii_mode: true

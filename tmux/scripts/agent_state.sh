@@ -35,6 +35,8 @@ set_state() {
 case "$mode" in
     session_start)
         set_state "idle"
+        tmux set-option -pq -t "$TMUX_PANE" @pane_is_agent 1 2>/dev/null || true
+        "$HOME/dotfiles/tmux/scripts/sync_rime_ctx.sh" --from-pane "$TMUX_PANE" 2>/dev/null || true
         ;;
     pre_invocation)
         set_state "running"

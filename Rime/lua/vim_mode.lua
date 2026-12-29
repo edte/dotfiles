@@ -1,4 +1,5 @@
 local SEND_OPT_BS = (os.getenv("HOME") or "") .. "/Library/Rime/tools/send_opt_bs"
+local TERM_CTX_PATH = "/tmp/rime_term_ctx"
 
 local kAccepted = 1
 local kNoop = 2
@@ -31,12 +32,60 @@ local function is_alpha_lower(code)
     return code >= 0x61 and code <= 0x7a
 end
 
+local function read_term_ctx()
+    local f = io.open(TERM_CTX_PATH, "r")
+    if not f then
+        return nil
+    end
+    local s = f:read("*l")
+    f:close()
+    if not s or #s == 0 then
+        return nil
+    end
+    return s
+end
+
+local function is_agent_ctx(ctx_str)
+    return ctx_str ~= nil and ctx_str:sub(-6) == ":agent"
+end
+
+local function sync_term_ctx(env, context, apply_mode)
+    local ctx_str = read_term_ctx()
+    if not ctx_str then
+        if apply_mode and not env.term_ctx_inited then
+            env.term_ctx_inited = true
+            if not context:get_option("ascii_mode") then
+                context:set_option("ascii_mode", true)
+            end
+        end
+        return
+    end
+    if ctx_str == env.last_term_ctx then
+        return
+    end
+    env.last_term_ctx = ctx_str
+    env.term_ctx_inited = true
+    if not apply_mode then
+        return
+    end
+    local target_ascii = not is_agent_ctx(ctx_str)
+    if target_ascii and context:is_composing() then
+        context:clear()
+    end
+    local cur_ascii = context:get_option("ascii_mode") and true or false
+    if cur_ascii ~= target_ascii then
+        context:set_option("ascii_mode", target_ascii)
+    end
+end
+
 local M = {}
 
 function M.init(env)
     env.last_code = ""
     env.last_trigger = nil
     env.auto_commit_ms = 0
+    env.last_term_ctx = nil
+    env.term_ctx_inited = false
 
     local ctx = env.engine.context
     env.update_conn = ctx.update_notifier:connect(function(c)
@@ -58,6 +107,12 @@ function M.init(env)
         env.last_code = ""
         env.last_trigger = nil
     end)
+
+    env.option_conn = ctx.option_update_notifier:connect(function(c, name)
+        if name == "vim_mode" and c:get_option("vim_mode") then
+            sync_term_ctx(env, c, true)
+        end
+    end)
 end
 
 function M.fini(env)
@@ -66,6 +121,9 @@ function M.fini(env)
     end
     if env.commit_conn then
         env.commit_conn:disconnect()
+    end
+    if env.option_conn then
+        env.option_conn:disconnect()
     end
 end
 
@@ -77,6 +135,54 @@ function M.func(key, env)
     local context = env.engine.context
     local code = key.keycode
     local no_mods = not key:ctrl() and not key:alt() and not key:super() and not key:shift()
+    local is_vim_mode = context:get_option("vim_mode") and true or false
+
+    -- F18 (0xffcf, from Karabiner Left Command tap): force English (idempotent)
+    if code == KEY_F18 and no_mods then
+        env.auto_commit_ms = 0
+        env.last_trigger = "other"
+        if is_vim_mode then
+            sync_term_ctx(env, context, false)
+        end
+        if context:is_composing() then
+            context:clear()
+        end
+        if not context:get_option("ascii_mode") then
+            context:set_option("ascii_mode", true)
+        end
+        return kAccepted
+    end
+
+    -- F19 (0xffd0, from Karabiner Right Command tap): force Chinese (idempotent)
+    if code == KEY_F19 and no_mods then
+        env.auto_commit_ms = 0
+        env.last_trigger = "other"
+        if is_vim_mode then
+            sync_term_ctx(env, context, false)
+        end
+        if context:get_option("ascii_mode") then
+            context:set_option("ascii_mode", false)
+        end
+        return kAccepted
+    end
+
+    -- Esc keycode = 65307 (switch to ASCII in non-agent terminal panes such as vim/shell)
+    if code == KEY_ESCAPE then
+        env.auto_commit_ms = 0
+        env.last_trigger = "other"
+        if is_vim_mode then
+            sync_term_ctx(env, context, false)
+            if not is_agent_ctx(env.last_term_ctx) and not context:get_option("ascii_mode") then
+                context:set_option("ascii_mode", true)
+            end
+        end
+        return kNoop
+    end
+
+    -- Sync terminal agent/shell/copy context before handling the first key in a new pane.
+    if is_vim_mode and not MODIFIER_KEYS[code] then
+        sync_term_ctx(env, context, true)
+    end
 
     -- Swallow accidental Space right after a 4-code auto-commit in Chinese non-composing state.
     if code == KEY_SPACE and no_mods then
@@ -103,33 +209,6 @@ function M.func(key, env)
         end
     end
 
-    -- Esc keycode = 65307 (only switch to ASCII in vim_mode apps such as terminals)
-    if code == KEY_ESCAPE then
-        if context:get_option("vim_mode") and not context:get_option("ascii_mode") then
-            context:set_option("ascii_mode", true)
-        end
-        return kNoop
-    end
-
-    -- F18 (0xffcf, from Karabiner Left Command tap): force English (idempotent)
-    if code == KEY_F18 and no_mods then
-        if context:is_composing() then
-            context:clear()
-        end
-        if not context:get_option("ascii_mode") then
-            context:set_option("ascii_mode", true)
-        end
-        return kAccepted
-    end
-
-    -- F19 (0xffd0, from Karabiner Right Command tap): force Chinese (idempotent)
-    if code == KEY_F19 and no_mods then
-        if context:get_option("ascii_mode") then
-            context:set_option("ascii_mode", false)
-        end
-        return kAccepted
-    end
-
     -- Ctrl+W:
     --   composing -> clear box first
     --   terminal (vim_mode=true) -> passthrough Ctrl+W natively
@@ -138,7 +217,7 @@ function M.func(key, env)
         if context:is_composing() then
             context:clear()
         end
-        if context:get_option("vim_mode") then
+        if is_vim_mode then
             return kNoop
         end
         os.execute(SEND_OPT_BS .. " &")

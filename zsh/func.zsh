@@ -239,3 +239,60 @@ gw() {
     done
     nvim "${targets[@]}"
 }
+
+# Sync terminal agent state (agy / codex) to /tmp/rime_term_ctx for Rime vim_mode.lua
+typeset -g _RIME_TERM_AGENT=0
+
+_rime_write_term_ctx() {
+    local ctx="$1"
+    local tmp="/tmp/rime_term_ctx.tmp.$$"
+    print -r -- "$ctx" >| "$tmp" && command mv -f "$tmp" /tmp/rime_term_ctx
+}
+
+_rime_is_agent_cmd() {
+    local words=(${(z)1})
+    local w base
+    for w in "${words[@]}"; do
+        case "$w" in
+            *=*|env|command|exec|noglob|nocorrect|builtin) continue ;;
+        esac
+        base="${w:t}"
+        case "$base" in
+            agy|codex|codex-*|codx|cxr) return 0 ;;
+            *) return 1 ;;
+        esac
+    done
+    return 1
+}
+
+_rime_term_preexec() {
+    if _rime_is_agent_cmd "$2" || _rime_is_agent_cmd "$1"; then
+        _RIME_TERM_AGENT=1
+        local id="${TMUX_PANE:-tty$$}"
+        _rime_write_term_ctx "${id}:agent"
+        if [[ -n "${TMUX_PANE:-}" ]]; then
+            tmux set-option -pq -t "$TMUX_PANE" @pane_is_agent 1 >/dev/null 2>&1 &!
+        fi
+    fi
+}
+
+_rime_term_precmd() {
+    if (( _RIME_TERM_AGENT )); then
+        _RIME_TERM_AGENT=0
+        if [[ -n "${TMUX_PANE:-}" ]]; then
+            {
+                tmux set-option -pq -t "$TMUX_PANE" @pane_is_agent 0 >/dev/null 2>&1
+                "$HOME/dotfiles/tmux/scripts/sync_rime_ctx.sh" --from-pane "$TMUX_PANE" >/dev/null 2>&1
+            } &!
+        else
+            _rime_write_term_ctx "tty$$:shell"
+        fi
+    elif [[ -z "${TMUX_PANE:-}" && -z "${_RIME_TERM_INITED:-}" ]]; then
+        _RIME_TERM_INITED=1
+        _rime_write_term_ctx "tty$$:shell"
+    fi
+}
+
+autoload -Uz add-zsh-hook
+add-zsh-hook preexec _rime_term_preexec
+add-zsh-hook precmd _rime_term_precmd
