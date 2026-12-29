@@ -4714,6 +4714,7 @@ C++	cjj
 措辞	coci
 搓搓	coco
 措大	coda
+code	code
 错的	code
 锉刀	codk
 错待	codl
@@ -6442,6 +6443,7 @@ C语言	cyy
 第二	dier
 抵	dif
 蛋炒饭	dif
+diff	diff
 低分	diff
 地方	difh
 提	difu
@@ -28799,6 +28801,7 @@ Keynote	knt
 鹋	mcnm
 瞄	mco
 眇	mcou
+mcp	mcp
 买彩票	mcp
 妙品	mcpn
 苗圃	mcpu
@@ -37175,6 +37178,7 @@ PVP	pvp
 热吻	rewf
 热望	rewh
 热舞	rewu
+rex	rex
 惹	rex
 热销	rexc
 热线	rexm
@@ -39061,6 +39065,7 @@ SD卡	sdk
 索取	sq
 死全家	sqj
 三七开	sqk
+sql	sql
 算起来	sql
 死翘翘	sqq
 三缺一	sqy
@@ -41175,7 +41180,7 @@ SD卡	sdk
 天数	tmuu
 天水	tmuv
 甜水	tmuv
-舔	tmux
+tmux	tmux
 投名状	tmv
 天轴	tmvb
 田庄	tmvd
@@ -46909,6 +46914,7 @@ U盘	upj
 直列	vilx
 指令	vily
 之类	vilz
+vim	vim
 枝	vim
 芝麻	vima
 智谋	vimb
@@ -49638,6 +49644,7 @@ U盘	upj
 玩腻了	wnl
 维尼纶	wnl
 窝囊气	wnq
+wns	wns
 威尼斯	wns
 毋宁说	wnu
 万能药	wny
@@ -60462,3 +60469,64 @@ Word	wrd
 座位	zowk
 最为	zvwk
 # 結束飛鍵
+
+#----------高频英文----------#
+# 4 字母（0 冲突，四码自动上屏）
+auth	auth
+bash	bash
+brew	brew
+conf	conf
+ctrl	ctrl
+curl	curl
+docs	docs
+exec	exec
+grep	grep
+grpc	grpc
+hhkb	hhkb
+hook	hook
+host	host
+http	http
+init	init
+json	json
+logs	logs
+mock	mock
+node	node
+nvim	nvim
+pane	pane
+ping	ping
+port	port
+push	push
+quic	quic
+rime	rime
+sync	sync
+tapd	tapd
+test	test
+todo	todo
+wiki	wiki
+yaml	yaml
+
+# 2~3 字母（0 冲突，空格上屏）
+agy	agy
+api	api
+app	app
+cfg	cfg
+cmd	cmd
+ctx	ctx
+dns	dns
+env	env
+esc	esc
+fzf	fzf
+gpt	gpt
+llm	llm
+log	log
+mac	mac
+ok	ok
+req	req
+rpc	rpc
+rsp	rsp
+ssh	ssh
+tcp	tcp
+tdw	tdw
+udp	udp
+url	url
+zsh	zsh

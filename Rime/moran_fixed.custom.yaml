@@ -5,6 +5,7 @@ patch:
   "engine/processors":
     - lua_processor@*typing_stats
     - lua_processor@*vim_mode
+    - lua_processor@*temp_english*processor
     - lua_processor@*reverse_paging
     - lua_processor@*moran_pin*pin_processor
     - ascii_composer
@@ -15,6 +16,11 @@ patch:
     - selector
     - navigator
     - express_editor
+  "engine/translators/@before 0": lua_translator@*temp_english*translator
+  "recognizer/patterns/zkci": ~
+  "recognizer/patterns/punct": ~
+  "recognizer/patterns/temp_en": "^'[A-Za-z0-9_+.:/@-]*$"
+  "recognizer/patterns/slash_cmd": "^/[A-Za-z][A-Za-z0-9_.:/-]*$"
   "engine/filters/@before last": lua_filter@*moran_fixed_hint_filter
   "moran/quick_code_hint_indicator": "⚡"
   "moran/quick_code_hint_skip_chars": false
