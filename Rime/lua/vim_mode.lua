@@ -1,6 +1,12 @@
 local SEND_OPT_BS = (os.getenv("HOME") or "") .. "/Library/Rime/tools/send_opt_bs"
 local TMUX_ROOT_ACTION = (os.getenv("HOME") or "") .. "/dotfiles/tmux/scripts/rime_tmux_action.sh"
-local TERM_CTX_PATH = "/tmp/rime_term_ctx"
+local TERM_CTX_PREFIX = "/tmp/rime_term_ctx_"
+
+local TERM_APP_OPTIONS = {
+    { opt = "term_app_kitty", name = "kitty" },
+    { opt = "term_app_cmux", name = "cmux" },
+    { opt = "term_app_weterm", name = "weterm" },
+}
 
 local kAccepted = 1
 local kNoop = 2
@@ -42,8 +48,20 @@ local function is_alpha_lower(code)
     return code >= 0x61 and code <= 0x7a
 end
 
-local function read_term_ctx()
-    local f = io.open(TERM_CTX_PATH, "r")
+local function get_term_app(context)
+    for _, item in ipairs(TERM_APP_OPTIONS) do
+        if context:get_option(item.opt) then
+            return item.name
+        end
+    end
+    return nil
+end
+
+local function read_term_ctx(app)
+    if not app then
+        return nil
+    end
+    local f = io.open(TERM_CTX_PREFIX .. app, "r")
     if not f then
         return nil
     end
@@ -60,7 +78,11 @@ local function is_agent_ctx(ctx_str)
 end
 
 local function sync_term_ctx(env, context, apply_mode)
-    local ctx_str = read_term_ctx()
+    local app = get_term_app(context)
+    if not app then
+        return
+    end
+    local ctx_str = read_term_ctx(app)
     if not ctx_str then
         if apply_mode and not env.term_ctx_inited then
             env.term_ctx_inited = true
@@ -119,8 +141,10 @@ function M.init(env)
     end)
 
     env.option_conn = ctx.option_update_notifier:connect(function(c, name)
-        if name == "vim_mode" and c:get_option("vim_mode") then
-            sync_term_ctx(env, c, true)
+        if name == "vim_mode" or name == "term_app_kitty" or name == "term_app_cmux" or name == "term_app_weterm" then
+            if c:get_option("vim_mode") and get_term_app(c) then
+                sync_term_ctx(env, c, true)
+            end
         end
     end)
 end
@@ -222,7 +246,8 @@ function M.func(key, env)
     -- Ctrl+W / tmux root shortcuts (Ctrl+G/H/L/Y):
     local is_ctrl_only = key:ctrl() and not key:alt() and not key:super() and not key:shift()
     if is_ctrl_only and is_vim_mode then
-        local ctrl_char = TMUX_PASSTHROUGH_CTRL_KEYS[code]
+        local term_app = get_term_app(context)
+        local ctrl_char = term_app and TMUX_PASSTHROUGH_CTRL_KEYS[code]
         if ctrl_char then
             -- Ctrl+Y enters tmux copy-mode: switch to ASCII immediately so fast j/k scrolling never types Chinese.
             if ctrl_char == "y" and not context:get_option("ascii_mode") then
@@ -230,7 +255,7 @@ function M.func(key, env)
             end
             if context:is_composing() then
                 context:clear()
-                os.execute(TMUX_ROOT_ACTION .. " " .. ctrl_char .. " >/dev/null 2>&1 &")
+                os.execute(TMUX_ROOT_ACTION .. " " .. term_app .. " " .. ctrl_char .. " >/dev/null 2>&1 &")
                 return kAccepted
             end
             return kNoop

@@ -240,13 +240,25 @@ gw() {
     nvim "${targets[@]}"
 }
 
-# Sync terminal agent state (agy / codex) to /tmp/rime_term_ctx for Rime vim_mode.lua
+# Sync terminal agent state (agy / codex) to per-terminal /tmp/rime_term_ctx_<app> for Rime vim_mode.lua
 typeset -g _RIME_TERM_AGENT=0
 
+_rime_detect_term_app() {
+    if [[ -n "${KITTY_WINDOW_ID:-}" || "${TERM_PROGRAM:-}" == "kitty" ]]; then
+        print -r -- "kitty"
+    elif [[ -n "${CMUX_WORKSPACE_ID:-}" || "${TERM_PROGRAM:l}" == *cmux* ]]; then
+        print -r -- "cmux"
+    elif [[ "${TERM_PROGRAM:l}" == *weterm* ]]; then
+        print -r -- "weterm"
+    fi
+}
+
 _rime_write_term_ctx() {
-    local ctx="$1"
-    local tmp="/tmp/rime_term_ctx.tmp.$$"
-    print -r -- "$ctx" >| "$tmp" && command mv -f "$tmp" /tmp/rime_term_ctx
+    local app="$1" ctx="$2"
+    [[ -n "$app" ]] || return 0
+    local dst="/tmp/rime_term_ctx_${app}"
+    local tmp="${dst}.tmp.$$"
+    print -r -- "$ctx" >| "$tmp" && command mv -f "$tmp" "$dst"
 }
 
 _rime_is_agent_cmd() {
@@ -268,10 +280,16 @@ _rime_is_agent_cmd() {
 _rime_term_preexec() {
     if _rime_is_agent_cmd "$2" || _rime_is_agent_cmd "$1"; then
         _RIME_TERM_AGENT=1
-        local id="${TMUX_PANE:-tty$$}"
-        _rime_write_term_ctx "${id}:agent"
         if [[ -n "${TMUX_PANE:-}" ]]; then
-            tmux set-option -pq -t "$TMUX_PANE" @pane_is_agent 1 >/dev/null 2>&1 &!
+            {
+                tmux set-option -pq -t "$TMUX_PANE" @pane_is_agent 1 >/dev/null 2>&1
+                "$HOME/dotfiles/tmux/scripts/sync_rime_ctx.sh" --from-pane "$TMUX_PANE" >/dev/null 2>&1
+            } &!
+            local app="$(_rime_detect_term_app)"
+            [[ -n "$app" ]] && _rime_write_term_ctx "$app" "${TMUX_PANE}:agent"
+        else
+            local app="$(_rime_detect_term_app)"
+            [[ -n "$app" ]] && _rime_write_term_ctx "$app" "tty$$:agent"
         fi
     fi
 }
@@ -285,11 +303,13 @@ _rime_term_precmd() {
                 "$HOME/dotfiles/tmux/scripts/sync_rime_ctx.sh" --from-pane "$TMUX_PANE" >/dev/null 2>&1
             } &!
         else
-            _rime_write_term_ctx "tty$$:shell"
+            local app="$(_rime_detect_term_app)"
+            [[ -n "$app" ]] && _rime_write_term_ctx "$app" "tty$$:shell"
         fi
     elif [[ -z "${TMUX_PANE:-}" && -z "${_RIME_TERM_INITED:-}" ]]; then
         _RIME_TERM_INITED=1
-        _rime_write_term_ctx "tty$$:shell"
+        local app="$(_rime_detect_term_app)"
+        [[ -n "$app" ]] && _rime_write_term_ctx "$app" "tty$$:shell"
     fi
 }
 
