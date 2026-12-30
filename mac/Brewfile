@@ -1,0 +1,82 @@
+# 新机一键安装：
+#   brew bundle --file=~/dotfiles/mac/Brewfile
+#   或先在 ~/dotfiles/mac 执行 make 创建 ~/.Brewfile 软链后运行：brew bundle --global
+
+# ─── 核心命令行 ─────────────────────────────────────────────
+brew "mas"         # Mac App Store CLI（用于安装下方 mas 条目）
+brew "neovim"
+brew "tmux"
+brew "atuin"
+brew "gh"
+brew "fzf"
+brew "ripgrep"
+brew "git-delta"
+brew "zoxide"      # 智能目录跳转；另 zsh 默认自动加载 OMZ 的 z 插件
+
+# dotfiles 强依赖（makefile 软链 & zsh alias 用到）
+brew "stow"        # nvim / kitty / Rime / claude 的 makefile 依赖
+brew "lsd"         # alias ls=lsd
+brew "fd"          # alias find=fd
+brew "scc"         # alias cloc=scc
+
+# ─── 语言 & 运行时底座 ──────────────────────────────────────
+brew "go"
+brew "node"        # MCP / 前端工具依赖（npx）
+brew "lua"
+brew "uv"          # Python 包与 CLI 工具管理（用于安装下方 uv 条目）
+brew "rustup"      # 安装后执行 rustup-init 初始化工具链
+brew "mise"        # 多语言版本管理（eval.zsh 自动初始化）
+
+# ─── Neovim 配套（语法解析 / LSP / 格式化与检查） ───────────
+brew "tree-sitter"
+brew "tree-sitter-cli"
+
+brew "gopls"
+brew "lua-language-server"
+brew "basedpyright"
+brew "bash-language-server"
+brew "marksman"
+
+brew "stylua"
+brew "prettier"
+brew "ruff"
+brew "sqlfluff"
+brew "gofumpt"
+brew "golangci-lint"
+brew "shfmt"
+
+# ─── AI 命令行 ──────────────────────────────────────────────
+cask "antigravity-cli"     # agy
+cask "claude-code"         # claude
+cask "codex"               # codex
+
+# ─── 桌面应用 ───────────────────────────────────────────────
+cask "kitty"
+cask "cra"
+cask "raycast"
+cask "alfred"              # Alfred 6
+cask "karabiner-elements"
+cask "snipaste"
+cask "easydict"
+cask "flux-app"            # f.lux
+cask "tencent-lemon"       # 腾讯柠檬清理（用于干净卸载软件）
+cask "scroll-reverser"
+
+# ─── 字体 ───────────────────────────────────────────────────
+cask "font-jetbrains-maple-mono-nf"  # kitty.conf 用的 JetBrains Maple Mono（自带 Nerd Fonts 图标）
+
+# ─── Mac App Store ──────────────────────────────────────────
+mas "Yoink", id: 457622435
+
+# ─── Python uv 工具 ─────────────────────────────────────────
+uv "termaid", source: "git+https://github.com/edte/termaid.git"
+
+# ─── 按需后置步骤 ───────────────────────────────────────────
+# 1. 输入法完整恢复（从 edte/squirrel Release 安装完整自改版鼠须管，无需 Xcode + 还原配置/词库/定时同步）：
+#      make -C ~/dotfiles/Rime install-squirrel
+#      make -C ~/dotfiles/Rime bootstrap
+#    如后续改动源码想重新本地编译覆盖（需 Xcode）：
+#      make -C ~/dotfiles/Rime build-squirrel
+#
+# 2. rime_ls（当前 nvim 配置里已无引用，如后续需要再装）：
+#      从 https://github.com/wlh320/rime-ls/releases 下载 macOS arm64 放到 ~/.local/bin/rime_ls

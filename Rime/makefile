@@ -12,10 +12,36 @@ INPUT_ANALYZE_REPO := https://github.com/edte/input-analyze.git
 INPUT_ANALYZE_LABEL := com.edte.input-analyze-sync
 INPUT_ANALYZE_SRC := launchd/$(INPUT_ANALYZE_LABEL).plist
 INPUT_ANALYZE_DST := $(HOME)/Library/LaunchAgents/$(INPUT_ANALYZE_LABEL).plist
+SQUIRREL_DIR := $(HOME)/code/squirrel
+SQUIRREL_REPO := https://github.com/edte/squirrel.git
+SQUIRREL_PKG_URL := https://github.com/edte/squirrel/releases/latest/download/Squirrel.pkg
 
-.PHONY: all bootstrap userdb restore-userdb install-userdb-timer uninstall-userdb-timer sync sync-rime sync-input-analyze setup-input-analyze install-input-analyze-timer uninstall-input-analyze-timer
+.PHONY: all bootstrap install-squirrel build-squirrel userdb restore-userdb install-userdb-timer uninstall-userdb-timer sync sync-rime sync-input-analyze setup-input-analyze install-input-analyze-timer uninstall-input-analyze-timer
 
-bootstrap: all restore-userdb
+bootstrap: all restore-userdb install-userdb-timer
+
+install-squirrel:
+	@set -e; \
+	tmp_dir="$$(mktemp -d)"; \
+	trap 'rm -rf "$$tmp_dir"' EXIT; \
+	pkg="$$tmp_dir/Squirrel.pkg"; \
+	curl -fsSL "$(SQUIRREL_PKG_URL)" -o "$$pkg"; \
+	sudo installer -pkg "$$pkg" -target /
+
+build-squirrel:
+	@set -e; \
+	if [ -d "$(SQUIRREL_DIR)/.git" ]; then \
+		git -C "$(SQUIRREL_DIR)" pull --ff-only; \
+	elif [ -e "$(SQUIRREL_DIR)" ]; then \
+		echo "error: $(SQUIRREL_DIR) exists but is not a git repository" >&2; \
+		exit 1; \
+	else \
+		mkdir -p "$(dir $(SQUIRREL_DIR))"; \
+		git clone "$(SQUIRREL_REPO)" "$(SQUIRREL_DIR)"; \
+	fi; \
+	cd "$(SQUIRREL_DIR)" && \
+	SQUIRREL_BUNDLED_RECIPES="lotem/rime-octagram-data lotem/rime-octagram-data@hant" ./action-install.sh
+	$(MAKE) -C "$(SQUIRREL_DIR)" install
 
 all:
 	mkdir -p "$(RIME_HOME)"
@@ -59,14 +85,18 @@ restore-userdb:
 		cp "sync/current/$(FIXED_USER_DICT)" "$(RIME_HOME)/$(FIXED_USER_DICT)"; \
 		echo "restored $(RIME_HOME)/$(FIXED_USER_DICT)"; \
 	fi
+	@if [ -x "$(SQUIRREL)" ]; then "$(SQUIRREL)" --reload || true; fi
 
 install-userdb-timer:
 	@set -e; \
-	mkdir -p "$(HOME)/Library/LaunchAgents"; \
-	plutil -lint "$(LAUNCH_AGENT_SRC)" >/dev/null; \
+	mkdir -p "$(HOME)/Library/LaunchAgents" "$(HOME)/Library/Logs"; \
+	tmp_plist="$$(mktemp)"; \
+	trap 'rm -f "$$tmp_plist"' EXIT; \
+	sed "s|/Users/edte|$(HOME)|g" "$(LAUNCH_AGENT_SRC)" > "$$tmp_plist"; \
+	plutil -lint "$$tmp_plist" >/dev/null; \
 	launchctl bootout "gui/$$(id -u)/$(LAUNCH_AGENT_LABEL)" 2>/dev/null || true; \
 	launchctl bootout "gui/$$(id -u)" "$(LAUNCH_AGENT_DST)" 2>/dev/null || true; \
-	install -m 644 "$(LAUNCH_AGENT_SRC)" "$(LAUNCH_AGENT_DST)"; \
+	install -m 644 "$$tmp_plist" "$(LAUNCH_AGENT_DST)"; \
 	launchctl bootstrap "gui/$$(id -u)" "$(LAUNCH_AGENT_DST)"; \
 	launchctl enable "gui/$$(id -u)/$(LAUNCH_AGENT_LABEL)"; \
 	echo "installed $(LAUNCH_AGENT_LABEL)"

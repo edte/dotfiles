@@ -35,6 +35,7 @@ codebuddy:
 
 # ─── Claude ─────────────────────────────────────────────────────
 claude:
+	@mkdir -p $(CLAUDE)
 	$(call link,$(SRC)/rules.md,$(CLAUDE)/CLAUDE.md)
 	$(call deploy_skills,$(CLAUDE))
 
@@ -45,6 +46,7 @@ claude-internal:
 
 # ─── Codex ──────────────────────────────────────────────────────
 codex:
+	@mkdir -p $(CODEX)
 	$(call link,$(SRC)/rules.md,$(CODEX)/AGENTS.md)
 	$(call link,$(SRC)/codex.toml,$(CODEX)/config.toml)
 	$(call deploy_skills,$(CODEX))
