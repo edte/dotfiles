@@ -96,7 +96,8 @@
     "/Users/edte/go/src/wns_project/application/push/wns_app_feedback",
     "/Users/edte/go/src/wns_project/jce",
     "/Users/edte/go/src/wns_project/jce/push",
-    "/Users/edte/dotfiles/keyboard"
+    "/Users/edte/dotfiles/keyboard",
+    "/Users/edte"
   ],
   "verbosity": "high"
 }

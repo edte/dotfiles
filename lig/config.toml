@@ -44,8 +44,8 @@ accept_and_run = ["alt-enter", "shift-enter"]
 [behavior]
 # 保留你现有的 Atuin Ctrl+R 历史搜索
 history = false
-# 敲第一个字母即自动补全 alias 和命令（完整命令直接回车仍直接运行）
-complete_commands = true
+# 敲首词时不自动弹窗（避免 alias/function/builtin 刷屏），按 Ctrl+Space 可手动唤出；敲空格后正常补全参数与 alias 展开
+complete_commands = false
 # 补全子命令/参数后自动加空格，方便紧接着补下一级参数
 insert_space = true
 # 未收录的命令自动异步借用 Zsh 补全 + --help 解析

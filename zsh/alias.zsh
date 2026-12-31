@@ -40,7 +40,7 @@ alias ll="ls -l"
 alias lt='ls -lt  --date "+%F %T" | head -n 8'
 alias la="ls -la"
 alias lh='ls -lh  --date "+%F %T"'
-alias s="exec zsh"
+# s 函数定义在 func.zsh（tmux + lig 下配置更新时自动 respawn-pane 刷新 lig，否则 exec zsh）
 alias sl="ls"
 # alias rf="rm -rf"
 alias rf="trash"

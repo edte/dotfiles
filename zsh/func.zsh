@@ -317,3 +317,40 @@ _rime_term_precmd() {
 autoload -Uz add-zsh-hook
 add-zsh-hook preexec _rime_term_preexec
 add-zsh-hook precmd _rime_term_precmd
+
+# 重载 shell：在 tmux + lig 下若 lig 配置已更新（或传 -f），重启当前 pane 刷新 lig；否则轻量 exec zsh
+unalias s 2>/dev/null
+function s {
+    if [[ -n "${TMUX_PANE:-}" && -n "${LIG_TTY:-}" ]]; then
+        local pane_pid pane_cmd
+        IFS='|' read -r pane_pid pane_cmd < <(
+            command tmux display-message -p -t "$TMUX_PANE" '#{pane_pid}|#{pane_current_command}' 2>/dev/null
+        )
+        if [[ "$pane_cmd" == "lig" && "$pane_pid" == "$PPID" ]]; then
+            local need_respawn=0
+            if [[ "${1:-}" == "-f" ]]; then
+                need_respawn=1
+            else
+                local lig_cfg="${XDG_CONFIG_HOME:-$HOME/.config}/lig/config.toml"
+                if [[ -f "$lig_cfg" ]]; then
+                    local cfg_ts lstart lig_ts
+                    cfg_ts=$(command stat -L -f %m "$lig_cfg" 2>/dev/null)
+                    lstart=$(LC_ALL=C command ps -o lstart= -p "$pane_pid" 2>/dev/null)
+                    lstart="${(j: :)${=lstart}}"
+                    if [[ -n "$lstart" ]]; then
+                        lig_ts=$(LC_ALL=C command date -j -f "%a %b %d %T %Y" "$lstart" +%s 2>/dev/null)
+                    fi
+                    if [[ "$cfg_ts" == <-> && "$lig_ts" == <-> ]] && (( cfg_ts > lig_ts )); then
+                        need_respawn=1
+                    fi
+                fi
+            fi
+            if (( need_respawn )); then
+                if command tmux respawn-pane -k -t "$TMUX_PANE" -c "$PWD"; then
+                    return 0
+                fi
+            fi
+        fi
+    fi
+    exec zsh
+}
