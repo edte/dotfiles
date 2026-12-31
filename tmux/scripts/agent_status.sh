@@ -3,7 +3,8 @@
 # Output compact agy state summary for tmux status-right.
 # Prints nothing when no active agy window is waiting/error/done/running.
 
-agy_windows=$(tmux list-panes -a -F "#{session_name}:#{window_index}	#{pane_current_command}" 2>/dev/null | awk -F '\t' '$2 == "agy" { print $1 }' | sort -u)
+CURRENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+agy_windows=$("$CURRENT_DIR/pane_cmd.sh" agy-windows)
 [ -n "$agy_windows" ] || exit 0
 
 summary=$(

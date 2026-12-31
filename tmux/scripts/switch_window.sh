@@ -77,7 +77,7 @@ stats_file="$state_dir/window_stats.tsv"
 events_file="$state_dir/window_events.tsv"
 now_ts=$(date +%s)
 
-agy_windows=$(tmux list-panes -a -F "#{session_name}:#{window_index}	#{pane_current_command}" | awk -F '\t' '$2 == "agy" { print $1 }')
+agy_windows=$("$CURRENT_DIR/pane_cmd.sh" agy-windows)
 all_windows=$(tmux list-windows -a -F "#{window_id}	#{session_name}:#{window_index}: #{window_name}	#{@agent_state}	#{@is_companion}	#{session_name}	#{window_name}	#{@agent_state_ts}")
 
 AGY_LIST="$agy_windows" NOW_TS="$now_ts" CUR_WID="$current_window_id" \

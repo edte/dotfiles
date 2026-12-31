@@ -66,13 +66,35 @@ set -g visual-activity off
 
 set-option -g focus-events on
 
-# 根据当前活跃 pane 是否为 nvim/vim 自动切换状态栏
-set-hook -g pane-focus-in 'if -F "#{m/r:^(n?vim)$,#{pane_current_command}}" "set status off" "set status on"'
-set-hook -g session-window-changed 'if -F "#{m/r:^(n?vim)$,#{pane_current_command}}" "set status off" "set status on"'
-set-hook -g client-session-changed 'if -F "#{m/r:^(n?vim)$,#{pane_current_command}}" "set status off" "set status on"'
+# 根据当前活跃 pane 是否为 nvim/vim 自动切换状态栏（兼容 lig 包装层）
+set-hook -g pane-focus-in {
+    if -F '#{==:#{pane_current_command},lig}' {
+        run-shell -b '$HOME/dotfiles/tmux/scripts/pane_cmd.sh sync-status #{pane_id} #{pane_pid} #{pane_current_command}'
+    } {
+        if -F '#{m/r:^(n?vim)$,#{pane_current_command}}' 'set status off' 'set status on'
+    }
+}
+set-hook -g session-window-changed {
+    if -F '#{==:#{pane_current_command},lig}' {
+        run-shell -b '$HOME/dotfiles/tmux/scripts/pane_cmd.sh sync-status #{pane_id} #{pane_pid} #{pane_current_command}'
+    } {
+        if -F '#{m/r:^(n?vim)$,#{pane_current_command}}' 'set status off' 'set status on'
+    }
+}
+set-hook -g client-session-changed {
+    if -F '#{==:#{pane_current_command},lig}' {
+        run-shell -b '$HOME/dotfiles/tmux/scripts/pane_cmd.sh sync-status #{pane_id} #{pane_pid} #{pane_current_command}'
+    } {
+        if -F '#{m/r:^(n?vim)$,#{pane_current_command}}' 'set status off' 'set status on'
+    }
+}
 set-hook -g window-pane-changed {
     if -F '#{window_active}' {
-        if -F '#{m/r:^(n?vim)$,#{pane_current_command}}' 'set status off' 'set status on'
+        if -F '#{==:#{pane_current_command},lig}' {
+            run-shell -b '$HOME/dotfiles/tmux/scripts/pane_cmd.sh sync-status #{pane_id} #{pane_pid} #{pane_current_command}'
+        } {
+            if -F '#{m/r:^(n?vim)$,#{pane_current_command}}' 'set status off' 'set status on'
+        }
     }
 }
 

@@ -9,6 +9,8 @@
 #   sync_rime_ctx.sh --probe <app>                               # debounced short poll for in-pane command transitions
 
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+CURRENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PANE_CMD_SCRIPT="$CURRENT_DIR/pane_cmd.sh"
 
 from_pane=""
 force_mode=""
@@ -82,7 +84,7 @@ write_pane_ctx() {
     local app="$1" active_pane="$2" override_mode="${3:-}"
     local pane_in_mode="$4" pane_is_agent="$5" pane_agent_ts="$6" pane_pid="$7" pane_cmd="$8"
     local ctx_file="/tmp/rime_term_ctx_${app}"
-    local mode ctx cur tmp now_ts
+    local mode ctx cur tmp now_ts fg_pid=""
 
     LAST_PANE_CMD="$pane_cmd"
 
@@ -94,6 +96,10 @@ write_pane_ctx() {
     elif [ "$override_mode" = "agent" ] || [ "$override_mode" = "shell" ]; then
         mode="$override_mode"
     else
+        if [ "$pane_cmd" = "lig" ] && [ -n "$pane_pid" ]; then
+            IFS='|' read -r pane_cmd fg_pid < <("$PANE_CMD_SCRIPT" resolve "$pane_pid" "$pane_cmd" 2>/dev/null || printf '%s|\n' "$pane_cmd")
+            LAST_PANE_CMD="$pane_cmd"
+        fi
         case "$pane_cmd" in
             agy|codex|codex-*)
                 mode="agent"
@@ -114,9 +120,15 @@ write_pane_ctx() {
             *)
                 if [ "$pane_is_agent" = "1" ]; then
                     mode="agent"
-                elif [ "$pane_cmd" = "node" ] && [ -n "$pane_pid" ]; then
-                    if ps -eo ppid=,args= 2>/dev/null | awk -v p="$pane_pid" '$1 == p && $0 ~ /(^|[\/ ])codex($|[- .])/ { found=1; exit } END { exit !found }'; then
-                        mode="agent"
+                elif [ "$pane_cmd" = "node" ]; then
+                    if [ -n "$fg_pid" ]; then
+                        if ps -o args= -p "$fg_pid" 2>/dev/null | grep -qE '(^|[/ ])codex($|[- .])'; then
+                            mode="agent"
+                        fi
+                    elif [ -n "$pane_pid" ]; then
+                        if ps -eo ppid=,args= 2>/dev/null | awk -v p="$pane_pid" '$1 == p && $0 ~ /(^|[\/ ])codex($|[- .])/ { found=1; exit } END { exit !found }'; then
+                            mode="agent"
+                        fi
                     fi
                 fi
                 ;;
