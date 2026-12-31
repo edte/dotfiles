@@ -1,5 +1,13 @@
 #!/bin/zsh
 
+# >>> lig pre >>>
+if [[ -x /opt/homebrew/bin/lig ]]; then
+    eval "$(/opt/homebrew/bin/lig init zsh pre)"
+elif (( $+commands[lig] )); then
+    eval "$(lig init zsh pre)"
+fi
+# <<< lig pre <<<
+
 # https://apple.stackexchange.com/questions/10467/how-to-increase-keyboard-key-repeat-rate-on-os-x
 # mac 优化速度
 # defaults write -g InitialKeyRepeat -int 10 # normal minimum is 15 (225 ms)
@@ -40,3 +48,9 @@ source $HOME/dotfiles/zsh/keymap.zsh
 source $HOME/dotfiles/zsh/eval.zsh
 [[ -f "$HOME/dotfiles/zsh/private/config.zsh" ]] && source "$HOME/dotfiles/zsh/private/config.zsh" # 本机的一些私密配置，不同步到github
 source $HOME/dotfiles/zsh/fzf-git.sh
+
+# >>> lig post >>>
+if (( $+commands[lig] )); then
+    eval "$(lig init zsh post)"
+fi
+# <<< lig post <<<

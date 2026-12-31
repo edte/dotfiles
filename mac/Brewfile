@@ -7,6 +7,8 @@ brew "mas"         # Mac App Store CLI（用于安装下方 mas 条目）
 brew "neovim"
 brew "tmux"
 brew "atuin"
+tap "kevengoncalves/tap"
+brew "kevengoncalves/tap/lig"  # 终端实时补全弹窗（init.zsh 自动初始化）
 brew "gh"
 brew "fzf"
 brew "ripgrep"

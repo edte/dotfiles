@@ -9,17 +9,6 @@ bindkey '^[[1;3C' forward-word
 # bindkey "jk" clear-screen
 # bindkey -M viins jk vi-cmd-mode
 bindkey ',' autosuggest-accept
-bindkey '\t' menu-select
-bindkey -M menuselect '\t' menu-complete
-if [[ -n "$terminfo[kcbt]" ]]; then
-    bindkey "$terminfo[kcbt]" menu-select
-    bindkey -M menuselect "$terminfo[kcbt]" reverse-menu-complete
-fi
-
-# Ctrl+R 由 eval.zsh 中的 atuin init zsh 接管
-
-# History menu.
-zstyle ':autocomplete:history-search-backward:*' list-lines 1024
 
 # 上下键查看相同前缀的历史命令
 # bindkey "^[[A" history-beginning-search-backward
@@ -28,11 +17,11 @@ zstyle ':autocomplete:history-search-backward:*' list-lines 1024
 # what is this
 # source /Users/edte/.config/broot/launcher/bash/br
 
+# Ctrl+R 由 eval.zsh 中的 atuin init zsh 接管
+
 # 可以输入time命令，查看shell启动时间
 # export PATH="/opt/homebrew/bin:$PATH"
 # export PATH="/Users/edte/.cargo/bin:$PATH"
-
-zstyle ':autocomplete:*' frecent-dirs off
 
 autoload -Uz add-zle-hook-widget
 add-zle-hook-widget zle-line-init _update_cursor_shape

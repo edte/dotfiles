@@ -1,0 +1,45 @@
+[ui]
+# 可选主题：default / catppuccin / nord / dracula / gruvbox / tokyonight / light / terminal
+theme = "terminal"
+border = "rounded"
+density = "compact"
+width = "auto"
+max_width = 160
+height = 10
+description_position = "right"
+
+[colors]
+bg = "default"
+border_bg = "default"
+border_fg = "#30363d"
+fg = "#d0d7de"
+selected_bg = "#1f2937"
+selected_fg = "#ffffff"
+description_fg = "#6e7681"
+selected_description_fg = "#9ca3af"
+match_fg = "#58a6ff"
+scrollbar_fg = "#30363d"
+scrollbar_thumb = "#6e7681"
+info_fg = "#6e7681"
+
+[icons]
+# 保留全部图标，仅把刺眼的荧光粉/荧光绿压成柔和色调
+alias = { color = "#8b949e" }
+command = { color = "#8b949e" }
+builtin = { color = "#8b949e" }
+function = { color = "#a371f7" }
+subcommand = { color = "#79c0ff" }
+option = { color = "#7ee787" }
+arg = { color = "#7d8590" }
+folder = { color = "#58a6ff" }
+git-branch = { color = "#e0823d" }
+
+[behavior]
+# 保留你现有的 Atuin Ctrl+R 历史搜索
+history = false
+# 敲第一个字母即自动补全 alias 和命令（完整命令直接回车仍直接运行）
+complete_commands = true
+# 未收录的命令自动异步借用 Zsh 补全 + --help 解析
+completers = ["shell"]
+# 列表首尾循环选择
+wrap_around = true

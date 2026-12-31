@@ -14,6 +14,7 @@ links:
 	$(MAKE) -C nvim all
 	$(MAKE) -C tmux all
 	$(MAKE) -C atuin all
+	$(MAKE) -C lig all
 	$(MAKE) -C lsd all
 	$(MAKE) -C keyboard all
 	$(MAKE) -C snipaste all

@@ -17,13 +17,18 @@
 # 3. 有部分前缀命令时，用 ↑ ↓ 会卡住
 # 6. 用zinit安装会有问题，手动安装
 
-# 自动补全
-# zinit light marlonrichert/zsh-autocomplete
-# 手动安装，用zinit安装会有点问题
-if [[ ! -e ~/zsh-autocomplete ]]; then
-    git clone --depth 1 -- https://github.com/edte/zsh-autocomplete.git ~/zsh-autocomplete
+# 自动补全：主弹窗由 Lig 提供（init.zsh），这里初始化标准 compinit 作为未收录命令的兜底补全
+[[ -d "$HOME/.local/share/zinit/plugins/zsh-users---zsh-completions/src" ]] && \
+    fpath=("$HOME/.local/share/zinit/plugins/zsh-users---zsh-completions/src" $fpath)
+zmodload zsh/complist
+autoload -Uz compinit
+if [[ -f "${ZDOTDIR:-$HOME}/.zcompdump" ]]; then
+    compinit -C
+else
+    compinit
 fi
-source ~/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 
 # 输入命令时可提示自动补全（灰色部分）
 zi ice wait lucid atload'_zsh_autosuggest_start'
