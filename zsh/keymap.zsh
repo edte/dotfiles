@@ -2,7 +2,7 @@
 
 # ----------------- keymap ------------------------------------------------------------------------------------------------------------
 bindkey -e
-# Option+Left / Option+Right（含 Karabiner Ctrl+, / Ctrl+.）按词左右跳
+# Option+Left / Option+Right（含 Karabiner Cmd+i / Cmd+o）按词左右跳
 bindkey '^[[1;3D' backward-word
 bindkey '^[[1;3C' forward-word
 # bindkey "jj" clear-screen

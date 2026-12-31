@@ -120,13 +120,13 @@
                         ]
                     },
                     {
-                        "description": "Change control+,/. to option+left/right (word jump)",
+                        "description": "Change command+i/o to option+left/right (word jump)",
                         "manipulators": [
                             {
                                 "from": {
-                                    "key_code": "comma",
+                                    "key_code": "i",
                                     "modifiers": {
-                                        "mandatory": ["control", "shift"],
+                                        "mandatory": ["command", "shift"],
                                         "optional": ["caps_lock"]
                                     }
                                 },
@@ -140,9 +140,9 @@
                             },
                             {
                                 "from": {
-                                    "key_code": "period",
+                                    "key_code": "o",
                                     "modifiers": {
-                                        "mandatory": ["control", "shift"],
+                                        "mandatory": ["command", "shift"],
                                         "optional": ["caps_lock"]
                                     }
                                 },
@@ -156,9 +156,9 @@
                             },
                             {
                                 "from": {
-                                    "key_code": "comma",
+                                    "key_code": "i",
                                     "modifiers": {
-                                        "mandatory": ["control"],
+                                        "mandatory": ["command"],
                                         "optional": ["caps_lock"]
                                     }
                                 },
@@ -172,9 +172,9 @@
                             },
                             {
                                 "from": {
-                                    "key_code": "period",
+                                    "key_code": "o",
                                     "modifiers": {
-                                        "mandatory": ["control"],
+                                        "mandatory": ["command"],
                                         "optional": ["caps_lock"]
                                     }
                                 },
