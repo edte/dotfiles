@@ -80,6 +80,10 @@ local function is_agent_ctx(ctx_str)
     return ctx_str ~= nil and ctx_str:sub(-6) == ":agent"
 end
 
+local function is_popup_ctx(ctx_str)
+    return ctx_str ~= nil and ctx_str:sub(-6) == ":popup"
+end
+
 local function sync_term_ctx(env, context, apply_mode)
     local app = get_term_app(context)
     if not app then
@@ -226,10 +230,16 @@ function M.func(key, env)
         return kNoop
     end
 
-    -- Terminal tmux root shortcuts (Ctrl+G/H/L/Y): handle before sync_term_ctx to avoid en->zh->en bounce.
+    -- Terminal tmux root shortcuts (Ctrl+G/H/L/Y):
+    -- Always dispatch via tmux socket (except when fzf popup is open) so kitty's macOS IME
+    -- state machine can never swallow Ctrl+H/L after clearing a composing preedit.
     if is_ctrl_only and term_app then
         local ctrl_char = TMUX_PASSTHROUGH_CTRL_KEYS[code]
         if ctrl_char then
+            local cur_ctx = read_term_ctx(term_app)
+            if is_popup_ctx(cur_ctx) then
+                return kNoop
+            end
             env.auto_commit_ms = 0
             env.last_trigger = "other"
             -- Ctrl+Y (copy-mode) / Ctrl+L (window switcher popup): snapshot ctx without switching to ZH, then force ASCII immediately.
@@ -241,10 +251,9 @@ function M.func(key, env)
             end
             if context:is_composing() then
                 context:clear()
-                os.execute(TMUX_ROOT_ACTION .. " " .. term_app .. " " .. ctrl_char .. " >/dev/null 2>&1 &")
-                return kAccepted
             end
-            return kNoop
+            os.execute(TMUX_ROOT_ACTION .. " " .. term_app .. " " .. ctrl_char .. " >>/tmp/rime_tmux_action.log 2>&1 &")
+            return kAccepted
         end
     end
 
