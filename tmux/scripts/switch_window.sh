@@ -3,6 +3,8 @@
 # 切换window，不区分session
 # Optional args: switch_window.sh [client_tty] [pane_id] [window_id] [term_app]
 
+rm -f /tmp/rime_tmux_pending_l
+
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 export LANG="${LANG:-zh_CN.UTF-8}"
 export LC_ALL="${LC_ALL:-zh_CN.UTF-8}"
@@ -41,9 +43,18 @@ stale_file="$tmp_dir/stale"
 switched=0
 ctx_file=""
 orig_ctx=""
+if [ -z "$target_app" ] && [ -n "$current_pane_id" ] && [ -f "/tmp/rime_term_ctx_kitty" ]; then
+    case "$(cat /tmp/rime_term_ctx_kitty 2>/dev/null || true)" in
+        "${current_pane_id}:"*) target_app="kitty" ;;
+    esac
+fi
 if [ -n "$target_app" ] && [ -n "$current_pane_id" ]; then
     ctx_file="/tmp/rime_term_ctx_${target_app}"
-    orig_ctx=$(cat "$ctx_file" 2>/dev/null || true)
+    cand_ctx=$(cat "$ctx_file" 2>/dev/null || true)
+    case "$cand_ctx" in
+        *:popup) orig_ctx="" ;;
+        *) orig_ctx="$cand_ctx" ;;
+    esac
     ctx_tmp="${ctx_file}.tmp.$$"
     printf '%s\n' "${current_pane_id}:popup" > "$ctx_tmp" && mv -f "$ctx_tmp" "$ctx_file"
 elif [ -x "$SYNC_RIME_CTX_SCRIPT" ]; then

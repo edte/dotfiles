@@ -125,6 +125,7 @@ function M.init(env)
     env.auto_commit_ms = 0
     env.last_term_ctx = nil
     env.term_ctx_inited = false
+    env.ime_wedge_guard = false
 
     local ctx = env.engine.context
     env.update_conn = ctx.update_notifier:connect(function(c)
@@ -231,8 +232,11 @@ function M.func(key, env)
     end
 
     -- Terminal tmux root shortcuts (Ctrl+G/H/L/Y):
-    -- Always dispatch via tmux socket (except when fzf popup is open) so kitty's macOS IME
-    -- state machine can never swallow Ctrl+H/L after clearing a composing preedit.
+    --   - composing: clear box and dispatch directly via tmux socket (Squirrel consumes the key),
+    --     and arm ime_wedge_guard in case kitty's macOS IME state machine drops subsequent Ctrl+H/L/G/Y.
+    --   - non-composing (normal): return kNoop so tmux bind-key -n runs natively (never double-fires).
+    --   - non-composing (guarded): pass to kitty AND schedule a 40ms fallback that only fires if tmux
+    --     did not consume the key (detected via /tmp/rime_tmux_pending_<action>).
     if is_ctrl_only and term_app then
         local ctrl_char = TMUX_PASSTHROUGH_CTRL_KEYS[code]
         if ctrl_char then
@@ -242,19 +246,37 @@ function M.func(key, env)
             end
             env.auto_commit_ms = 0
             env.last_trigger = "other"
-            -- Ctrl+Y (copy-mode) / Ctrl+L (window switcher popup): snapshot ctx without switching to ZH, then force ASCII immediately.
+            -- Ctrl+Y (copy-mode) / Ctrl+L (window switcher popup): mark transient ctx and force ASCII immediately.
+            -- Using a transient marker ensures returning to the same agent pane via Esc/q still re-enables Chinese.
             if ctrl_char == "y" or ctrl_char == "l" then
-                sync_term_ctx(env, context, false)
+                env.last_term_ctx = (ctrl_char == "y") and ":copy" or ":popup"
+                env.term_ctx_inited = true
                 if not context:get_option("ascii_mode") then
                     context:set_option("ascii_mode", true)
                 end
             end
             if context:is_composing() then
                 context:clear()
+                env.ime_wedge_guard = true
+                os.execute(TMUX_ROOT_ACTION .. " " .. term_app .. " " .. ctrl_char .. " >>/tmp/rime_tmux_action.log 2>&1 &")
+                return kAccepted
             end
-            os.execute(TMUX_ROOT_ACTION .. " " .. term_app .. " " .. ctrl_char .. " >>/tmp/rime_tmux_action.log 2>&1 &")
-            return kAccepted
+            if env.ime_wedge_guard then
+                local token = tostring(get_time_ms()) .. "_" .. tostring(code)
+                local pf = io.open("/tmp/rime_tmux_pending_" .. ctrl_char, "w")
+                if pf then
+                    pf:write(token)
+                    pf:close()
+                end
+                os.execute(TMUX_ROOT_ACTION .. " " .. term_app .. " " .. ctrl_char .. " --fallback " .. token .. " >>/tmp/rime_tmux_action.log 2>&1 &")
+            end
+            return kNoop
         end
+    end
+
+    -- Any non-modifier keypress (other than the guarded Ctrl+G/H/L/Y above) clears kitty's IME state.
+    if not MODIFIER_KEYS[code] then
+        env.ime_wedge_guard = false
     end
 
     -- Sync terminal agent/shell/copy context before handling the first key in a new pane.

@@ -2,6 +2,8 @@
 
 # Toggle companion shell window inside the current session.
 
+rm -f /tmp/rime_tmux_pending_g
+
 sep=$'\x1f'
 IFS="$sep" read -r current_session current_wid current_wname is_companion return_wid < <(
     tmux display-message -p "#{session_name}${sep}#{window_id}${sep}#{window_name}${sep}#{@is_companion}${sep}#{@companion_return_wid}"

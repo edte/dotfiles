@@ -21,9 +21,26 @@ fi
 
 target_app="${1:-}"
 action="${2:-}"
+mode_flag="${3:-}"
+fallback_token="${4:-}"
 if [ -z "$target_app" ] || [ -z "$action" ]; then
     log "ERROR missing args app=${target_app} action=${action}"
     exit 0
+fi
+
+# Fallback mode: wait briefly to see if kitty delivered the key natively to tmux bind-key -n.
+# If the pending marker was already removed or overwritten, tmux handled it -> exit without double-firing.
+if [ "$mode_flag" = "--fallback" ]; then
+    pending_file="/tmp/rime_tmux_pending_${action}"
+    sleep 0.04
+    if [ ! -f "$pending_file" ]; then
+        exit 0
+    fi
+    cur_token=$(cat "$pending_file" 2>/dev/null || true)
+    if [ -n "$fallback_token" ] && [ "$cur_token" != "$fallback_token" ]; then
+        exit 0
+    fi
+    rm -f "$pending_file"
 fi
 
 resolve_term_app() {

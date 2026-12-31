@@ -3,6 +3,8 @@
 # Jump back to the previous tmux window (stored in server option @last_window_id).
 # Optional args: last_window.sh [client_tty] [pane_id]
 
+rm -f /tmp/rime_tmux_pending_h
+
 CURRENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 UPDATE_HISTORY_SCRIPT="$CURRENT_DIR/update_history.sh"
 
