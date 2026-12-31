@@ -34,11 +34,20 @@ arg = { color = "#7d8590" }
 folder = { color = "#58a6ff" }
 git-branch = { color = "#e0823d" }
 
+[keys]
+# Tab 直接上屏，Enter 永远直接执行命令；Option+Enter 一步选中并执行
+accept = ["tab"]
+next = ["down", "ctrl-n"]
+prev = ["up", "ctrl-p"]
+accept_and_run = ["alt-enter", "shift-enter"]
+
 [behavior]
 # 保留你现有的 Atuin Ctrl+R 历史搜索
 history = false
 # 敲第一个字母即自动补全 alias 和命令（完整命令直接回车仍直接运行）
 complete_commands = true
+# 补全子命令/参数后自动加空格，方便紧接着补下一级参数
+insert_space = true
 # 未收录的命令自动异步借用 Zsh 补全 + --help 解析
 completers = ["shell"]
 # 列表首尾循环选择

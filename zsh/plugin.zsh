@@ -31,12 +31,12 @@ zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 
 # 输入命令时可提示自动补全（灰色部分）
-zi ice wait lucid atload'_zsh_autosuggest_start'
+zinit ice wait lucid atload'_zsh_autosuggest_start'
 zinit light zsh-users/zsh-autosuggestions
 
 # 语法高亮（延迟加载以加快启动）
-zi ice wait lucid
-zi light zdharma-continuum/fast-syntax-highlighting
+zinit ice wait lucid
+zinit light zdharma-continuum/fast-syntax-highlighting
 
 # 一个简单的 zsh 插件，用包含日期/时间的 fzf 驱动选择替换 Ctrl+R
 # zinit ice lucid wait'0'
@@ -49,10 +49,7 @@ zi light zdharma-continuum/fast-syntax-highlighting
 # zinit ice lucid wait='1'
 # zinit light ael-code/zsh-colored-man-pages
 
-# 快速目录跳转
-# 改用 oh-my-zsh 内置 z 插件，避免 z.lua 在 Lua 5.5 下启动时报错
-# 这里不走延迟加载，确保交互 shell 一启动就有 z 命令
-zinit snippet OMZ::plugins/z/z.plugin.zsh
+# 快速目录跳转统一由 eval.zsh 中的 zoxide init zsh 接管（与 Lig 原生 zoxide:dirs 保持同源）
 
 # 双击esc给上一个命令加sudo
 # zinit ice lucid wait='1'

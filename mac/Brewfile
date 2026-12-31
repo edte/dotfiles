@@ -13,7 +13,7 @@ brew "gh"
 brew "fzf"
 brew "ripgrep"
 brew "git-delta"
-brew "zoxide"      # 智能目录跳转；另 zsh 默认自动加载 OMZ 的 z 插件
+brew "zoxide"      # 智能目录跳转（eval.zsh 自动初始化）
 
 # dotfiles 强依赖（makefile 软链 & zsh alias 用到）
 brew "stow"        # nvim / kitty / Rime / claude 的 makefile 依赖
