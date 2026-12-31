@@ -22,11 +22,17 @@
     fpath=("$HOME/.local/share/zinit/plugins/zsh-users---zsh-completions/src" $fpath)
 zmodload zsh/complist
 autoload -Uz compinit
-if [[ -f "${ZDOTDIR:-$HOME}/.zcompdump" ]]; then
-    compinit -C
-else
-    compinit
-fi
+() {
+    setopt localoptions bareglobqual
+    local dump="${ZDOTDIR:-$HOME}/.zcompdump"
+    local -a fresh=($dump(N.mh-24))
+    if (( $#fresh )); then
+        compinit -C -d "$dump"
+    else
+        compinit -d "$dump"
+        [[ -f "$dump" ]] && command touch "$dump"
+    fi
+}
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 

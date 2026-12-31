@@ -7,9 +7,10 @@
 # Usage:
 #   pane_cmd.sh agy-windows
 #   pane_cmd.sh resolve <pane_pid> <pane_cmd>
-#   pane_cmd.sh sync-status <pane_id> <pane_pid> <pane_cmd>
+#   pane_cmd.sh resolve-pids <pane_pid> [pane_pid ...]
+#   pane_cmd.sh sync-status <pane_id> <pane_pid> <pane_cmd> [session_id]
 
-export PATH="/usr/bin:/bin:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 
 mode="${1:-}"
 
@@ -115,10 +116,34 @@ case "$mode" in
     resolve)
         resolve_one "${2:-}" "${3:-}"
         ;;
+    resolve-pids)
+        shift
+        [ $# -gt 0 ] || exit 0
+        pids_csv=$(IFS=,; printf '%s' "$*")
+        ps -eo pid=,ppid=,pgid=,tpgid=,ucomm= 2>/dev/null |
+            awk -v pids_csv="$pids_csv" "$AWK_RESOLVE_FUNCS"'
+                { record_ps_line() }
+                END {
+                    n = split(pids_csv, targets, ",")
+                    for (i = 1; i <= n; i++) {
+                        p = targets[i]
+                        if (p == "" || seen[p]++) continue
+                        if (!(p in ucomm)) {
+                            printf "%s|lig|\n", p
+                            continue
+                        }
+                        fg = resolve_lig_pid(p)
+                        cmd = (fg in ucomm && ucomm[fg] != "") ? ucomm[fg] : "lig"
+                        printf "%s|%s|%s\n", p, cmd, fg
+                    }
+                }
+            '
+        ;;
     sync-status)
         pane_id="${2:-}"
         pane_pid="${3:-}"
         pane_cmd="${4:-}"
+        session_id="${5:-}"
         [ -n "$pane_id" ] || exit 0
 
         IFS='|' read -r real_cmd _ < <(resolve_one "$pane_pid" "$pane_cmd")
@@ -126,7 +151,11 @@ case "$mode" in
             vim|nvim) status="off" ;;
             *)        status="on" ;;
         esac
+        if [ -z "$session_id" ]; then
+            session_id=$(tmux display-message -p -t "$pane_id" '#{session_id}' 2>/dev/null || true)
+        fi
+        target="${session_id:-$pane_id}"
         tmux if-shell -t "$pane_id" -F '#{&&:#{pane_active},#{window_active}}' \
-            "set -t $pane_id status $status" 2>/dev/null || true
+            "set -t $target status $status" 2>/dev/null || true
         ;;
 esac

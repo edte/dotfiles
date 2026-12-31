@@ -66,49 +66,17 @@ set -g visual-activity off
 
 set-option -g focus-events on
 
-# 根据当前活跃 pane 是否为 nvim/vim 自动切换状态栏（兼容 lig 包装层）
-set-hook -g pane-focus-in {
-    if -F '#{==:#{pane_current_command},lig}' {
-        run-shell -b '$HOME/dotfiles/tmux/scripts/pane_cmd.sh sync-status #{pane_id} #{pane_pid} #{pane_current_command}'
-    } {
-        if -F '#{m/r:^(n?vim)$,#{pane_current_command}}' 'set status off' 'set status on'
-    }
-}
-set-hook -g session-window-changed {
-    if -F '#{==:#{pane_current_command},lig}' {
-        run-shell -b '$HOME/dotfiles/tmux/scripts/pane_cmd.sh sync-status #{pane_id} #{pane_pid} #{pane_current_command}'
-    } {
-        if -F '#{m/r:^(n?vim)$,#{pane_current_command}}' 'set status off' 'set status on'
-    }
-}
-set-hook -g client-session-changed {
-    if -F '#{==:#{pane_current_command},lig}' {
-        run-shell -b '$HOME/dotfiles/tmux/scripts/pane_cmd.sh sync-status #{pane_id} #{pane_pid} #{pane_current_command}'
-    } {
-        if -F '#{m/r:^(n?vim)$,#{pane_current_command}}' 'set status off' 'set status on'
-    }
-}
+# 统一同步当前活跃 pane 的状态栏显隐（nvim/vim 隐藏，其余显示）与 Rime 中英文上下文（兼容 lig 包装层）
+set-hook -g pane-focus-in 'run-shell -b "~/dotfiles/tmux/scripts/sync_rime_ctx.sh --sync-status"'
+set-hook -g session-window-changed 'run-shell -b "~/dotfiles/tmux/scripts/sync_rime_ctx.sh --sync-status"'
+set-hook -g client-session-changed 'run-shell -b "~/dotfiles/tmux/scripts/sync_rime_ctx.sh --sync-status"'
+set-hook -g client-focus-in 'run-shell -b "~/dotfiles/tmux/scripts/sync_rime_ctx.sh --sync-status"'
 set-hook -g window-pane-changed {
-    if -F '#{window_active}' {
-        if -F '#{==:#{pane_current_command},lig}' {
-            run-shell -b '$HOME/dotfiles/tmux/scripts/pane_cmd.sh sync-status #{pane_id} #{pane_pid} #{pane_current_command}'
-        } {
-            if -F '#{m/r:^(n?vim)$,#{pane_current_command}}' 'set status off' 'set status on'
-        }
-    }
-}
-
-# 同步当前活跃 pane 上下文（agent/copy/shell）给 Rime 自动切换中英文
-set-hook -ga pane-focus-in 'run-shell -b "~/dotfiles/tmux/scripts/sync_rime_ctx.sh"'
-set-hook -ga session-window-changed 'run-shell -b "~/dotfiles/tmux/scripts/sync_rime_ctx.sh"'
-set-hook -ga client-session-changed 'run-shell -b "~/dotfiles/tmux/scripts/sync_rime_ctx.sh"'
-set-hook -ga client-focus-in 'run-shell -b "~/dotfiles/tmux/scripts/sync_rime_ctx.sh"'
-set-hook -ga window-pane-changed {
     if -F '#{&&:#{window_active},#{pane_active}}' {
-        run-shell -b '~/dotfiles/tmux/scripts/sync_rime_ctx.sh'
+        run-shell -b '~/dotfiles/tmux/scripts/sync_rime_ctx.sh --sync-status'
     }
 }
-set-hook -ga pane-mode-changed {
+set-hook -g pane-mode-changed {
     if -F '#{&&:#{window_active},#{pane_active}}' {
         run-shell -b '~/dotfiles/tmux/scripts/sync_rime_ctx.sh'
     }
