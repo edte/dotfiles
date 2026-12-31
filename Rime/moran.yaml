@@ -63,7 +63,6 @@ key_bindings:
   moran_switches:
     __append:
       - { when: has_menu, accept: "Control+s", toggle: traditionalization }
-      - { when: has_menu, accept: "Control+u", toggle: unicode_comment }
       - { when: has_menu, accept: "Control+q", toggle: emoji }
       - { when: composing, accept: "Control+x", toggle: extended_charset }
       - { when: has_menu, accept: "Control+Shift+0", toggle: std_opencc }
