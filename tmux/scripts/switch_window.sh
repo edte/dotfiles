@@ -1,183 +1,211 @@
 #!/bin/bash
 
 # 切换window，不区分session
+# Optional args: switch_window.sh [client_tty] [pane_id] [window_id] [term_app]
+
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+export LANG="${LANG:-zh_CN.UTF-8}"
+export LC_ALL="${LC_ALL:-zh_CN.UTF-8}"
 
 CURRENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-
-current_session=$(tmux display-message -p '#{session_name}')
-current_window_index=$(tmux display-message -p '#{window_index}')
-current_window_id=$(tmux display-message -p '#{window_id}')
-current_window_name=$(tmux display-message -p '#{window_name}')
-current_pane_id=$(tmux display-message -p '#{pane_id}')
-
-TMUX_FZF_BIN="$(command -v fzf-tmux || true)"
-if [ -z "$TMUX_FZF_BIN" ]; then
-    for candidate in /opt/homebrew/bin/fzf-tmux /usr/local/bin/fzf-tmux; do
-        if [ -x "$candidate" ]; then
-            TMUX_FZF_BIN="$candidate"
-            break
-        fi
-    done
-fi
-[ -n "$TMUX_FZF_BIN" ] || exit 1
-
 PREVIEW_SCRIPT="$CURRENT_DIR/preview_pane.sh"
-SORT_SCRIPT="$CURRENT_DIR/sort_windows.sh"
 UPDATE_HISTORY_SCRIPT="$CURRENT_DIR/update_history.sh"
 SYNC_RIME_CTX_SCRIPT="$CURRENT_DIR/sync_rime_ctx.sh"
 
-agy_windows=$(tmux list-panes -a -F "#{session_name}:#{window_index}	#{pane_current_command}" | awk -F '\t' '$2 == "agy" { print $1 }' | sort -u)
-all_windows=$(tmux list-windows -a -F "#{window_id}	#{session_name}:#{window_index}: #{window_name}	#{@agent_state}	#{@is_companion}	#{session_name}	#{window_name}	#{@agent_state_ts}")
-wid_map=$(printf "%s\n" "$all_windows" | awk -F '\t' '{ print $1 "\t" $2 }')
-ts_map=$(printf "%s\n" "$all_windows" | awk -F '\t' '{ print $2 "\t" $7 }')
+target_client="${1:-}"
+target_pane="${2:-}"
+current_window_id="${3:-}"
+target_app="${4:-}"
 
-windows=$(
-    printf "%s\n" "$all_windows" |
-        awk -F '\t' -v cur_wid="$current_window_id" '$1 != cur_wid && $4 != "1" && $6 != ($5 "-shell") { print $2 "\t" $3 }' |
-        AGY_LIST="$agy_windows" awk -F '\t' '
-            BEGIN {
-                n = split(ENVIRON["AGY_LIST"], arr, "\n")
-                for (i = 1; i <= n; i++) {
-                    if (arr[i] != "") has_agy[arr[i]] = 1
-                }
-            }
-            {
-                display = $1
-                state = $2
-                key = display
-                sub(/: .*/, "", key)
-                if (has_agy[key]) {
-                    if (state == "") state = "idle"
-                    printf "%s\t%s\n", display, state
-                } else {
-                    printf "%s\t\n", display
-                }
-            }
-        '
-)
+disp_args=()
+[ -n "$target_pane" ] && disp_args=(-t "$target_pane")
+client_args=()
+[ -n "$target_client" ] && client_args=(-c "$target_client")
 
-# 顺手清理已退出 agy 的残留 @agent_state
-stale_windows=$(
-    tmux list-windows -a -F "#{session_name}:#{window_index}	#{@agent_state}" |
-        AGY_LIST="$agy_windows" awk -F '\t' '
-            BEGIN {
-                n = split(ENVIRON["AGY_LIST"], arr, "\n")
-                for (i = 1; i <= n; i++) {
-                    if (arr[i] != "") has_agy[arr[i]] = 1
-                }
-            }
-            $2 != "" && !has_agy[$1] { print $1 }
-        '
-)
-if [ -n "$stale_windows" ]; then
-    while IFS= read -r win; do
-        [ -n "$win" ] || continue
-        tmux set-option -wu -t "$win" @agent_state \; set-option -wu -t "$win" @agent_state_ts 2>/dev/null || true
-    done <<< "$stale_windows"
+current_pane_id="$target_pane"
+if [ -z "$current_window_id" ] || [ -z "$current_pane_id" ]; then
+    IFS='|' read -r current_window_id current_pane_id < <(
+        tmux display-message -p "${disp_args[@]}" '#{window_id}|#{pane_id}'
+    )
 fi
 
-[ -n "$windows" ] || exit 0
+FZF_BIN="/opt/homebrew/bin/fzf"
+[ -x "$FZF_BIN" ] || FZF_BIN="$(command -v fzf || true)"
+[ -n "$FZF_BIN" ] || exit 1
 
-if [ -x "$SYNC_RIME_CTX_SCRIPT" ]; then
-    "$SYNC_RIME_CTX_SCRIPT" --from-pane "$current_pane_id" --mode popup >/dev/null 2>&1 || true
-    trap '"$SYNC_RIME_CTX_SCRIPT" >/dev/null 2>&1 || true' EXIT
+tmp_dir=$(mktemp -d "${TMPDIR:-/tmp}/tmux-sw-XXXXXX")
+list_file="$tmp_dir/list"
+sel_file="$tmp_dir/sel"
+stale_file="$tmp_dir/stale"
+
+switched=0
+ctx_file=""
+orig_ctx=""
+if [ -n "$target_app" ] && [ -n "$current_pane_id" ]; then
+    ctx_file="/tmp/rime_term_ctx_${target_app}"
+    orig_ctx=$(cat "$ctx_file" 2>/dev/null || true)
+    ctx_tmp="${ctx_file}.tmp.$$"
+    printf '%s\n' "${current_pane_id}:popup" > "$ctx_tmp" && mv -f "$ctx_tmp" "$ctx_file"
+elif [ -x "$SYNC_RIME_CTX_SCRIPT" ]; then
+    "$SYNC_RIME_CTX_SCRIPT" --from-pane "$current_pane_id" --mode popup >/dev/null 2>&1 &
 fi
 
-# $TMUX_FZF_BIN 是 fzf 可执行文件的路径，$TMUX_FZF_OPTIONS 和 $TMUX_FZF_PREVIEW_OPTIONS 是传递给 fzf 的选项。
-# fzf 是一个命令行模糊查找器，用于在列表中选择一个项目。最后，用户选择的项目（窗口）存储在 target_origin 变量中。
+cleanup() {
+    rm -rf "$tmp_dir"
+    if [ -n "$ctx_file" ] && [ "$switched" -eq 0 ] && [ -n "$orig_ctx" ]; then
+        local t="${ctx_file}.tmp.$$"
+        printf '%s\n' "$orig_ctx" > "$t" && mv -f "$t" "$ctx_file"
+    elif [ -x "$SYNC_RIME_CTX_SCRIPT" ]; then
+        "$SYNC_RIME_CTX_SCRIPT" >/dev/null 2>&1 &
+    fi
+}
+trap cleanup EXIT
+
+state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/tmux-fzf"
+stats_file="$state_dir/window_stats.tsv"
+events_file="$state_dir/window_events.tsv"
 now_ts=$(date +%s)
-select_window=$(
-    printf "%s\n" "$windows" |
-        bash "$SORT_SCRIPT" |
-        WID_MAP="$wid_map" TS_MAP="$ts_map" NOW_TS="$now_ts" awk -F '\t' '
-            function fmt_dur(sec) {
-                if (sec < 0) sec = 0
-                if (sec < 60) return sec "s"
-                if (sec < 3600) return int(sec / 60) "m"
-                if (sec < 86400) return int(sec / 3600) "h"
-                return int(sec / 86400) "d"
-            }
-            BEGIN {
-                now = ENVIRON["NOW_TS"] + 0
-                n = split(ENVIRON["WID_MAP"], arr, "\n")
-                for (i = 1; i <= n; i++) {
-                    idx = index(arr[i], "\t")
-                    if (idx > 0) {
-                        id = substr(arr[i], 1, idx - 1)
-                        disp = substr(arr[i], idx + 1)
-                        wid_by_disp[disp] = id
-                    }
-                }
-                m = split(ENVIRON["TS_MAP"], tarr, "\n")
-                for (i = 1; i <= m; i++) {
-                    idx = index(tarr[i], "\t")
-                    if (idx > 0) {
-                        disp = substr(tarr[i], 1, idx - 1)
-                        ts = substr(tarr[i], idx + 1)
-                        ts_by_disp[disp] = ts + 0
-                    }
-                }
-            }
-            {
-                line = $1
-                state = $2
-                wid = wid_by_disp[line]
-                if (wid == "") next
-                target = line
-                sub(/: .*/, "", target)
-                sess = target
-                sub(/:.*/, "", sess)
-                wname = line
-                sub(/^[^:]*:[^:]*: /, "", wname)
-                label = (sess == wname) ? sess : sess ": " wname
-                if (state == "waiting") {
-                    icon = "⚠️"
-                    lbl_color = "\033[1;33m"
-                } else if (state == "done") {
-                    icon = "✅"
-                    lbl_color = "\033[1;32m"
-                } else if (state == "error") {
-                    icon = "❌"
-                    lbl_color = "\033[1;31m"
-                } else if (state == "running") {
-                    icon = "⏳"
-                    lbl_color = "\033[1;36m"
-                } else if (state == "idle") {
-                    icon = "✅"
-                    lbl_color = ""
-                } else {
-                    icon = "  "
-                    lbl_color = ""
-                }
-                dur = ""
-                if (state == "waiting" || state == "done" || state == "error" || state == "running") {
-                    ts = ts_by_disp[line]
-                    if (ts > 0) {
-                        dur = sprintf("\033[2m%-3s\033[0m ", fmt_dur(now - ts))
-                    }
-                }
-                if (lbl_color != "") {
-                    printf "%s\t%s\t%s %s%s%s\033[0m\n", wid, target, icon, dur, lbl_color, label
-                } else {
-                    printf "%s\t%s\t%s %s%s\n", wid, target, icon, dur, label
-                }
-            }' |
-        "$TMUX_FZF_BIN" -p -w 90% -h 90% --ansi --exact --no-sort \
-            --delimiter='\t' --with-nth=3.. \
-            --color "preview-bg:#222436,gutter:#222436,preview-border:#565f89,separator:#565f89,scrollbar:#7aa2f7,hl:#FF4500,hl+:#FF4500,fg+:#FF9E64,bg+:#292e42,pointer:#FF9E64" \
-            --preview "bash '$PREVIEW_SCRIPT' {1}" \
-            --preview-window=:follow
-)
 
-# echo "$TMUX_FZF_BIN -p -w 90% -h 90% -m --preview=' {}' --preview-window=:follow"
+agy_windows=$(tmux list-panes -a -F "#{session_name}:#{window_index}	#{pane_current_command}" | awk -F '\t' '$2 == "agy" { print $1 }')
+all_windows=$(tmux list-windows -a -F "#{window_id}	#{session_name}:#{window_index}: #{window_name}	#{@agent_state}	#{@is_companion}	#{session_name}	#{window_name}	#{@agent_state_ts}")
 
-[[ -z "$select_window" ]] && exit
+AGY_LIST="$agy_windows" NOW_TS="$now_ts" CUR_WID="$current_window_id" \
+STATS_FILE="$stats_file" EVENTS_FILE="$events_file" STALE_FILE="$stale_file" \
+    awk -F '\t' '
+        function fmt_dur(sec) {
+            if (sec < 0) sec = 0
+            if (sec < 60) return sec "s"
+            if (sec < 3600) return int(sec / 60) "m"
+            if (sec < 86400) return int(sec / 3600) "h"
+            return int(sec / 86400) "d"
+        }
+        BEGIN {
+            now = ENVIRON["NOW_TS"] + 0
+            cur_wid = ENVIRON["CUR_WID"]
+            stale_file = ENVIRON["STALE_FILE"]
+            events_file = ENVIRON["EVENTS_FILE"]
+            stats_file = ENVIRON["STATS_FILE"]
+
+            n = split(ENVIRON["AGY_LIST"], arr, "\n")
+            for (i = 1; i <= n; i++) {
+                if (arr[i] != "") has_agy[arr[i]] = 1
+            }
+
+            if ((getline < events_file) > 0) {
+                close(events_file)
+                while ((getline < events_file) > 0) {
+                    t = $1
+                    ts_ev = $2 + 0
+                    age = now - ts_ev
+                    if (age <= 3600) w = 16
+                    else if (age <= 86400) w = 8
+                    else if (age <= 604800) w = 4
+                    else if (age <= 2592000) w = 2
+                    else w = 1
+                    score[t] += w
+                    if (ts_ev > last[t]) last[t] = ts_ev
+                    count[t] += 1
+                }
+                close(events_file)
+            } else if ((getline < stats_file) >= 0) {
+                close(stats_file)
+                while ((getline < stats_file) > 0) {
+                    last[$1] = $2 + 0
+                    count[$1] = $3 + 0
+                    score[$1] = count[$1]
+                }
+                close(stats_file)
+            }
+        }
+        {
+            wid = $1
+            display = $2
+            raw_state = $3
+            is_comp = $4
+            sess = $5
+            wname = $6
+            ts = $7 + 0
+
+            target = display
+            sub(/: .*/, "", target)
+
+            if (raw_state != "" && !has_agy[target]) {
+                print target > stale_file
+            }
+
+            if (wid == cur_wid || is_comp == "1" || wname == (sess "-shell")) next
+
+            state = ""
+            if (has_agy[target]) {
+                state = (raw_state == "") ? "idle" : raw_state
+            }
+
+            if (state == "waiting") {
+                prio = 4; icon = "⚠️"; lbl_color = "\033[1;33m"
+            } else if (state == "done") {
+                prio = 3; icon = "✅"; lbl_color = "\033[1;32m"
+            } else if (state == "error") {
+                prio = 3; icon = "❌"; lbl_color = "\033[1;31m"
+            } else if (state == "running") {
+                prio = 2; icon = "⏳"; lbl_color = "\033[1;36m"
+            } else if (state == "idle") {
+                prio = 1; icon = "✅"; lbl_color = ""
+            } else {
+                prio = 0; icon = "  "; lbl_color = ""
+            }
+
+            label = (sess == wname) ? sess : sess ": " wname
+            dur = ""
+            if ((state == "waiting" || state == "done" || state == "error" || state == "running") && ts > 0) {
+                dur = sprintf("\033[2m%-3s\033[0m ", fmt_dur(now - ts))
+            }
+
+            if (lbl_color != "") {
+                colored = sprintf("%s %s%s%s\033[0m", icon, dur, lbl_color, label)
+            } else {
+                colored = sprintf("%s %s%s", icon, dur, label)
+            }
+
+            printf "%d\t%012d\t%012d\t%012d\t%s\t%s\t%s\t%s\n", prio, score[target] + 0, last[target] + 0, count[target] + 0, display, wid, target, colored
+        }
+    ' <<< "$all_windows" |
+    sort -t $'\t' -k1,1nr -k2,2nr -k3,3nr -k4,4nr -k5,5 |
+    cut -f6- > "$list_file"
+
+# 后台顺手清理已退出 agy 的残留 @agent_state，不阻塞弹窗
+if [ -s "$stale_file" ]; then
+    stale_list=$(cat "$stale_file")
+    (
+        while IFS= read -r win; do
+            [ -n "$win" ] || continue
+            tmux set-option -wu -t "$win" @agent_state \; set-option -wu -t "$win" @agent_state_ts 2>/dev/null || true
+        done <<< "$stale_list"
+    ) >/dev/null 2>&1 &
+fi
+
+[ -s "$list_file" ] || exit 0
+
+# 直接调用 tmux display-popup + fzf，跳过 fzf-tmux 外壳脚本和二次 run-shell 开销
+popup_cmd=$(printf '%q --border --no-height --no-tmux --bind=ctrl-z:ignore --ansi --exact --no-sort --delimiter=%q --with-nth=3.. --color %q --preview %q --preview-window=:follow < %q > %q' \
+    "$FZF_BIN" \
+    '\t' \
+    "preview-bg:#222436,gutter:#222436,preview-border:#565f89,separator:#565f89,scrollbar:#7aa2f7,hl:#FF4500,hl+:#FF4500,fg+:#FF9E64,bg+:#292e42,pointer:#FF9E64" \
+    "bash '$PREVIEW_SCRIPT' {1}" \
+    "$list_file" \
+    "$sel_file")
+
+tmux display-popup "${client_args[@]}" -B -E -d "$HOME" -w 90% -h 90% "$popup_cmd" >/dev/null 2>&1 || true
+
+[ -s "$sel_file" ] || exit 0
+select_window=$(cat "$sel_file")
+[ -n "$select_window" ] || exit 0
 
 target_wid=$(printf '%s\n' "$select_window" | cut -f1)
 target=$(printf '%s\n' "$select_window" | cut -f2)
 [ -n "$target_wid" ] || exit 0
 
-tmux switch-client -t "$target_wid"
+tmux switch-client "${client_args[@]}" -t "$target_wid"
+switched=1
 
 # 切进该 window 后，如果是 done/error，清回 idle
 target_state=$(tmux display-message -p -t "$target_wid" '#{@agent_state}' 2>/dev/null || true)
@@ -187,12 +215,9 @@ if [ "$target_state" = "done" ] || [ "$target_state" = "error" ]; then
         \; refresh-client -S 2>/dev/null || true
 fi
 
-new_window_id=$(tmux display-message -p '#{window_id}')
-
-if [ "$current_window_id" = "$new_window_id" ]; then
+if [ "$current_window_id" = "$target_wid" ]; then
     exit 0
 fi
 
-bash "$UPDATE_HISTORY_SCRIPT" "$target"
-
 tmux set-option -g @last_window_id "$current_window_id"
+bash "$UPDATE_HISTORY_SCRIPT" "$target" >/dev/null 2>&1 &

@@ -44,7 +44,7 @@ resolve_term_app() {
     return 1
 }
 
-clients_out=$(tmux list-clients -F "#{client_activity} #{client_pid} #{client_tty} #{pane_id}" 2>&1)
+clients_out=$(tmux list-clients -F "#{client_activity} #{client_pid} #{client_tty} #{pane_id} #{window_id}" 2>&1)
 clients_rc=$?
 if [ "$clients_rc" -ne 0 ] || [ -z "$clients_out" ]; then
     log "ERROR list-clients rc=${clients_rc} out=${clients_out}"
@@ -53,6 +53,7 @@ fi
 
 active_pane=""
 active_client=""
+active_window=""
 ctx_file="/tmp/rime_term_ctx_${target_app}"
 ctx_pane=""
 if [ -f "$ctx_file" ]; then
@@ -62,21 +63,24 @@ fi
 
 line_count=$(printf '%s\n' "$clients_out" | wc -l | tr -d ' ')
 if [ "$line_count" -eq 1 ]; then
-    read -r _ client_pid client_tty pane_id <<< "$clients_out"
+    read -r _ client_pid client_tty pane_id win_id <<< "$clients_out"
     if [ -n "$ctx_pane" ] && [ "$pane_id" = "$ctx_pane" ]; then
         active_pane="$pane_id"
         active_client="$client_tty"
+        active_window="$win_id"
     elif [ "$(resolve_term_app "$client_pid" || true)" = "$target_app" ]; then
         active_pane="$pane_id"
         active_client="$client_tty"
+        active_window="$win_id"
     fi
 else
-    while read -r _ client_pid client_tty pane_id; do
+    while read -r _ client_pid client_tty pane_id win_id; do
         [ -n "$client_pid" ] && [ -n "$pane_id" ] || continue
         app=$(resolve_term_app "$client_pid" || true)
         if [ "$app" = "$target_app" ]; then
             active_pane="$pane_id"
             active_client="$client_tty"
+            active_window="$win_id"
             break
         fi
     done < <(printf '%s\n' "$clients_out" | sort -rn -k1,1)
@@ -106,9 +110,9 @@ case "$action" in
         fi
         ;;
     l)
-        out=$(cd "$HOME" && tmux run-shell -t "$active_pane" -b "$HOME/dotfiles/tmux/scripts/switch_window.sh" 2>&1)
+        out=$("$HOME/dotfiles/tmux/scripts/switch_window.sh" "$active_client" "$active_pane" "$active_window" "$target_app" 2>&1)
         rc=$?
-        if [ "$rc" -ne 0 ]; then
+        if [ "$rc" -ne 0 ] || [ -n "$out" ]; then
             log "ERROR action=l client=${active_client} pane=${active_pane} rc=${rc} out=${out}"
         fi
         ;;
