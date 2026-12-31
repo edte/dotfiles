@@ -69,6 +69,22 @@
                         ]
                     },
                     {
+                        "description": "Change control+m to enter",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "m",
+                                    "modifiers": {
+                                        "mandatory": ["control"],
+                                        "optional": ["any"]
+                                    }
+                                },
+                                "to": [{ "key_code": "return_or_enter" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "Tap Left Command for English (F18), Press Right Command for Chinese (F19)",
                         "manipulators": [
                             {
