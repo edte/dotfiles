@@ -279,8 +279,12 @@ function M.func(key, env)
         env.ime_wedge_guard = false
     end
 
+    local is_ctrl_exit = is_ctrl_only and (code == KEY_C or code == KEY_D)
+    local exit_target_agent = term_app and is_ctrl_exit and is_agent_ctx(read_term_ctx(term_app))
+
     -- Sync terminal agent/shell/copy context before handling the first key in a new pane.
-    if term_app and not MODIFIER_KEYS[code] then
+    -- Skip switching EN -> ZH on Ctrl+C/Ctrl+D when targeting an agent pane (e.g. exiting agy right after Ctrl+L/Y).
+    if term_app and not MODIFIER_KEYS[code] and not exit_target_agent then
         sync_term_ctx(env, context, true)
     end
 
@@ -312,7 +316,7 @@ function M.func(key, env)
     -- Probe in-pane command transitions (shell <-> agy/codex) even for long-lived shells without new zsh hooks.
     if term_app then
         local is_submit_enter = no_mods and (code == KEY_RETURN or code == KEY_KP_ENTER) and not context:is_composing()
-        local is_agent_exit = is_ctrl_only and (code == KEY_C or code == KEY_D) and is_agent_ctx(env.last_term_ctx)
+        local is_agent_exit = is_ctrl_exit and (exit_target_agent or is_agent_ctx(env.last_term_ctx))
         if is_submit_enter or is_agent_exit then
             os.execute(SYNC_RIME_CTX .. " --probe " .. term_app .. " >/dev/null 2>&1 &")
         end

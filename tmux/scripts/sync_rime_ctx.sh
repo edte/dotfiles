@@ -52,22 +52,38 @@ resolve_term_app() {
     return 1
 }
 
+APP_CACHE=" "
+RESOLVED_APP=""
+
+resolve_term_app_cached() {
+    local pid="$1" entry app
+    RESOLVED_APP=""
+    case "$APP_CACHE" in
+        *" ${pid}="*)
+            entry="${APP_CACHE#* ${pid}=}"
+            app="${entry%% *}"
+            [ "$app" = "none" ] && return 1
+            RESOLVED_APP="$app"
+            return 0
+            ;;
+    esac
+    if app=$(resolve_term_app "$pid"); then
+        APP_CACHE="${APP_CACHE}${pid}=${app} "
+        RESOLVED_APP="$app"
+        return 0
+    fi
+    APP_CACHE="${APP_CACHE}${pid}=none "
+    return 1
+}
+
 LAST_PANE_CMD=""
 
 write_pane_ctx() {
     local app="$1" active_pane="$2" override_mode="${3:-}"
+    local pane_in_mode="$4" pane_is_agent="$5" pane_agent_ts="$6" pane_pid="$7" pane_cmd="$8"
     local ctx_file="/tmp/rime_term_ctx_${app}"
-    local pane_info pane_cmd pane_in_mode pane_is_agent pane_agent_ts pane_pid mode ctx tmp now_ts
+    local mode ctx cur tmp now_ts
 
-    # Use printable '|' delimiter: tmux display-message replaces control chars (like \x1f or \t)
-    # with '_' under Squirrel's minimal C-locale environment. Keep pane_current_command last.
-    pane_info=$(
-        tmux display-message -p -t "$active_pane" \
-            "#{pane_in_mode}|#{@pane_is_agent}|#{@pane_agent_ts}|#{pane_pid}|#{pane_current_command}" 2>/dev/null || true
-    )
-    [ -n "$pane_info" ] || return 0
-
-    IFS='|' read -r pane_in_mode pane_is_agent pane_agent_ts pane_pid pane_cmd <<< "$pane_info"
     LAST_PANE_CMD="$pane_cmd"
 
     mode="shell"
@@ -108,7 +124,9 @@ write_pane_ctx() {
     fi
 
     ctx="${active_pane}:${mode}"
-    if [ -f "$ctx_file" ] && [ "$(cat "$ctx_file" 2>/dev/null)" = "$ctx" ]; then
+    cur=""
+    [ -f "$ctx_file" ] && IFS= read -r cur < "$ctx_file" || true
+    if [ "$cur" = "$ctx" ]; then
         return 0
     fi
 
@@ -118,13 +136,15 @@ write_pane_ctx() {
 
 sync_clients() {
     local target_app="${1:-}" target_pane="${2:-}" override_mode="${3:-}"
-    local seen_apps="" app client_pid active_pane
+    local seen_apps="" app client_pid active_pane pane_in_mode pane_is_agent pane_agent_ts pane_pid pane_cmd
     LAST_PANE_CMD=""
 
-    while read -r _ client_pid active_pane; do
+    # Use printable '|' delimiter: tmux formats replace control chars (like \x1f or \t)
+    # with '_' under Squirrel's minimal C-locale environment. Keep pane_current_command last.
+    while IFS='|' read -r _ client_pid active_pane pane_in_mode pane_is_agent pane_agent_ts pane_pid pane_cmd; do
         [ -n "$client_pid" ] && [ -n "$active_pane" ] || continue
-        app=$(resolve_term_app "$client_pid" || true)
-        [ -n "$app" ] || continue
+        resolve_term_app_cached "$client_pid" || continue
+        app="$RESOLVED_APP"
         if [ -n "$target_app" ] && [ "$app" != "$target_app" ]; then
             continue
         fi
@@ -135,13 +155,14 @@ sync_clients() {
         if [ -n "$target_pane" ] && [ "$active_pane" != "$target_pane" ]; then
             continue
         fi
-        write_pane_ctx "$app" "$active_pane" "$override_mode"
+        write_pane_ctx "$app" "$active_pane" "$override_mode" \
+            "$pane_in_mode" "$pane_is_agent" "$pane_agent_ts" "$pane_pid" "$pane_cmd"
         if [ -n "$target_app" ]; then
             break
         fi
     done < <(
-        tmux list-clients -F "#{client_activity} #{client_pid} #{pane_id}" 2>/dev/null |
-            sort -rn -k1,1
+        tmux list-clients -F "#{client_activity}|#{client_pid}|#{pane_id}|#{pane_in_mode}|#{@pane_is_agent}|#{@pane_agent_ts}|#{pane_pid}|#{pane_current_command}" 2>/dev/null |
+            sort -t'|' -rn -k1,1
     )
 }
 
@@ -157,14 +178,31 @@ if [ -n "$probe_app" ]; then
     trap 'cur=$(cat "$pid_file" 2>/dev/null || true); [ "$cur" = "$$" ] && rm -f "$pid_file"' EXIT
 
     ctx_file="/tmp/rime_term_ctx_${probe_app}"
-    before=$(cat "$ctx_file" 2>/dev/null || true)
-    for delay in 0.06 0.18 0.40 0.80; do
+    before=""
+    [ -f "$ctx_file" ] && IFS= read -r before < "$ctx_file" || true
+    case "$before" in
+        *:agent)
+            # Exiting agy/codex in long-lived shells (without zsh precmd hook) can take 0.5-3.5s.
+            # Keep blind gaps <=150ms through ~2s so ctx flips to :shell before the user types.
+            delays="0.06 0.10 0.10 0.10 0.10 0.10 0.10 0.10 0.10 0.10 0.10 0.15 0.15 0.15 0.15 0.15 0.15 0.25 0.25 0.25 0.25 0.40 0.40 0.40"
+            ;;
+        *)
+            delays="0.06 0.12 0.20 0.35 0.60"
+            ;;
+    esac
+    for delay in $delays; do
         sleep "$delay"
-        case "$(cat "$ctx_file" 2>/dev/null || true)" in
+        cur=""
+        [ -f "$ctx_file" ] && IFS= read -r cur < "$ctx_file" || true
+        case "$cur" in
             *:popup) exit 0 ;;
         esac
+        if [ "$cur" != "$before" ]; then
+            exit 0
+        fi
         sync_clients "$probe_app" "" ""
-        after=$(cat "$ctx_file" 2>/dev/null || true)
+        after=""
+        [ -f "$ctx_file" ] && IFS= read -r after < "$ctx_file" || true
         if [ "$after" != "$before" ]; then
             exit 0
         fi
