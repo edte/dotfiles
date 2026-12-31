@@ -542,6 +542,7 @@ function M.func(key, env)
     local code = key.keycode
     local now = get_time_ms()
     local is_ctrl = key:ctrl() and not key:alt() and not key:super() and not key:shift()
+    local is_alt = key:alt() and not key:ctrl() and not key:super() and not key:shift()
     local is_plain_mod = not key:ctrl() and not key:alt() and not key:super()
     local composing = ctx:is_composing()
     local is_ascii = ctx:get_option("ascii_mode") and true or false
@@ -638,8 +639,8 @@ function M.func(key, env)
         return kNoop
     end
 
-    -- Ctrl+W word delete.
-    if code == KEY_W and is_ctrl then
+    -- Word delete: Ctrl+W (terminal) or Option+BackSpace (GUI via Karabiner Ctrl+W).
+    if (code == KEY_W and is_ctrl) or (code == KEY_BACKSPACE and is_alt) then
         if composing then
             env.pending_clear_reason = "ctrl_w"
         else

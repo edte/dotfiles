@@ -1,4 +1,3 @@
-local SEND_OPT_BS = (os.getenv("HOME") or "") .. "/Library/Rime/tools/send_opt_bs"
 local TMUX_ROOT_ACTION = (os.getenv("HOME") or "") .. "/dotfiles/tmux/scripts/rime_tmux_action.sh"
 local SYNC_RIME_CTX = (os.getenv("HOME") or "") .. "/dotfiles/tmux/scripts/sync_rime_ctx.sh"
 local TERM_CTX_PREFIX = "/tmp/rime_term_ctx_"
@@ -11,6 +10,7 @@ local kAccepted = 1
 local kNoop = 2
 
 local KEY_SPACE = 0x20
+local KEY_BACKSPACE = 0xff08
 local KEY_ESCAPE = 0xff1b
 local KEY_RETURN = 0xff0d
 local KEY_KP_ENTER = 0xff8d
@@ -287,19 +287,16 @@ function M.func(key, env)
         end
     end
 
-    -- Ctrl+W:
-    --   composing -> clear box first
-    --   terminal (vim_mode/term_app) -> passthrough Ctrl+W natively
-    --   GUI app (Chinese or English) -> send Option+BackSpace (native macOS word delete)
-    if code == KEY_W and is_ctrl_only then
+    -- Word delete (Ctrl+W in terminal, or Option+BackSpace from Karabiner Ctrl+W in GUI):
+    --   composing -> clear box only (do not delete committed text behind it)
+    --   non-composing -> passthrough natively
+    local is_alt_bs = (code == KEY_BACKSPACE) and key:alt() and not key:ctrl() and not key:super() and not key:shift()
+    if (code == KEY_W and is_ctrl_only) or is_alt_bs then
         if context:is_composing() then
             context:clear()
+            return is_alt_bs and kAccepted or kNoop
         end
-        if is_terminal then
-            return kNoop
-        end
-        os.execute(SEND_OPT_BS .. " &")
-        return kAccepted
+        return kNoop
     end
 
     return kNoop
