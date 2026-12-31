@@ -2,6 +2,9 @@
 
 # ----------------- keymap ------------------------------------------------------------------------------------------------------------
 bindkey -e
+# Option+Left / Option+Right（含 Karabiner Ctrl+, / Ctrl+.）按词左右跳
+bindkey '^[[1;3D' backward-word
+bindkey '^[[1;3C' forward-word
 # bindkey "jj" clear-screen
 # bindkey "jk" clear-screen
 # bindkey -M viins jk vi-cmd-mode
