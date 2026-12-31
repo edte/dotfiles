@@ -56,6 +56,8 @@ patch:
     ascii_mode: false
   app_options/com.apple.Notes:
     ascii_mode: false
+  app_options/com.raycast.macos:
+    ascii_mode: false
   # 跑 tmux/agent 的终端：按专属上下文文件自动切中英（不设原生 vim_mode，避免 Squirrel 绕过 Lua 在 agent 中把 Esc/Ctrl+C 强切英文）
   app_options/net.kovidgoyal.kitty:
     term_app_kitty: true
@@ -67,8 +69,6 @@ patch:
     ascii_mode: true
     vim_mode: true
   app_options/com.runningwithcrayons.Alfred:
-    ascii_mode: true
-  app_options/com.raycast.macos:
     ascii_mode: true
   app_options/com.apple.loginwindow:
     ascii_mode: true
