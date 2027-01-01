@@ -25,44 +25,91 @@ client_args=()
 [ -n "$target_client" ] && client_args=(-c "$target_client")
 
 current_pane_id="$target_pane"
-if [ -z "$current_window_id" ] || [ -z "$current_pane_id" ]; then
-    IFS='|' read -r current_window_id current_pane_id < <(
-        tmux display-message -p "${disp_args[@]}" '#{window_id}|#{pane_id}'
+client_pid=""
+client_created=""
+client_termname=""
+if [ -z "$current_window_id" ] || [ -z "$current_pane_id" ] || [ -z "$target_app" ]; then
+    IFS='|' read -r disp_wid disp_pid client_pid client_created client_termname < <(
+        tmux display-message -p "${disp_args[@]}" '#{window_id}|#{pane_id}|#{client_pid}|#{client_created}|#{client_termname}'
     )
+    [ -n "$current_window_id" ] || current_window_id="$disp_wid"
+    [ -n "$current_pane_id" ] || current_pane_id="$disp_pid"
 fi
 
 FZF_BIN="/opt/homebrew/bin/fzf"
 [ -x "$FZF_BIN" ] || FZF_BIN="$(command -v fzf || true)"
 [ -n "$FZF_BIN" ] || exit 1
 
-tmp_dir=$(mktemp -d "${TMPDIR:-/tmp}/tmux-sw-XXXXXX")
-list_file="$tmp_dir/list"
-sel_file="$tmp_dir/sel"
-stale_file="$tmp_dir/stale"
-
 switched=0
 ctx_file=""
+popup_file=""
 orig_ctx=""
+if [ -z "$target_app" ] && [ -n "$client_termname" ]; then
+    case "$client_termname" in
+        *[Kk][Ii][Tt][Tt][Yy]*) target_app="kitty" ;;
+    esac
+fi
+if [ -z "$target_app" ] && [ -n "$client_pid" ] && [ -n "$client_created" ] && [ -f "/tmp/rime_client_app_cache" ]; then
+    c_key="${client_pid}:${client_created}"
+    while IFS='|' read -r k v; do
+        if [ "$k" = "$c_key" ] && [ -n "$v" ] && [ "$v" != "none" ]; then
+            target_app="$v"
+            break
+        fi
+    done < /tmp/rime_client_app_cache
+fi
 if [ -z "$target_app" ] && [ -n "$current_pane_id" ] && [ -f "/tmp/rime_term_ctx_kitty" ]; then
     case "$(cat /tmp/rime_term_ctx_kitty 2>/dev/null || true)" in
         "${current_pane_id}:"*) target_app="kitty" ;;
     esac
 fi
 if [ -n "$target_app" ] && [ -n "$current_pane_id" ]; then
+    popup_file="/tmp/rime_term_popup_${target_app}"
+    if [ -f "$popup_file" ]; then
+        IFS='|' read -r _ old_popup_pid < "$popup_file" 2>/dev/null || true
+        if [ -n "$old_popup_pid" ] && [[ "$old_popup_pid" =~ ^[0-9]+$ ]] && kill -0 "$old_popup_pid" 2>/dev/null; then
+            exit 0
+        fi
+    fi
+fi
+
+tmp_dir=$(mktemp -d "${TMPDIR:-/tmp}/tmux-sw-XXXXXX")
+list_file="$tmp_dir/list"
+sel_file="$tmp_dir/sel"
+stale_file="$tmp_dir/stale"
+agy_file="$tmp_dir/agy"
+wins_file="$tmp_dir/wins"
+
+if [ -n "$target_app" ] && [ -n "$current_pane_id" ]; then
     ctx_file="/tmp/rime_term_ctx_${target_app}"
     cand_ctx=$(cat "$ctx_file" 2>/dev/null || true)
     case "$cand_ctx" in
-        *:popup) orig_ctx="" ;;
-        *) orig_ctx="$cand_ctx" ;;
+        "${current_pane_id}:popup") orig_ctx="" ;;
+        "${current_pane_id}:"*)     orig_ctx="$cand_ctx" ;;
+        *)                          orig_ctx="" ;;
     esac
+    p_tmp="${popup_file}.tmp.$$"
+    printf '%s|%s\n' "$current_pane_id" "$$" > "$p_tmp" && mv -f "$p_tmp" "$popup_file"
     ctx_tmp="${ctx_file}.tmp.$$"
     printf '%s\n' "${current_pane_id}:popup" > "$ctx_tmp" && mv -f "$ctx_tmp" "$ctx_file"
 elif [ -x "$SYNC_RIME_CTX_SCRIPT" ]; then
-    "$SYNC_RIME_CTX_SCRIPT" --from-pane "$current_pane_id" --mode popup >/dev/null 2>&1 &
+    "$SYNC_RIME_CTX_SCRIPT" --from-pane "$current_pane_id" --mode popup --popup-pid "$$" >/dev/null 2>&1 &
 fi
 
 cleanup() {
     rm -rf "$tmp_dir"
+    if [ -n "$popup_file" ]; then
+        local p_pane p_pid
+        IFS='|' read -r p_pane p_pid < "$popup_file" 2>/dev/null || true
+        [ "$p_pid" = "$$" ] && rm -f "$popup_file" 2>/dev/null || true
+    else
+        local pf p_pane p_pid
+        for pf in /tmp/rime_term_popup_*; do
+            [ -f "$pf" ] || continue
+            IFS='|' read -r p_pane p_pid < "$pf" 2>/dev/null || true
+            [ "$p_pid" = "$$" ] && rm -f "$pf" 2>/dev/null || true
+        done
+    fi
     if [ -n "$ctx_file" ] && [ "$switched" -eq 0 ] && [ -n "$orig_ctx" ]; then
         local t="${ctx_file}.tmp.$$"
         printf '%s\n' "$orig_ctx" > "$t" && mv -f "$t" "$ctx_file"
@@ -77,8 +124,12 @@ stats_file="$state_dir/window_stats.tsv"
 events_file="$state_dir/window_events.tsv"
 now_ts=$(date +%s)
 
-agy_windows=$("$CURRENT_DIR/pane_cmd.sh" agy-windows)
-all_windows=$(tmux list-windows -a -F "#{window_id}	#{session_name}:#{window_index}: #{window_name}	#{@agent_state}	#{@is_companion}	#{session_name}	#{window_name}	#{@agent_state_ts}")
+"$CURRENT_DIR/pane_cmd.sh" agy-windows > "$agy_file" &
+pid_agy=$!
+tmux list-windows -a -F "#{window_id}	#{session_name}:#{window_index}: #{window_name}	#{@agent_state}	#{@is_companion}	#{session_name}	#{window_name}	#{@agent_state_ts}" > "$wins_file" &
+pid_wins=$!
+wait "$pid_agy" "$pid_wins" 2>/dev/null || true
+agy_windows=$(cat "$agy_file" 2>/dev/null || true)
 
 AGY_LIST="$agy_windows" NOW_TS="$now_ts" CUR_WID="$current_window_id" \
 STATS_FILE="$stats_file" EVENTS_FILE="$events_file" STALE_FILE="$stale_file" \
@@ -179,7 +230,7 @@ STATS_FILE="$stats_file" EVENTS_FILE="$events_file" STALE_FILE="$stale_file" \
 
             printf "%d\t%012d\t%012d\t%012d\t%s\t%s\t%s\t%s\n", prio, score[target] + 0, last[target] + 0, count[target] + 0, display, wid, target, colored
         }
-    ' <<< "$all_windows" |
+    ' < "$wins_file" |
     sort -t $'\t' -k1,1nr -k2,2nr -k3,3nr -k4,4nr -k5,5 |
     cut -f6- > "$list_file"
 

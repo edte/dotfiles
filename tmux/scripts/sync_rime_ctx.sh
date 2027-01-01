@@ -20,6 +20,7 @@ DIRTY_FILE="${TMP_STATE_DIR}/rime_tmux_sync.dirty"
 from_pane=""
 force_mode=""
 probe_app=""
+popup_pid=""
 sync_status=0
 
 while [ $# -gt 0 ]; do
@@ -34,6 +35,10 @@ while [ $# -gt 0 ]; do
             ;;
         --probe)
             probe_app="${2:-}"
+            shift 2
+            ;;
+        --popup-pid)
+            popup_pid="${2:-}"
             shift 2
             ;;
         --sync-status)
@@ -170,12 +175,30 @@ write_pane_ctx() {
     local app="$1" active_pane="$2" override_mode="${3:-}"
     local pane_in_mode="$4" pane_is_agent="$5" pane_agent_ts="$6" pane_pid="$7" pane_cmd="$8" fg_pid="${9:-}"
     local ctx_file="${TMP_STATE_DIR}/rime_term_ctx_${app}"
-    local mode ctx cur tmp now_ts
+    local popup_file="${TMP_STATE_DIR}/rime_term_popup_${app}"
+    local mode ctx cur tmp now_ts popup_active=0
 
     LAST_PANE_CMD="$pane_cmd"
 
+    if [ "$override_mode" = "popup" ] && [ -n "$popup_pid" ] && [[ "$popup_pid" =~ ^[0-9]+$ ]]; then
+        local p_tmp="${popup_file}.tmp.$$"
+        printf '%s|%s\n' "$active_pane" "$popup_pid" > "$p_tmp" 2>/dev/null && mv -f "$p_tmp" "$popup_file" 2>/dev/null || rm -f "$p_tmp" 2>/dev/null || true
+    fi
+
+    if [ "$override_mode" != "popup" ] && [ "$pane_in_mode" != "1" ] && [ -f "$popup_file" ]; then
+        local p_pane p_pid
+        IFS='|' read -r p_pane p_pid < "$popup_file" 2>/dev/null || true
+        if [ -n "$p_pid" ] && [[ "$p_pid" =~ ^[0-9]+$ ]] && kill -0 "$p_pid" 2>/dev/null; then
+            if [ "$p_pane" = "$active_pane" ]; then
+                popup_active=1
+            fi
+        else
+            rm -f "$popup_file" 2>/dev/null || true
+        fi
+    fi
+
     mode="shell"
-    if [ "$override_mode" = "popup" ]; then
+    if [ "$override_mode" = "popup" ] || [ "$popup_active" -eq 1 ]; then
         mode="popup"
     elif [ "$pane_in_mode" = "1" ]; then
         mode="copy"
@@ -183,11 +206,11 @@ write_pane_ctx() {
         mode="$override_mode"
     else
         case "$pane_cmd" in
-            agy|codex|codex-*)
+            agy|codex|codex-*|claude)
                 mode="agent"
                 ;;
             zsh|bash|sh|fish|vim|nvim)
-                # Keep "agent" briefly right after zsh preexec launches agy/codex before exec updates pane_current_command.
+                # Keep "agent" briefly right after zsh preexec launches agy/codex/claude before exec updates pane_current_command.
                 now_ts=$(date +%s)
                 if [ "$pane_is_agent" = "1" ] && [[ "$pane_agent_ts" =~ ^[0-9]+$ ]] && [ $((now_ts - pane_agent_ts)) -ge 0 ] && [ $((now_ts - pane_agent_ts)) -le 2 ]; then
                     mode="agent"
@@ -204,11 +227,11 @@ write_pane_ctx() {
                     mode="agent"
                 elif [ "$pane_cmd" = "node" ]; then
                     if [ -n "$fg_pid" ]; then
-                        if ps -o args= -p "$fg_pid" 2>/dev/null | grep -qE '(^|[/ ])codex($|[- .])'; then
+                        if ps -o args= -p "$fg_pid" 2>/dev/null | grep -qE '(^|[/ ])(codex|claude)($|[- .])'; then
                             mode="agent"
                         fi
                     elif [ -n "$pane_pid" ]; then
-                        if ps -eo ppid=,args= 2>/dev/null | awk -v p="$pane_pid" '$1 == p && $0 ~ /(^|[\/ ])codex($|[- .])/ { found=1; exit } END { exit !found }'; then
+                        if ps -eo ppid=,args= 2>/dev/null | awk -v p="$pane_pid" '$1 == p && $0 ~ /(^|[\/ ])(codex|claude)($|[- .])/ { found=1; exit } END { exit !found }'; then
                             mode="agent"
                         fi
                     fi
@@ -365,32 +388,61 @@ acquire_hook_lock() {
     return 1
 }
 
+mark_hook_dirty() {
+    local want_status="$1"
+    if [ "$want_status" = "1" ]; then
+        printf '1\n' > "${DIRTY_FILE}.tmp.$$" 2>/dev/null && mv -f "${DIRTY_FILE}.tmp.$$" "$DIRTY_FILE" 2>/dev/null || true
+    elif [ ! -f "$DIRTY_FILE" ]; then
+        printf '0\n' > "${DIRTY_FILE}.tmp.$$" 2>/dev/null && mv -f "${DIRTY_FILE}.tmp.$$" "$DIRTY_FILE" 2>/dev/null || true
+    fi
+}
+
+release_hook_lock() {
+    if [ "${HOOK_LOCK_HELD:-0}" -eq 1 ]; then
+        HOOK_LOCK_HELD=0
+        rmdir "$LOCK_DIR" 2>/dev/null || true
+    fi
+}
+
 run_coalesced_hook() {
     local want_status="$1"
-    if ! acquire_hook_lock; then
-        if [ "$want_status" = "1" ]; then
-            printf '1\n' > "${DIRTY_FILE}.tmp.$$" 2>/dev/null && mv -f "${DIRTY_FILE}.tmp.$$" "$DIRTY_FILE" 2>/dev/null || true
-        elif [ ! -f "$DIRTY_FILE" ]; then
-            printf '0\n' > "${DIRTY_FILE}.tmp.$$" 2>/dev/null && mv -f "${DIRTY_FILE}.tmp.$$" "$DIRTY_FILE" 2>/dev/null || true
-        fi
-        return 0
-    fi
-    trap 'rmdir "$LOCK_DIR" 2>/dev/null || true' EXIT
+    HOOK_LOCK_HELD=0
+    trap 'release_hook_lock' EXIT
 
     local last_fp="" did_status=0 snap fp dirty_flag next_status="$want_status" rounds=0
-    while [ "$rounds" -lt 4 ]; do
-        rm -f "$DIRTY_FILE" 2>/dev/null || true
-        snap=$(read_clients_snapshot)
-        fp=$(snapshot_fingerprint "$snap")
-        if [ "$rounds" -eq 0 ] || [ "$fp" != "$last_fp" ] || { [ "$next_status" = "1" ] && [ "$did_status" = "0" ]; }; then
-            sync_clients_from_snapshot "" "" "" "$next_status" "$snap"
-            last_fp="$fp"
-            [ "$next_status" = "1" ] && did_status=1
+    local consume_file="${DIRTY_FILE}.run.$$"
+    while [ "$rounds" -lt 16 ]; do
+        if ! acquire_hook_lock; then
+            mark_hook_dirty "$next_status"
+            # Double-check after marking dirty in case the lock holder released just before we wrote DIRTY_FILE.
+            if ! acquire_hook_lock; then
+                return 0
+            fi
         fi
+        HOOK_LOCK_HELD=1
+
+        while [ "$rounds" -lt 16 ]; do
+            if mv "$DIRTY_FILE" "$consume_file" 2>/dev/null; then
+                dirty_flag=$(cat "$consume_file" 2>/dev/null || echo 0)
+                rm -f "$consume_file" 2>/dev/null || true
+                [ "$dirty_flag" = "1" ] && next_status=1
+            fi
+
+            snap=$(read_clients_snapshot)
+            fp=$(snapshot_fingerprint "$snap")
+            if [ "$rounds" -eq 0 ] || [ "$fp" != "$last_fp" ] || { [ "$next_status" = "1" ] && [ "$did_status" = "0" ]; }; then
+                sync_clients_from_snapshot "" "" "" "$next_status" "$snap"
+                last_fp="$fp"
+                [ "$next_status" = "1" ] && did_status=1
+            fi
+
+            rounds=$((rounds + 1))
+            [ -f "$DIRTY_FILE" ] || break
+        done
+
+        release_hook_lock
+        # Double-check after releasing lock so a concurrent hook that marked dirty before unlock is never lost.
         [ -f "$DIRTY_FILE" ] || break
-        dirty_flag=$(cat "$DIRTY_FILE" 2>/dev/null || echo 0)
-        [ "$dirty_flag" = "1" ] && next_status=1
-        rounds=$((rounds + 1))
     done
 }
 
@@ -415,7 +467,7 @@ if [ -n "$probe_app" ]; then
             delays="0.06 0.10 0.10 0.10 0.10 0.10 0.10 0.10 0.10 0.10 0.10 0.15 0.15 0.15 0.15 0.15 0.15 0.25 0.25 0.25 0.25 0.40 0.40 0.40"
             ;;
         *)
-            delays="0.06 0.12 0.20 0.35 0.60"
+            delays="0.06 0.12 0.20 0.30 0.45 0.60 0.70 0.70"
             ;;
     esac
     for delay in $delays; do

@@ -20,6 +20,7 @@ local KEY_W = 0x77
 local KEY_F18 = 0xffcf
 local KEY_F19 = 0xffd0
 local AUTO_SPACE_DEBOUNCE_MS = 300
+local TRANSIENT_HANDOFF_MS = 250
 
 -- Terminal tmux root-table shortcuts (Ctrl+G/H/L/Y):
 -- When composing, Squirrel consumes the key event that clears marked text, so invoke tmux directly.
@@ -84,7 +85,7 @@ local function is_popup_ctx(ctx_str)
     return ctx_str ~= nil and ctx_str:sub(-6) == ":popup"
 end
 
-local function sync_term_ctx(env, context, apply_mode)
+local function sync_term_ctx(env, context, apply_mode, force)
     local app = get_term_app(context)
     if not app then
         return
@@ -99,7 +100,16 @@ local function sync_term_ctx(env, context, apply_mode)
         end
         return
     end
-    if ctx_str == env.last_term_ctx then
+    if env.transient_from_ctx then
+        if ctx_str ~= env.transient_from_ctx or get_time_ms() > (env.transient_until_ms or 0) then
+            env.transient_from_ctx = nil
+            env.transient_until_ms = 0
+        elseif not force then
+            -- Tmux is still asynchronously writing :copy / :popup; ignore stale pre-transition :agent ctx.
+            return
+        end
+    end
+    if not force and ctx_str == env.last_term_ctx then
         return
     end
     env.last_term_ctx = ctx_str
@@ -125,6 +135,8 @@ function M.init(env)
     env.auto_commit_ms = 0
     env.last_term_ctx = nil
     env.term_ctx_inited = false
+    env.transient_from_ctx = nil
+    env.transient_until_ms = 0
     env.ime_wedge_guard = false
 
     local ctx = env.engine.context
@@ -150,7 +162,9 @@ function M.init(env)
 
     env.option_conn = ctx.option_update_notifier:connect(function(c, name)
         if name == "term_app_kitty" and get_term_app(c) then
-            sync_term_ctx(env, c, true)
+            env.transient_from_ctx = nil
+            env.transient_until_ms = 0
+            sync_term_ctx(env, c, true, true)
         end
     end)
 end
@@ -183,6 +197,9 @@ function M.func(key, env)
     if code == KEY_F18 and no_mods then
         env.auto_commit_ms = 0
         env.last_trigger = "other"
+        env.ime_wedge_guard = false
+        env.transient_from_ctx = nil
+        env.transient_until_ms = 0
         if term_app then
             sync_term_ctx(env, context, false)
         end
@@ -199,6 +216,9 @@ function M.func(key, env)
     if code == KEY_F19 and no_mods then
         env.auto_commit_ms = 0
         env.last_trigger = "other"
+        env.ime_wedge_guard = false
+        env.transient_from_ctx = nil
+        env.transient_until_ms = 0
         if term_app then
             sync_term_ctx(env, context, false)
         end
@@ -212,6 +232,9 @@ function M.func(key, env)
     if code == KEY_ESCAPE then
         env.auto_commit_ms = 0
         env.last_trigger = "other"
+        env.ime_wedge_guard = false
+        env.transient_from_ctx = nil
+        env.transient_until_ms = 0
         if term_app then
             local ctx_str = read_term_ctx(term_app)
             if not is_agent_ctx(ctx_str) then
@@ -247,13 +270,26 @@ function M.func(key, env)
             env.auto_commit_ms = 0
             env.last_trigger = "other"
             -- Ctrl+Y (copy-mode) / Ctrl+L (window switcher popup): mark transient ctx and force ASCII immediately.
-            -- Using a transient marker ensures returning to the same agent pane via Esc/q still re-enables Chinese.
+            -- Hold a short handoff guard while tmux asynchronously writes :copy/:popup so rapid next keys do not flip back to ZH.
             if ctrl_char == "y" or ctrl_char == "l" then
                 env.last_term_ctx = (ctrl_char == "y") and ":copy" or ":popup"
                 env.term_ctx_inited = true
+                if is_agent_ctx(cur_ctx) then
+                    env.transient_from_ctx = cur_ctx
+                    env.transient_until_ms = get_time_ms() + TRANSIENT_HANDOFF_MS
+                else
+                    env.transient_from_ctx = nil
+                    env.transient_until_ms = 0
+                end
                 if not context:get_option("ascii_mode") then
                     context:set_option("ascii_mode", true)
                 end
+            else
+                -- Ctrl+H (last window) / Ctrl+G (companion shell): invalidate cached ctx so round-trip switches
+                -- or switches after manual overrides always re-sync to the target pane's mode.
+                env.last_term_ctx = nil
+                env.transient_from_ctx = nil
+                env.transient_until_ms = 0
             end
             if context:is_composing() then
                 context:clear()

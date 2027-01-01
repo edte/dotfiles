@@ -52,6 +52,8 @@ patch:
     ascii_mode: false
   app_options/com.tencent.qq:
     ascii_mode: false
+  app_options/com.tencent.xinWeChat:
+    ascii_mode: false
   app_options/com.tencent.WeWorkMac:
     ascii_mode: false
   app_options/com.apple.Notes:

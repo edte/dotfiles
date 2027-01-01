@@ -32,7 +32,20 @@ AWK_RESOLVE_FUNCS='
         if (pgid != "") pgid_member[pgid] = pid
     }
 
-    function resolve_lig_pid(cur_pid,    depth, i, n, c, kid, tg) {
+    function resolve_tpgid(tg) {
+        if (tg in ucomm) return tg
+        if (tg in pgid_member) return pgid_member[tg]
+        return ""
+    }
+
+    function resolve_lig_pid(cur_pid,    depth, i, n, c, kid, tg, next_pid) {
+        # 兼容嵌套 shell（如 zsh -> lig -> zsh -> agy）：先跳到当前 PTY 前台的 lig
+        if (ucomm[cur_pid] != "lig" && p_tpgid[cur_pid] > 0 && p_tpgid[cur_pid] != p_pgid[cur_pid]) {
+            next_pid = resolve_tpgid(p_tpgid[cur_pid] "")
+            if (next_pid != "" && ucomm[next_pid] == "lig") {
+                cur_pid = next_pid
+            }
+        }
         for (depth = 0; depth < 4; depth++) {
             if (ucomm[cur_pid] != "lig") break
             kid = ""
@@ -46,13 +59,8 @@ AWK_RESOLVE_FUNCS='
             }
             if (kid == "") break
             tg = p_tpgid[kid] ""
-            if (tg in ucomm) {
-                cur_pid = tg
-            } else if (tg in pgid_member) {
-                cur_pid = pgid_member[tg]
-            } else {
-                cur_pid = kid
-            }
+            next_pid = resolve_tpgid(tg)
+            cur_pid = (next_pid != "") ? next_pid : kid
         }
         return cur_pid
     }

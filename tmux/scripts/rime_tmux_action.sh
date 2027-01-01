@@ -32,7 +32,7 @@ fi
 # If the pending marker was already removed or overwritten, tmux handled it -> exit without double-firing.
 if [ "$mode_flag" = "--fallback" ]; then
     pending_file="/tmp/rime_tmux_pending_${action}"
-    sleep 0.04
+    sleep 0.12
     if [ ! -f "$pending_file" ]; then
         exit 0
     fi
@@ -42,6 +42,21 @@ if [ "$mode_flag" = "--fallback" ]; then
     fi
     rm -f "$pending_file"
 fi
+
+resolve_term_app_cached() {
+    local pid="$1" created="${2:-}"
+    if [ -n "$created" ] && [ -f "/tmp/rime_client_app_cache" ]; then
+        local c_key="${pid}:${created}" k v
+        while IFS='|' read -r k v; do
+            if [ "$k" = "$c_key" ]; then
+                [ "$v" = "none" ] && return 1
+                printf '%s' "$v"
+                return 0
+            fi
+        done < /tmp/rime_client_app_cache
+    fi
+    resolve_term_app "$pid"
+}
 
 resolve_term_app() {
     local pid="$1" ppid comm lower depth=0
@@ -61,7 +76,7 @@ resolve_term_app() {
     return 1
 }
 
-clients_out=$(tmux list-clients -F "#{client_activity} #{client_pid} #{client_tty} #{pane_id} #{window_id}" 2>&1)
+clients_out=$(tmux list-clients -F "#{client_activity} #{client_pid} #{client_created} #{client_tty} #{pane_id} #{window_id}" 2>&1)
 clients_rc=$?
 if [ "$clients_rc" -ne 0 ] || [ -z "$clients_out" ]; then
     log "ERROR list-clients rc=${clients_rc} out=${clients_out}"
@@ -80,20 +95,20 @@ fi
 
 line_count=$(printf '%s\n' "$clients_out" | wc -l | tr -d ' ')
 if [ "$line_count" -eq 1 ]; then
-    read -r _ client_pid client_tty pane_id win_id <<< "$clients_out"
+    read -r _ client_pid client_created client_tty pane_id win_id <<< "$clients_out"
     if [ -n "$ctx_pane" ] && [ "$pane_id" = "$ctx_pane" ]; then
         active_pane="$pane_id"
         active_client="$client_tty"
         active_window="$win_id"
-    elif [ "$(resolve_term_app "$client_pid" || true)" = "$target_app" ]; then
+    elif [ "$(resolve_term_app_cached "$client_pid" "$client_created" || true)" = "$target_app" ]; then
         active_pane="$pane_id"
         active_client="$client_tty"
         active_window="$win_id"
     fi
 else
-    while read -r _ client_pid client_tty pane_id win_id; do
+    while read -r _ client_pid client_created client_tty pane_id win_id; do
         [ -n "$client_pid" ] && [ -n "$pane_id" ] || continue
-        app=$(resolve_term_app "$client_pid" || true)
+        app=$(resolve_term_app_cached "$client_pid" "$client_created" || true)
         if [ "$app" = "$target_app" ]; then
             active_pane="$pane_id"
             active_client="$client_tty"
