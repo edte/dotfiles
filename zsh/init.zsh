@@ -1,5 +1,8 @@
 #!/bin/zsh
 
+# 禁用 lig argv mirror（避免外层 lig 伪装成 tmux，导致 tmux-continuum 误判多 server 而跳过自动恢复和自动保存）
+export LIG_NO_MIRROR=1
+
 # >>> lig pre >>>
 if [[ -x /opt/homebrew/bin/lig ]]; then
     eval "$(/opt/homebrew/bin/lig init zsh pre)"
