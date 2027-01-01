@@ -75,6 +75,7 @@ bind -T copy-mode-vi y send -X copy-selection-and-cancel
 bind -T copy-mode-vi Escape send -X cancel
 bind -T copy-mode-vi H send -X start-of-line
 bind -T copy-mode-vi L send -X end-of-line
+unbind-key -q -T copy-mode-vi C-h # 释放默认 cursor-left，让复制模式下 Ctrl+h 回退到 root 表触发 last_window.sh
 
 # -- unbind keymap ---------------------------------------------------------------------------------------------------------
 unbind b
