@@ -97,6 +97,36 @@ M.list = {
 				end,
 				nested = true,
 			})
+			local last_session_save = 0
+			local function has_real_file_buffer()
+				for _, win in ipairs(vim.api.nvim_list_wins()) do
+					local buf = vim.api.nvim_win_get_buf(win)
+					if vim.bo[buf].buftype == '' and vim.api.nvim_buf_get_name(buf) ~= '' then
+						return true
+					end
+				end
+				return false
+			end
+
+			-- 切走窗口（如 tmux 切 pane/window）时节流写盘，避免断电或强制杀 tmux 丢失近期打开的 buffer 与视图
+			vim.api.nvim_create_autocmd('FocusLost', {
+				callback = function()
+					if vim.g.is_exiting or vim.g.SessionLoad == 1 or vim.fn.argc(-1) > 0 then
+						return
+					end
+					if vim.fn.mode() ~= 'n' or vim.api.nvim_win_get_config(0).relative ~= '' then
+						return
+					end
+					local now = os.time()
+					if now - last_session_save < 15 or not has_real_file_buffer() then
+						return
+					end
+					last_session_save = now
+					save_all_views()
+					pcall(MiniSessions.write, GetPath())
+				end,
+			})
+
 			vim.api.nvim_create_autocmd('VimLeavePre', {
 				callback = function()
 					vim.g.is_exiting = true

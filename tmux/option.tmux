@@ -82,15 +82,16 @@ set-hook -g pane-mode-changed {
     }
 }
 
-# set -g @resurrect-strategy-vim 'session'
-# set -g @resurrect-strategy-nvim 'session'
-
 set -g @resurrect-save 'C-s'
 set -g @resurrect-restore 'C-r'
 
-# set -g @resurrect-processes 'vim nvim lvim'
+# 穿透 lig 伪终端保存真实前台命令；由 post-save/post-restore 钩子统一恢复 agy / codex / nvim 及窗口状态
+set -g @resurrect-save-command-strategy '~/dotfiles/tmux/scripts/resurrect_save_cmd.sh'
+set -g @resurrect-processes 'false'
+set -g @resurrect-hook-post-save-all '~/dotfiles/tmux/scripts/resurrect_hook_save.sh'
+set -g @resurrect-hook-post-restore-all '~/dotfiles/tmux/scripts/resurrect_hook_restore.sh'
 
-set -g @continuum-save-interval '60'
+set -g @continuum-save-interval '15'
 set -g @continuum-restore 'on'
 set -g @resurrect-capture-pane-contents 'off'
 
