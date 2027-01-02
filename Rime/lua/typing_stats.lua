@@ -9,6 +9,16 @@
 
 local kNoop = 2
 
+-- Windows guard: typing_stats relies on macOS scutil/ioreg and ~/code/input-analyze.
+-- Return a safe no-op processor on Windows so Weasel never spawns console popups.
+if package.config:sub(1, 1) == "\\" then
+    return {
+        init = function() end,
+        fini = function() end,
+        func = function() return kNoop end,
+    }
+end
+
 local KEY_BACKSPACE = 0xff08
 local KEY_TAB = 0xff09
 local KEY_ISO_LEFT_TAB = 0xfe20

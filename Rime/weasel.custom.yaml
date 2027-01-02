@@ -1,67 +1,58 @@
 # 发行版设定
-# weasel.custom.yaml 小狼毫 (Win 版本) 设置哪些软件默认英文输入，输入法皮肤等
+# weasel.custom.yaml 小狼毫 (Win 版本)
+# 同步自 Mac 版 squirrel.custom.yaml 的「极简白／Clean Light」竖排外观
 
-customization:
-  distribution_code_name: Weasel
-  distribution_version: 0.15.0.0
-  generator: "Weasel::UIStyleSettings"
-  modified_time: "Fri Jun  9 19:49:03 2023"
-  rime_version: 1.8.5
 patch:
-  "style/color_scheme": wechat_light
-  "style/color_scheme_dark": wechat_dark
-  "style/horizontal": true
-  "style/font_face": "Sarasa_UI_SC"
+  show_notifications: false
+
+  "style/color_scheme": clean_light
+  "style/horizontal": false
+  "style/inline_preedit": true
+  "style/preedit_type": composition
+  "style/font_face": "Noto Sans SC, Microsoft YaHei UI, Segoe UI Emoji"
+  "style/label_font_face": "Noto Sans SC, Microsoft YaHei UI"
+  "style/comment_font_face": "Noto Sans SC, Microsoft YaHei UI, Segoe UI Emoji"
+  "style/font_point": 26
+  "style/label_font_point": 21
+  "style/comment_font_point": 19
+  "style/label_format": "%s"
+  "style/layout/align_type": center
+  "style/layout/min_width": 260
+  "style/layout/border_width": 1
+  "style/layout/margin_x": 20
+  "style/layout/margin_y": 16
+  "style/layout/spacing": 12
+  "style/layout/candidate_spacing": 14
+  "style/layout/hilite_spacing": 12
+  "style/layout/hilite_padding": 6
+  "style/layout/corner_radius": 16
+  "style/layout/round_corner": 8
+  "style/layout/shadow_radius": 16
+  "style/layout/shadow_offset_x": 0
+  "style/layout/shadow_offset_y": 4
 
   # 特定App默认中/英文输入
-  app_options:
-    windowsterminal.exe:
-      ascii_mode: true
-    powershell.exe:
-      ascii_mode: true
-    explorer.exe:
-      ascii_mode: true
-    code.exe:
-      ascii_mode: true
-    gvim.exe:
-      ascii_mode: true
-    cmd.exe:
-      ascii_mode: true
+  "app_options/windowsterminal.exe/ascii_mode": true
+  "app_options/powershell.exe/ascii_mode": true
+  "app_options/explorer.exe/ascii_mode": true
+  "app_options/code.exe/ascii_mode": true
+  "app_options/gvim.exe/ascii_mode": true
+  "app_options/cmd.exe/ascii_mode": true
 
-  # 皮肤主题
-  preset_color_schemes:
-    wechat_light:
-      name: 微信键盘浅色
-      horizontal: true                          # true横排，false竖排
-      back_color: 0xFFFFFF                      # 候选条背景色
-      border_height: 0                          # 窗口上下高度，大于圆角半径才生效
-      border_width: 8                           # 窗口左右宽度，大于圆角半径才生效
-      candidate_format: "%c %@ "                # 用 1/6 em 空格 U+2005 来控制编号 %c 和候选词 %@ 前后的空间
-      comment_text_color: 0x424242              # 拼音等提示文字颜色
-      corner_radius: 5                          # 窗口圆角
-      hilited_corner_radius: 5                  # 高亮圆角
-      font_point: 16                            # 候选字大小
-      hilited_candidate_back_color: 0x75B100    # 第一候选项背景色
-      hilited_candidate_text_color: 0xFFFFFF    # 第一候选项文字颜色
-      label_font_point: 12                      # 候选编号大小
-      text_color: 0x424242                      # 拼音行文字颜色
-      inline_preedit: true                      # 拼音位于： 候选框 false | 行内 true
-
-    wechat_dark:
-      name: 微信键盘深色
-      horizontal: true                          # true横排，false竖排
-      back_color: 0x2e2925                      # 候选条背景色
-      border_height: 0                          # 窗口上下高度，大于圆角半径才生效
-      border_width: 8                           # 窗口左右宽度，大于圆角半径才生效
-      candidate_format: "%c %@ "                # 用 1/6 em 空格 U+2005 来控制编号 %c 和候选词 %@ 前后的空间
-      comment_text_color: 0x424242              # 拼音等提示文字颜色
-      corner_radius: 5                          # 窗口圆角
-      hilited_corner_radius: 5                  # 高亮圆角
-      font_point: 16                            # 候选字大小
-      hilited_candidate_back_color: 0x75B100    # 第一候选项背景色
-      hilited_candidate_text_color: 0xFFFFFF    # 第一候选项文字颜色
-      label_font_point: 12                      # 候选编号大小
-      text_color: 0x424242                      # 拼音行文字颜色
-      label_color: 0x999999                     # 预选栏编号颜色
-      candidate_text_color: 0xe9e9ea            # 预选项文字颜色
-      inline_preedit: true                      # 拼音位于： 候选框 false | 行内 true
+  # 皮肤主题（同步 Mac squirrel.custom.yaml clean_light，颜色格式 0xAABBGGRR）
+  "preset_color_schemes/clean_light":
+    name: "极简白／Clean Light"
+    back_color: 0xf7ffffff                  # 纯净白底
+    border_color: 0xe6e6e6                  # 极浅描边
+    shadow_color: 0x20000000                # 轻柔阴影
+    candidate_text_color: 0x1f1d1d          # #1d1d1f
+    label_color: 0xa09a9a                   # #9a9aa0
+    comment_text_color: 0xa09a9a            # #9a9aa0
+    hilited_candidate_back_color: 0x00000000 # 透明无色块
+    hilited_candidate_text_color: 0xff7a00  # #007aff（高亮首项系统蓝）
+    hilited_label_color: 0xff7a00           # #007aff
+    hilited_candidate_label_color: 0xff7a00 # #007aff
+    hilited_comment_text_color: 0xf29b6b    # #6b9bf2
+    text_color: 0x938e8e                    # #8e8e93
+    hilited_text_color: 0x1f1d1d            # #1d1d1f
+    hilited_back_color: 0x00000000
